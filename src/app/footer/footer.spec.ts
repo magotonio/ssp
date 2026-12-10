@@ -45,9 +45,10 @@ describe('Pie de página común (Footer)', () => {
     const nav = footer?.querySelector('nav[aria-label="Navegación del pie de página"]');
     expect(nav).toBeTruthy();
     const links = Array.from(nav?.querySelectorAll<HTMLAnchorElement>('a') ?? []);
-    expect(links.map((a) => a.textContent?.trim())).toEqual(['Inicio', 'Curso']);
+    expect(links.map((a) => a.textContent?.trim())).toEqual(['Inicio', 'Curso', 'Herramientas']);
     expect(links[0].getAttribute('href')).toBe('/');
     expect(links[1].getAttribute('href')).toBe('/curso/introduccion');
+    expect(links[2].getAttribute('href')).toBe('/herramientas');
 
     // Al navegar a la introducción sigue presente el mismo pie de página común
     await router.navigateByUrl('/curso/introduccion');

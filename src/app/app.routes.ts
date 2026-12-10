@@ -69,6 +69,17 @@ export const routes: Routes = [
       import('./course/lesson8/lesson8').then((module) => module.Lesson8),
   },
   {
+    path: 'herramientas',
+    title: 'Herramientas | StackSSP',
+    loadComponent: () => import('./tools/tools').then((module) => module.Tools),
+  },
+  {
+    path: 'herramientas/baraja',
+    title: 'Baraja mezclada · Herramientas | StackSSP',
+    loadComponent: () =>
+      import('./tools/shuffled-deck/shuffled-deck').then((module) => module.ShuffledDeck),
+  },
+  {
     path: '**',
     redirectTo: '',
   },
