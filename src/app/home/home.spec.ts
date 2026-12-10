@@ -66,7 +66,7 @@ describe('Home de la aplicación SSP', () => {
     expect(page?.querySelector('.playing-cards')).toBeNull();
   });
 
-  it('muestra «Iniciar el Curso» y «Empezar el Curso» hacia /curso/introduccion cuando no hay cookie', async () => {
+  it('muestra «Iniciar el Curso», «Herramientas» y «Empezar el Curso» cuando no hay cookie', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/', Home);
     const page = harness.routeNativeElement;
@@ -74,15 +74,16 @@ describe('Home de la aplicación SSP', () => {
 
     expect(links.map((a) => a.textContent?.trim())).toEqual([
       'Iniciar el Curso',
+      'Herramientas',
       'Empezar el Curso',
     ]);
-    links.forEach((link) => {
-      expect(link.getAttribute('href')).toBe('/curso/introduccion');
-    });
+    expect(links[0].getAttribute('href')).toBe('/curso/introduccion');
+    expect(links[1].getAttribute('href')).toBe('/herramientas');
+    expect(links[2].getAttribute('href')).toBe('/curso/introduccion');
     expect(page?.querySelector('.resume-hint')).toBeNull();
   });
 
-  it('cambia los botones a «Continuar curso» cuando existe progreso guardado en cookies', async () => {
+  it('cambia los botones del curso a «Continuar curso» cuando existe progreso guardado en cookies', async () => {
     const doc = TestBed.inject(DOCUMENT);
     doc.cookie = `${CURRENT_LESSON_COOKIE}=introduccion; path=/`;
 
@@ -93,6 +94,7 @@ describe('Home de la aplicación SSP', () => {
 
     expect(links.map((a) => a.textContent?.trim())).toEqual([
       'Continuar curso',
+      'Herramientas',
       'Continuar curso',
     ]);
     expect(page?.querySelector('.resume-hint')?.textContent).toContain('Introducción');

@@ -13,6 +13,10 @@
         <span>{{ hasSavedCourse() ? 'Continuar curso' : 'Iniciar el Curso' }}</span>
         <app-icon name="arrow" />
       </a>
+      <a routerLink="/herramientas" class="button button-secondary">
+        <app-icon name="cards" />
+        <span>Herramientas</span>
+      </a>
     </div>
     @if (savedLesson(); as lesson) {
       <p class="resume-hint" role="status">

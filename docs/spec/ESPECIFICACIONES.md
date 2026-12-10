@@ -51,12 +51,12 @@ Validaciones: `npm run build` y `npm test -- --watch=false`. La compilación se 
 - `ssp-lesson-4`, `ssp-lesson-5` y `ssp-mockup` no forman parte de la aplicación: no se importan ni se incluyen en la compilación, las pruebas o la detección de clases de Tailwind.
 - Home tipo landing disponible en `/`, sin barra lateral, con título visible y de navegador **StackSSP** y subtítulo «Entrenamiento para la ordenación SSP.».
 - Estructura de la home en cuatro secciones:
-  - **Cabecera principal (Hero):** marca **StackSSP**, subtítulo, texto de apoyo orientado a magos y acción principal «Iniciar el Curso» (o «Continuar curso» junto con indicador de progreso si existe avance guardado en cookies).
+  - **Cabecera principal (Hero):** marca **StackSSP**, subtítulo, texto de apoyo orientado a magos, acción principal «Iniciar el Curso» (o «Continuar curso» junto con indicador de progreso si existe avance guardado en cookies) y acceso secundario a **Herramientas** (`/herramientas`).
   - **Beneficios:** tres bloques («Cálculo sencillo, no memoria bruta», «Localización al instante» y «Magia de alto impacto»).
   - **Práctica:** bloque «Entrenamiento paso a paso».
   - **Llamado a la acción final:** mensaje con referencia al inicio en el 9 de Picas y acción «Empezar el Curso» (o «Continuar curso» si hay progreso guardado).
 - En el cuerpo de la home no se incluyen ilustraciones de cartas, perfiles ni métricas ficticias.
-- **Pie de página común:** presente en todas las vistas de la aplicación, con la marca **StackSSP**, la versión actual de la aplicación leída desde `package.json`, el año actual junto con la mención de autoría y derechos de **Tonio Velayos**, y enlaces rápidos de navegación a **Inicio** (`/`) y al **Curso** (apuntando a la pantalla guardada en progreso o a `/curso/introduccion`).
+- **Pie de página común:** presente en todas las vistas de la aplicación, con la marca **StackSSP**, la versión actual de la aplicación leída desde `package.json`, el año actual junto con la mención de autoría y derechos de **Tonio Velayos**, y enlaces rápidos de navegación a **Inicio** (`/`), **Curso** (apuntando a la pantalla guardada en progreso o a `/curso/introduccion`) y **Herramientas** (`/herramientas`).
 - Diseño plano basado en [design.md](design.md): fondo claro, tarjetas blancas con bordes sutiles, azul pizarra, naranja de acción con texto oscuro de alto contraste y tonos secundarios suaves. Adaptable a móvil y escritorio, con foco visible y etiquetado accesible.
 - Componentes standalone y rutas con carga diferida. Sin backend, imágenes ni fuentes externas.
 
@@ -186,6 +186,15 @@ Validaciones: `npm run build` y `npm test -- --watch=false`. La compilación se 
 - Cada principio es un **componente standalone propio** en `src/app/course/lesson8/principles/` (`principle-NN-*.ts`) con su explicación y una demostración interactiva (deslizador de posición, cuadrícula de reinos, selector de índice, montones, selector de los 5 grupos de 4 índices en alternancia de colores, etc.). La lección los carga dinámicamente (`NgComponentOutlet`) desde el registro `PRINCIPLES` de `principles.ts`, donde se declaran número, título, enunciado y componente. Para modificar un principio basta con editar su componente; para añadir uno, crear el componente y registrarlo.
 - Piezas compartidas: `app-card-chip` (ficha de carta), `app-position-slider` (selector de posición 1–52) y utilidades puras en `principle-helpers.ts`, verificadas por pruebas contra la ordenación normativa.
 - Cierre con botón para marcar la **Lección 8** como completada y navegación a **Lección 7** e **Inicio**.
+
+### Herramientas (`/herramientas`)
+
+- Sección independiente pensada para agrupar utilidades de práctica accesibles desde la portada y el pie de página, con catálogo extensible (`TOOLS_CATALOG`) y carga diferida por ruta.
+- **Baraja mezclada (`/herramientas/baraja`):**
+  - Mezcla aleatoriamente las 52 cartas (algoritmo Fisher-Yates) al abrir la herramienta y muestra directamente la 1.ª carta en gran formato con estética tradicional de naipe (rojo para Corazones y Diamantes, negro para Picas y Tréboles).
+  - Hacer clic sobre la carta (o activarla con teclado) avanza a la siguiente carta de la mezcla sin repeticiones.
+  - Incluye contador y barra de progreso (`1 / 52` a `52 / 52`), botón **Anterior** para retroceder a la carta previa (deshabilitado en la 1.ª carta y disponible también desde la pantalla final) y botón **Mezclar** disponible en cualquier momento para barajar de nuevo y reiniciar el recorrido.
+  - Al avanzar tras la carta 52 muestra la pantalla de cierre («52 / 52 · Baraja completada») con el botón **Volver a mezclar**.
 
 ### Ejecución desde la raíz
 
