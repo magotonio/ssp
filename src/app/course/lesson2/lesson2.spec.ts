@@ -37,6 +37,7 @@ describe('Lección 2 · Cálculo del siguiente índice y entrenador', () => {
 
   describe('Pantalla interactiva Lesson2 (/curso/leccion-2)', () => {
     beforeEach(() => {
+      document.cookie = 'ssp_lang=es; path=/';
       TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
       clearCourseCookies(TestBed.inject(DOCUMENT));
     });

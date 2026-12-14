@@ -1,0 +1,29 @@
+{
+  "eyebrow": "PRACTICE TOOLS",
+  "title": "Tools",
+  "description": "Quick utilities to practice the SSP stack at your own pace, distraction-free and ready whenever you need them.",
+  "listAria": "Tools list",
+  "openTool": "Open tool",
+  "catalog": {
+    "shuffledDeck": {
+      "title": "Shuffled Deck",
+      "description": "Shuffle all 52 cards at random and display them large one by one. Click each card to advance to the next until you complete the deck.",
+      "badge": "52 cards"
+    }
+  },
+  "shuffledDeck": {
+    "title": "Shuffled Deck",
+    "completedStatus": "{total} / {total} · Deck completed",
+    "cardCounterPrefix": "Card",
+    "previous": "Previous",
+    "previousAria": "Go back to previous card",
+    "shuffle": "Shuffle",
+    "progressAria": "Deck progress",
+    "viewerAria": "Card viewer",
+    "stageHint": "Click the card to advance to the next one",
+    "completionText": "You have gone through all {total} cards in the deck. Shuffle again whenever you want to start another round.",
+    "shuffleAgain": "Shuffle again",
+    "lastCardAria": "{card}. Last card ({position} of {total}). Press to finish the deck.",
+    "nextCardAria": "{card}. Card {position} of {total}. Press to show the next card."
+  }
+}

@@ -6,6 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { I18nService } from '../../i18n/i18n.service';
 import { Icon } from '../../icon';
 import {
   CARD_RANK_BY_VALUE,
@@ -17,7 +18,6 @@ import {
   getSspCardByValueAndSuit,
   SSP_STACK,
   SspCard,
-  SUIT_BY_CODE,
   SuitCode,
 } from '../../ssp/ssp-stack';
 import { SuitIcon } from '../../ssp/suit-icon';
@@ -29,6 +29,22 @@ export interface NextCardTrainerFeedback {
   readonly heading: string;
   readonly detail: string;
 }
+
+type NextCardFeedbackState =
+  | {
+      readonly kind: 'hit';
+      readonly cycleCompleted: boolean;
+      readonly promptCard: SspCard;
+      readonly expectedCard: SspCard;
+    }
+  | {
+      readonly kind: 'miss';
+      readonly promptCard: SspCard;
+      readonly expectedCard: SspCard;
+      readonly chosenCard: SspCard;
+      readonly valueMatches: boolean;
+      readonly suitMatches: boolean;
+    };
 
 export function getCardDeckInkHex(suit: SuitCode): string {
   return suit === 'C' || suit === 'D' ? '#e11d48' : '#18181b';
@@ -60,7 +76,12 @@ export function formatStopwatchTime(elapsedMs: number): string {
   return `${mm}:${ss}`;
 }
 
-const averageSecondsFormatter = new Intl.NumberFormat('es-ES', {
+const averageSecondsFormatterEs = new Intl.NumberFormat('es-ES', {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+
+const averageSecondsFormatterEn = new Intl.NumberFormat('en-US', {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
@@ -74,6 +95,7 @@ const averageSecondsFormatter = new Intl.NumberFormat('es-ES', {
 })
 export class NextCardTrainer {
   private readonly destroyRef = inject(DestroyRef);
+  protected readonly i18n = inject(I18nService);
 
   protected readonly deckSize = DECK_SIZE;
   protected readonly ranks = CARD_RANKS;
@@ -86,9 +108,73 @@ export class NextCardTrainer {
   readonly misses = signal<number>(0);
   readonly selectedValue = signal<CardValue | null>(null);
   readonly selectedSuit = signal<SuitCode | null>(null);
-  readonly feedback = signal<NextCardTrainerFeedback | null>(null);
   readonly elapsedMs = signal<number>(0);
   readonly isTimerRunning = signal<boolean>(false);
+
+  private readonly feedbackState = signal<NextCardFeedbackState | null>(null);
+
+  readonly feedback = computed<NextCardTrainerFeedback | null>(() => {
+    const state = this.feedbackState();
+    if (state === null) {
+      return null;
+    }
+
+    const fb = this.i18n.t().lesson4.trainer.feedback;
+    const promptName = this.i18n.cardFullName(state.promptCard);
+    const expectedName = this.i18n.cardFullName(state.expectedCard);
+
+    if (state.kind === 'hit') {
+      const transition = describeIndexTransition(state.promptCard.value);
+      const suitStepText =
+        state.promptCard.value >= 5 ? fb.suitStepGeneral : fb.suitStepJump;
+      const headingTemplate = state.cycleCompleted ? fb.hitCompletedHeading : fb.hitHeading;
+
+      return {
+        kind: 'hit',
+        heading: this.i18n.format(headingTemplate, {
+          from: promptName,
+          to: expectedName,
+        }),
+        detail: this.i18n.format(fb.hitDetail, {
+          formula: transition.formulaText,
+          suitStep: suitStepText,
+        }),
+      };
+    }
+
+    const chosenName = this.i18n.cardFullName(state.chosenCard);
+    let hint: string;
+    if (state.valueMatches && !state.suitMatches) {
+      const template =
+        state.promptCard.value >= 5 ? fb.missHintSuitGeneral : fb.missHintSuitJump;
+      hint = this.i18n.format(template, {
+        rank: state.expectedCard.rank,
+        promptRank: state.promptCard.rank,
+      });
+    } else if (!state.valueMatches && state.suitMatches) {
+      const template =
+        state.promptCard.value >= 5 ? fb.missHintRankGeneral : fb.missHintRankJump;
+      hint = this.i18n.format(template, {
+        suit: this.i18n.suitName(state.expectedCard.suit),
+        promptRank: state.promptCard.rank,
+      });
+    } else {
+      const template =
+        state.promptCard.value >= 5 ? fb.missHintBothGeneral : fb.missHintBothJump;
+      hint = this.i18n.format(template, {
+        promptRank: state.promptCard.rank,
+      });
+    }
+
+    return {
+      kind: 'miss',
+      heading: this.i18n.format(fb.missHeading, {
+        chosen: chosenName,
+        prompt: promptName,
+      }),
+      detail: hint,
+    };
+  });
 
   private intervalId: ReturnType<typeof setInterval> | null = null;
   private runStartedAtMs = 0;
@@ -116,7 +202,9 @@ export class NextCardTrainer {
 
   protected readonly averageSecondsPerCard = computed<string>(() => {
     const seconds = this.elapsedMs() / 1000 / DECK_SIZE;
-    return averageSecondsFormatter.format(seconds);
+    const formatter =
+      this.i18n.language() === 'en' ? averageSecondsFormatterEn : averageSecondsFormatterEs;
+    return formatter.format(seconds);
   });
 
   protected readonly totalAttempts = computed<number>(() => this.hits() + this.misses());
@@ -146,6 +234,15 @@ export class NextCardTrainer {
     this.destroyRef.onDestroy(() => {
       this.clearTimerInterval();
     });
+  }
+
+  protected rankAriaLabel(item: CardRankMeta): string {
+    const name = this.i18n.rankName(item.value);
+    const t = this.i18n.t().lesson4.trainer;
+    if (name !== item.rank) {
+      return this.i18n.format(t.rankBtnAriaWithSymbol, { name, rank: item.rank });
+    }
+    return this.i18n.format(t.rankBtnAria, { name });
   }
 
   toggleTimer(): void {
@@ -213,7 +310,7 @@ export class NextCardTrainer {
     this.misses.set(0);
     this.selectedValue.set(null);
     this.selectedSuit.set(null);
-    this.feedback.set(null);
+    this.feedbackState.set(null);
   }
 
   setDeckForTesting(cards: readonly SspCard[], initialElapsedMs = 0): void {
@@ -229,7 +326,7 @@ export class NextCardTrainer {
     this.misses.set(0);
     this.selectedValue.set(null);
     this.selectedSuit.set(null);
-    this.feedback.set(null);
+    this.feedbackState.set(null);
   }
 
   private evaluateIfComplete(): void {
@@ -246,26 +343,24 @@ export class NextCardTrainer {
     this.selectedSuit.set(null);
 
     if (chosenValue === expectedCard.value && chosenSuit === expectedCard.suit) {
-      const transition = describeIndexTransition(promptCard.value);
-      const suitStepText =
-        promptCard.value >= 5 ? '+1 palo' : '+2 palos (salto al mismo color)';
-
       this.hits.update((count) => count + 1);
 
       if (this.currentIndex() >= this.deck().length - 1) {
         this.pauseTimer();
         this.isCycleCompleted.set(true);
-        this.feedback.set({
+        this.feedbackState.set({
           kind: 'hit',
-          heading: `¡Ciclo completo superado! Último acierto: ${promptCard.fullName} → ${expectedCard.fullName}.`,
-          detail: `Cálculo: ${transition.formulaText} y ${suitStepText}.`,
+          cycleCompleted: true,
+          promptCard,
+          expectedCard,
         });
       } else {
         this.currentIndex.update((idx) => idx + 1);
-        this.feedback.set({
+        this.feedbackState.set({
           kind: 'hit',
-          heading: `¡Acierto! Después del ${promptCard.fullName} sigue el ${expectedCard.fullName}.`,
-          detail: `Cálculo: ${transition.formulaText} y ${suitStepText}.`,
+          cycleCompleted: false,
+          promptCard,
+          expectedCard,
         });
       }
       return;
@@ -273,31 +368,14 @@ export class NextCardTrainer {
 
     this.misses.update((count) => count + 1);
     const chosenCard = getSspCardByValueAndSuit(chosenValue, chosenSuit);
-    const valueMatches = chosenValue === expectedCard.value;
-    const suitMatches = chosenSuit === expectedCard.suit;
 
-    let hint: string;
-    if (valueMatches && !suitMatches) {
-      hint =
-        promptCard.value >= 5
-          ? `El índice (${expectedCard.rank}) era correcto, pero falló el palo: como ${promptCard.rank} ≥ 5, avanza +1 palo en PI-CO-TRI-DIA (cambia el color).`
-          : `El índice (${expectedCard.rank}) era correcto, pero falló el palo: como ${promptCard.rank} es valor bajo (A–4), aplica salto de +2 palos (mismo color).`;
-    } else if (!valueMatches && suitMatches) {
-      hint =
-        promptCard.value >= 5
-          ? `El palo (${SUIT_BY_CODE[expectedCard.suit].pluralName}) era correcto, pero falló el índice: como ${promptCard.rank} ≥ 5, debes restar 4.`
-          : `El palo (${SUIT_BY_CODE[expectedCard.suit].pluralName}) era correcto, pero falló el índice: como ${promptCard.rank} es valor bajo (A–4), debes sumar 9.`;
-    } else {
-      hint =
-        promptCard.value >= 5
-          ? `Pista: ${promptCard.rank} tiene valor ≥ 5 → resta 4 al índice y avanza +1 palo en PI-CO-TRI-DIA.`
-          : `Pista: ${promptCard.rank} es un valor bajo (A, 2, 3 o 4) → suma 9 al índice y salta +2 palos al mismo color.`;
-    }
-
-    this.feedback.set({
+    this.feedbackState.set({
       kind: 'miss',
-      heading: `¡Fallo! El ${chosenCard.fullName} no sigue al ${promptCard.fullName}. Inténtalo de nuevo.`,
-      detail: hint,
+      promptCard,
+      expectedCard,
+      chosenCard,
+      valueMatches: chosenValue === expectedCard.value,
+      suitMatches: chosenSuit === expectedCard.suit,
     });
   }
 
@@ -308,4 +386,3 @@ export class NextCardTrainer {
     }
   }
 }
-

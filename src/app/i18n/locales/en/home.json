@@ -1,0 +1,27 @@
+{
+  "subtitle": "Training for the SSP card stack.",
+  "description": "Learn the SSP stack easily and at your own pace. Designed for magicians, the SSP goes a step beyond the standard Si Stebbins stack: it lets you locate any card rapidly and maintain complete control of the deck without memorizing all 52 positions. Get ready to perform truly powerful card magic.",
+  "startCourse": "Start the Course",
+  "continueCourse": "Continue Course",
+  "beginCourse": "Begin the Course",
+  "savedProgress": "Saved progress:",
+  "benefitsAria": "Why learn the SSP stack",
+  "benefits": {
+    "simpleCalculation": {
+      "title": "Simple calculation, not brute memorization",
+      "description": "Forget endless lists. The SSP is built on a very simple calculation rule you will internalize quickly. Here you will train the mechanics until deducing the next card becomes second nature."
+    },
+    "instantLocation": {
+      "title": "Instant card location",
+      "description": "Control the deck with pinpoint accuracy. You will learn to know the exact position of every card—or which card sits at any given number—giving you complete freedom in your routines."
+    },
+    "highImpactMagic": {
+      "title": "High-impact magic",
+      "description": "Once you master the cycle and the stack's shortcuts, you will hold a devastating weapon in your hands. Build impossible miracles and routines that look like years of prodigy memory, powered by a single simple principle."
+    }
+  },
+  "practiceTitle": "Step-by-step training",
+  "practiceDescription": "The platform is designed so you never feel overwhelmed. Practice in focused blocks: first value jumps, then the suit cycle, and finally bring both together. With interactive simulators, you will build speed and confidence effortlessly.",
+  "ctaAria": "Final call to action",
+  "ctaMessage": "Pick up your deck, put the 9 of Spades on top, and discover what you are capable of."
+}

@@ -1,6 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { I18nService } from '../../i18n/i18n.service';
+import { LanguageSwitcher } from '../../i18n/language-switcher';
 import { Icon } from '../../icon';
 import {
   CARD_RANK_BY_VALUE,
@@ -32,12 +34,14 @@ interface CycleStepView {
   readonly isLowValue: boolean;
 }
 
-const FIGURE_EQUIVALENCES: readonly FigureEquivalence[] = [
-  { rank: 'A', name: 'As', numericText: '1', note: 'Primer valor numérico' },
-  { rank: '2 – 10', name: 'Números', numericText: '2 al 10', note: 'Su valor nominal directo' },
-  { rank: 'J', name: 'Jota (Sota)', numericText: '11', note: 'Primera figura' },
-  { rank: 'Q', name: 'Reina', numericText: '12', note: 'Segunda figura' },
-  { rank: 'K', name: 'Rey', numericText: '13 (o 0)', note: 'Cierra y reinicia el ciclo' },
+type EquivalenceKey = 'A' | '2-10' | 'J' | 'Q' | 'K';
+
+const EQUIVALENCE_SPECS: readonly { readonly key: EquivalenceKey; readonly rank: string }[] = [
+  { key: 'A', rank: 'A' },
+  { key: '2-10', rank: '2 – 10' },
+  { key: 'J', rank: 'J' },
+  { key: 'Q', rank: 'Q' },
+  { key: 'K', rank: 'K' },
 ] as const;
 
 const SUBTRACT_FOUR_EXAMPLES: readonly RuleExample[] = [
@@ -58,16 +62,26 @@ const ADD_NINE_EXAMPLES: readonly RuleExample[] = [
 
 @Component({
   selector: 'app-lesson2',
-  imports: [RouterLink, Icon, NextIndexTrainer],
+  imports: [RouterLink, Icon, LanguageSwitcher, NextIndexTrainer],
   templateUrl: './lesson2.html',
   styleUrl: './lesson2.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Lesson2 {
+  protected readonly i18n = inject(I18nService);
   protected readonly progress = inject(CourseProgressService);
   private readonly document = inject(DOCUMENT);
 
-  protected readonly figureEquivalences = FIGURE_EQUIVALENCES;
+  protected readonly figureEquivalences = computed<readonly FigureEquivalence[]>(() => {
+    const eqMap = this.i18n.t().lesson2.intro.equivalences;
+    return EQUIVALENCE_SPECS.map((spec) => ({
+      rank: spec.rank,
+      name: eqMap[spec.key].name,
+      numericText: eqMap[spec.key].numericText,
+      note: eqMap[spec.key].note,
+    }));
+  });
+
   protected readonly subtractFourExamples = SUBTRACT_FOUR_EXAMPLES;
   protected readonly addNineExamples = ADD_NINE_EXAMPLES;
   protected readonly allRanks = CARD_RANKS;
@@ -95,9 +109,18 @@ export class Lesson2 {
     return CARD_RANK_BY_VALUE[nextValue];
   });
 
-  protected readonly inspectedTransition = computed(() =>
-    describeIndexTransition(this.inspectedValue()),
-  );
+  protected readonly inspectedTransition = computed(() => {
+    const fromValue = this.inspectedValue();
+    const fromMeta = CARD_RANK_BY_VALUE[fromValue];
+    const base = describeIndexTransition(fromValue);
+    const cycleT = this.i18n.t().lesson2.cycle;
+    const reasonTemplate = fromValue >= 5 ? cycleT.ruleReasonHigh : cycleT.ruleReasonLow;
+    return {
+      operatorLabel: base.operatorLabel,
+      formulaText: base.formulaText,
+      ruleReason: this.i18n.format(reasonTemplate, { rank: fromMeta.rank }),
+    };
+  });
 
   constructor() {
     this.progress.recordLessonVisit('leccion-2');
@@ -105,6 +128,13 @@ export class Lesson2 {
 
   protected inspectValue(value: CardValue): void {
     this.inspectedValue.set(value);
+  }
+
+  protected inspectAriaLabel(meta: CardRankMeta): string {
+    return this.i18n.format(this.i18n.t().lesson2.cycle.inspectAria, {
+      name: this.i18n.rankName(meta.value),
+      rank: meta.rank,
+    });
   }
 
   protected scrollToSection(sectionId: string): void {

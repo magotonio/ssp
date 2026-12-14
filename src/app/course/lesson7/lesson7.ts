@@ -2,6 +2,8 @@ import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../../icon';
+import { I18nService } from '../../i18n/i18n.service';
+import { LanguageSwitcher } from '../../i18n/language-switcher';
 import {
   CARD_RANKS,
   CardValue,
@@ -40,7 +42,10 @@ export interface LandmarkKingView {
   readonly note: string;
 }
 
+type TactileExampleKey = '7D' | 'KC' | 'AT' | '8P';
+
 export interface TactileExampleItem {
+  readonly key: TactileExampleKey;
   readonly card: SspCard;
   readonly summary: string;
 }
@@ -91,69 +96,71 @@ export function getRelativeKingdomZone(internalPos: InternalPositionNumber): Kin
   return ZONE_BY_ID.end;
 }
 
-const LANDMARK_KINGS: readonly LandmarkKingView[] = [
-  {
-    position: 13,
-    fractionLabel: '1.er bloque · 1/4',
-    card: SSP_STACK[12], // KP
-    note: 'Cierra el Reino de Picas (primer paquete de 13 cartas).',
-  },
-  {
-    position: 26,
-    fractionLabel: 'Mitad exacta · 1/2',
-    card: SSP_STACK[25], // KC
-    note: `Referencia central de corte al tacto (tolerancia aceptable ±${PHYSICAL_TOLERANCE_CARDS} cartas).`,
-  },
-  {
-    position: 39,
-    fractionLabel: '3.er bloque · 3/4',
-    card: SSP_STACK[38], // KT
-    note: 'Cierra el Reino de Tréboles dejando solo 13 cartas en el fondo.',
-  },
-  {
-    position: 52,
-    fractionLabel: 'Fondo · 4/4',
-    card: SSP_STACK[51], // KD
-    note: 'Última carta de la baraja estándar (cierra el Reino de Diamantes).',
-  },
+const LANDMARK_KING_SLOTS: readonly {
+  readonly position: 13 | 26 | 39 | 52;
+  readonly card: SspCard;
+}[] = [
+  { position: 13, card: SSP_STACK[12] },
+  { position: 26, card: SSP_STACK[25] },
+  { position: 39, card: SSP_STACK[38] },
+  { position: 52, card: SSP_STACK[51] },
 ] as const;
 
-const LESSON7_TACTILE_EXAMPLES: readonly TactileExampleItem[] = [
-  {
-    card: getSspCardByValueAndSuit(7, 'D'), // 7D -> 8.ª de Tréboles = #34
-    summary: '8.ª pos. de Tréboles (+26) → #34 (centro del 3.er bloque)',
-  },
-  {
-    card: getSspCardByValueAndSuit(13, 'C'), // KC -> 13.ª de Corazones = #26
-    summary: '13.ª pos. de Corazones (+13) → #26 (mitad exacta del mazo)',
-  },
-  {
-    card: getSspCardByValueAndSuit(1, 'T'), // AT -> 3.ª de Picas = #3
-    summary: '3.ª pos. de Picas (+0) → #3 (principio del 1.er bloque)',
-  },
-  {
-    card: getSspCardByValueAndSuit(8, 'P'), // 8P -> 11.ª de Diamantes = #50
-    summary: '11.ª pos. de Diamantes (+39) → #50 (final del 4.º bloque)',
-  },
+const TACTILE_EXAMPLE_SLOTS: readonly {
+  readonly key: TactileExampleKey;
+  readonly card: SspCard;
+}[] = [
+  { key: '7D', card: getSspCardByValueAndSuit(7, 'D') },
+  { key: 'KC', card: getSspCardByValueAndSuit(13, 'C') },
+  { key: 'AT', card: getSspCardByValueAndSuit(1, 'T') },
+  { key: '8P', card: getSspCardByValueAndSuit(8, 'P') },
 ] as const;
 
 @Component({
   selector: 'app-lesson7',
-  imports: [RouterLink, Icon, SuitIcon, RiffleCutTrainer],
+  imports: [RouterLink, Icon, SuitIcon, LanguageSwitcher, RiffleCutTrainer],
   templateUrl: './lesson7.html',
   styleUrl: './lesson7.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Lesson7 {
   protected readonly progress = inject(CourseProgressService);
+  protected readonly i18n = inject(I18nService);
   private readonly document = inject(DOCUMENT);
 
   protected readonly ranks = CARD_RANKS;
   protected readonly suitOptions = SUIT_CHOICE_OPTIONS;
-  protected readonly landmarkKings = LANDMARK_KINGS;
-  protected readonly kingdomZones = KINGDOM_ZONES;
-  protected readonly tactileExamples = LESSON7_TACTILE_EXAMPLES;
   protected readonly toleranceLimit = PHYSICAL_TOLERANCE_CARDS;
+
+  protected readonly landmarkKings = computed<readonly LandmarkKingView[]>(() => {
+    const landmarks = this.i18n.t().lesson7.landmarks;
+    return LANDMARK_KING_SLOTS.map(({ position, card }) => {
+      const copy = landmarks[`${position}`];
+      return {
+        position,
+        card,
+        fractionLabel: copy.fractionLabel,
+        note: this.i18n.format(copy.note, { tolerance: PHYSICAL_TOLERANCE_CARDS }),
+      };
+    });
+  });
+
+  protected readonly kingdomZones = computed<readonly KingdomZoneMeta[]>(() => {
+    const zones = this.i18n.t().lesson7.tactile.zones;
+    return KINGDOM_ZONES.map((zone) => ({
+      ...zone,
+      ...zones[zone.id],
+    }));
+  });
+
+  protected readonly tactileExamples = computed<readonly TactileExampleItem[]>(() => {
+    const examples = this.i18n.t().lesson7.tactile.examples;
+    return TACTILE_EXAMPLE_SLOTS.map(({ key, card }) => ({
+      key,
+      card,
+      summary: examples[key],
+    }));
+  });
 
   protected readonly inspectedValue = signal<CardValue>(7);
   protected readonly inspectedSuit = signal<SuitCode>('D');
@@ -170,9 +177,14 @@ export class Lesson7 {
     describeAbsolutePosition(this.inspectedCard()),
   );
 
-  protected readonly inspectedZone = computed<KingdomZoneMeta>(() =>
-    getRelativeKingdomZone(this.inspectedBreakdown().internalPosition),
-  );
+  protected readonly inspectedZone = computed<KingdomZoneMeta>(() => {
+    const base = getRelativeKingdomZone(this.inspectedBreakdown().internalPosition);
+    const localized = this.i18n.t().lesson7.tactile.zones[base.id];
+    return {
+      ...base,
+      ...localized,
+    };
+  });
 
   constructor() {
     this.progress.recordLessonVisit('leccion-7');
@@ -180,6 +192,10 @@ export class Lesson7 {
 
   protected cardInkHex(suit: SuitCode): string {
     return getCardDeckInkHex(suit);
+  }
+
+  protected kingdomName(suit: SuitCode): string {
+    return this.i18n.t().lesson6.kingdoms[suit].name;
   }
 
   protected selectInspectorValue(value: CardValue): void {
@@ -207,4 +223,3 @@ export class Lesson7 {
     this.progress.markLessonCompleted('leccion-7');
   }
 }
-

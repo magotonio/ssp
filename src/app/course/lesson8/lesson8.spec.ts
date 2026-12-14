@@ -102,6 +102,7 @@ describe('Lección 8 · Los 13 principios', () => {
 
   describe('Pantalla interactiva (/curso/leccion-8)', () => {
     beforeEach(() => {
+      document.cookie = 'ssp_lang=es; path=/';
       TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
       clearCourseCookies(TestBed.inject(DOCUMENT));
     });

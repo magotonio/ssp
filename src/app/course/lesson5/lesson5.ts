@@ -1,6 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { I18nService } from '../../i18n/i18n.service';
+import { LanguageSwitcher } from '../../i18n/language-switcher';
 import { Icon } from '../../icon';
 import {
   CARD_RANKS,
@@ -15,13 +17,14 @@ import { CourseProgressService } from '../course-progress.service';
 import { SUIT_CHOICE_OPTIONS } from '../lesson3/suit-order-trainer';
 import { getCardDeckInkHex } from '../lesson4/next-card-trainer';
 import {
-  describeKingdomClassification,
+  describeLocalizedKingdomClassification,
   getCardCharacter,
   KINGDOM_BY_SUIT,
   KINGDOMS,
   KingdomCharacterMeta,
   KingdomMeta,
   KingdomTrainer,
+  LocalizedKingdomClassification,
 } from './kingdom-trainer';
 
 interface KingdomExampleItem {
@@ -32,57 +35,23 @@ interface KingdomExampleItem {
 interface KingdomBlockCardView {
   readonly card: SspCard;
   readonly character: KingdomCharacterMeta;
+  readonly characterSingular: string;
   readonly inkHex: string;
 }
 
-const LESSON5_EXAMPLES: readonly KingdomExampleItem[] = [
-  {
-    card: getSspCardByValueAndSuit(10, 'C'), // 10C
-    summary: 'Noble: dice la verdad → Reino de Corazones (2.º)',
-  },
-  {
-    card: getSspCardByValueAndSuit(13, 'T'), // KT
-    summary: 'Noble: dice la verdad → Reino de Tréboles (3.º)',
-  },
-  {
-    card: getSspCardByValueAndSuit(3, 'C'), // 3C
-    summary: 'Político: mismo color rojo → Reino de Diamantes (4.º)',
-  },
-  {
-    card: getSspCardByValueAndSuit(2, 'T'), // 2T
-    summary: 'Político: mismo color negro → Reino de Picas (1.º)',
-  },
-  {
-    card: getSspCardByValueAndSuit(8, 'C'), // 8C
-    summary: 'Científico: antecede a Corazones → Reino de Picas (1.º)',
-  },
-  {
-    card: getSspCardByValueAndSuit(5, 'T'), // 5T
-    summary: 'Científico: antecede a Tréboles → Reino de Corazones (2.º)',
-  },
-  {
-    card: getSspCardByValueAndSuit(7, 'D'), // 7D
-    summary: 'Científico: antecede a Diamantes → Reino de Tréboles (3.º)',
-  },
-  {
-    card: getSspCardByValueAndSuit(6, 'P'), // 6P
-    summary: 'Científico: antecede a Picas → Reino de Diamantes (4.º)',
-  },
-] as const;
-
 @Component({
   selector: 'app-lesson5',
-  imports: [RouterLink, Icon, SuitIcon, KingdomTrainer],
+  imports: [RouterLink, Icon, SuitIcon, KingdomTrainer, LanguageSwitcher],
   templateUrl: './lesson5.html',
   styleUrl: './lesson5.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Lesson5 {
   protected readonly progress = inject(CourseProgressService);
+  protected readonly i18n = inject(I18nService);
   private readonly document = inject(DOCUMENT);
 
   protected readonly kingdoms = KINGDOMS;
-  protected readonly examples = LESSON5_EXAMPLES;
   protected readonly ranks = CARD_RANKS;
   protected readonly suitOptions = SUIT_CHOICE_OPTIONS;
 
@@ -94,25 +63,44 @@ export class Lesson5 {
     this.progress.isLessonCompleted('leccion-5'),
   );
 
+  protected readonly examples = computed<readonly KingdomExampleItem[]>(() => {
+    const ex = this.i18n.t().lesson5.inspector.examples;
+    return [
+      { card: getSspCardByValueAndSuit(10, 'C'), summary: ex['10C'] },
+      { card: getSspCardByValueAndSuit(13, 'T'), summary: ex['KT'] },
+      { card: getSspCardByValueAndSuit(3, 'C'), summary: ex['3C'] },
+      { card: getSspCardByValueAndSuit(2, 'T'), summary: ex['2T'] },
+      { card: getSspCardByValueAndSuit(8, 'C'), summary: ex['8C'] },
+      { card: getSspCardByValueAndSuit(5, 'T'), summary: ex['5T'] },
+      { card: getSspCardByValueAndSuit(7, 'D'), summary: ex['7D'] },
+      { card: getSspCardByValueAndSuit(6, 'P'), summary: ex['6P'] },
+    ];
+  });
+
   protected readonly selectedKingdomBlock = computed<KingdomMeta>(
     () => KINGDOM_BY_SUIT[this.selectedBlockSuit()],
   );
 
   protected readonly selectedBlockCards = computed<readonly KingdomBlockCardView[]>(() => {
     const block = this.selectedKingdomBlock();
-    return SSP_STACK.slice(block.startPosition - 1, block.endPosition).map((card) => ({
-      card,
-      character: getCardCharacter(card.value),
-      inkHex: getCardDeckInkHex(card.suit),
-    }));
+    const characters = this.i18n.t().lesson5.characters;
+    return SSP_STACK.slice(block.startPosition - 1, block.endPosition).map((card) => {
+      const character = getCardCharacter(card.value);
+      return {
+        card,
+        character,
+        characterSingular: characters[character.id].singular,
+        inkHex: getCardDeckInkHex(card.suit),
+      };
+    });
   });
 
   protected readonly inspectedCard = computed<SspCard>(() =>
     getSspCardByValueAndSuit(this.inspectedValue(), this.inspectedSuit()),
   );
 
-  protected readonly inspectedDetail = computed(() =>
-    describeKingdomClassification(this.inspectedCard()),
+  protected readonly inspectedDetail = computed<LocalizedKingdomClassification>(() =>
+    describeLocalizedKingdomClassification(this.inspectedCard(), this.i18n),
   );
 
   constructor() {
@@ -152,4 +140,3 @@ export class Lesson5 {
     this.progress.markLessonCompleted('leccion-5');
   }
 }
-

@@ -1,0 +1,288 @@
+{
+  "header": {
+    "completed": "Lección 3 completada"
+  },
+  "intro": {
+    "eyebrow": "LECCIÓN 3 · EL ORDEN DE LOS PALOS",
+    "badge": "Memoria visual y ciclo",
+    "title": "La secuencia canónica de los palos",
+    "leadBefore": "Ya sabes calcular qué índice sigue a cualquier otro; ahora completamos la otra mitad del sistema: memorizar sin esfuerzo el ",
+    "leadStrong1": "orden cíclico de los cuatro palos",
+    "leadMid": " empleado en la ordenación SSP: ",
+    "leadStrong2": "Picas, Corazones, Tréboles y Diamantes (Rombos)",
+    "leadAfter": ".",
+    "goToTrainer": "Ir al entrenador ↓",
+    "cycleTitle": "Ciclo continuo del 1 al 4 (Negro · Rojo · Negro · Rojo)",
+    "cycleAria": "Secuencia estándar de los cuatro palos",
+    "suitMetaLine": "Color {color} · {points}",
+    "cycleClosedBefore": "El ciclo es cerrado y continuo: después de ",
+    "cycleClosedStrong1": "Diamantes / Rombos (4)",
+    "cycleClosedMid": " vuelve siempre a empezar en ",
+    "cycleClosedStrong2": "Picas (1)",
+    "cycleClosedAfter": ".",
+    "suits": {
+      "P": {
+        "altName": "",
+        "pointsSummary": "1 punta"
+      },
+      "C": {
+        "altName": "",
+        "pointsSummary": "2 sobresalientes"
+      },
+      "T": {
+        "altName": "",
+        "pointsSummary": "3 sobresalientes"
+      },
+      "D": {
+        "altName": "Rombos",
+        "pointsSummary": "4 puntas"
+      }
+    }
+  },
+  "anatomySection": {
+    "eyebrow": "LÓGICA VISUAL · DE 1 A 4 PUNTAS O SOBRESALIENTES",
+    "title": "El propio dibujo de cada palo te dice su número (1, 2, 3 y 4)",
+    "descBefore": "No necesitas memorizar el orden a ciegas: basta con observar cuántas ",
+    "descStrong1": "puntas o partes sobresalientes",
+    "descMid1": " tiene el símbolo de cada palo. Así entiendes de un vistazo por qué ",
+    "descStrong2": "Picas es 1",
+    "descMid2": ", ",
+    "descStrong3": "Corazones es 2",
+    "descMid3": ", ",
+    "descStrong4": "Tréboles es 3",
+    "descMid4": " y ",
+    "descStrong5": "Rombos es 4",
+    "descAfter": ":",
+    "badge": "Regla visual 1–2–3–4"
+  },
+  "mnemonics": {
+    "sectionAria": "Recursos mnemotécnicos y estandarización",
+    "verbal": {
+      "badge": "Palabras clave y siglas",
+      "title": "Palabras mnemotécnicas para recitar el ciclo",
+      "desc": "Además de la forma visual de las puntas, puedes fijar la secuencia fonéticamente con una sola palabra clave:",
+      "primary": {
+        "title": "«PICOTRIDIA» (o «PICOTUDO»)",
+        "badge": "4 sílabas = 4 palos",
+        "parts": {
+          "P": {
+            "fragment": "PI",
+            "suitLabel": "Picas"
+          },
+          "C": {
+            "fragment": "CO",
+            "suitLabel": "Corazones"
+          },
+          "T": {
+            "fragment": "TRI",
+            "suitLabel": "Tréboles"
+          },
+          "D": {
+            "fragment": "DIA",
+            "suitLabel": "Diamantes"
+          }
+        },
+        "footnoteBefore": "Variante muy fácil de recordar: ",
+        "footnoteStrong": "PI-CO-TU-DO",
+        "footnoteAfter": " (Picas · Corazones · Tréboles · Diamantes)."
+      },
+      "secondary": {
+        "title": "Siglas en inglés: S · H · C · D",
+        "parts": {
+          "P": {
+            "fragment": "S",
+            "suitLabel": "Spades (Picas)"
+          },
+          "C": {
+            "fragment": "H",
+            "suitLabel": "Hearts (Corazones)"
+          },
+          "T": {
+            "fragment": "C",
+            "suitLabel": "Clubs (Tréboles)"
+          },
+          "D": {
+            "fragment": "D",
+            "suitLabel": "Diamonds (Rombos)"
+          }
+        },
+        "footnote": "Coincide con el clásico orden anglosajón CHaSeD comenzando desde Spades (Picas)."
+      }
+    },
+    "standard": {
+      "badge": "Estándar oficial SSP",
+      "title": "Por qué estandarizamos Picas → Corazones → Tréboles → Diamantes",
+      "descBefore": "Desde un punto de vista puramente matemático, cualquier mago podría adaptar otro orden personal de palos si mantuviera la misma estructura. Sin embargo, adoptar ",
+      "descStrong1": "Picas → Corazones → Tréboles → Diamantes",
+      "descMid": " como ",
+      "descStrong2": "estándar único en los vídeos y aplicaciones de la SSP",
+      "descAfter": " te aporta ventajas clave:",
+      "point1Title": "1. Lenguaje común y entrenamiento directo",
+      "point1Before": "Todas las referencias rápidas (como empezar en el ",
+      "point1Strong1": "9 de Picas",
+      "point1Mid": " en posición 1 y cerrar en el ",
+      "point1Strong2": "Rey de Diamantes",
+      "point1After": " en posición 52) coinciden exactamente con los entrenadores de esta plataforma.",
+      "point2Title": "2. Alternancia natural Negro / Rojo y palos gemelos",
+      "point2Before": "Los palos impares (",
+      "point2Odd1": "1 Picas",
+      "point2And1": " y ",
+      "point2Odd2": "3 Tréboles",
+      "point2Mid1": ") son ",
+      "point2Black": "negros",
+      "point2Mid2": ", y los pares (",
+      "point2Even1": "2 Corazones",
+      "point2And2": " y ",
+      "point2Even2": "4 Diamantes",
+      "point2Mid3": ") son ",
+      "point2Red": "rojos",
+      "point2Mid4": ". Así, avanzar ",
+      "point2Step1": "+1 palo",
+      "point2Mid5": " cambia siempre de color, y avanzar ",
+      "point2Step2": "+2 palos",
+      "point2Mid6": " salta directamente al palo gemelo del mismo color (",
+      "point2And3": " y ",
+      "point2After": ").",
+      "tipBefore": "Dominar tanto el paso al ",
+      "tipStrong1": "siguiente palo (+1)",
+      "tipMid": " como el salto al ",
+      "tipStrong2": "palo gemelo (+2)",
+      "tipAfter": " te hará volar en la Lección 4."
+    }
+  },
+  "trainerSection": {
+    "eyebrow": "PRÁCTICA INTERACTIVA · AUTOMATIZA LA RUEDA",
+    "title": "Entrenador del orden de los palos",
+    "descBefore": "Practica el ciclo hasta que la respuesta sea instantánea. Puedes alternar entre adivinar el ",
+    "descStrong1": "siguiente palo (+1)",
+    "descMid1": ", identificar cada palo por su ",
+    "descStrong2": "número de puntas (1–4)",
+    "descMid2": " o combinar ",
+    "descStrong3": "saltos de +1 y +2 palos",
+    "descAfter": ".",
+    "badge": "3 modos de práctica",
+    "physicalTipTitle": "Ejercicio rápido con cartas físicas:",
+    "physicalTipBody": "saca los 4 Ases de tu baraja, mézclalos dorso arriba y voltea uno tras otro diciendo al instante cuántas puntas tiene (1–4) y qué palo le sigue en la rueda."
+  },
+  "closing": {
+    "eyebrow": "CIERRE · PREPARACIÓN PARA LA INTEGRACIÓN FINAL",
+    "title": "Todo listo para unir índices y palos",
+    "descBefore": "Ya tienes las dos piezas fundamentales por separado: la regla numérica de los ",
+    "descStrong1": "índices",
+    "descMid1": " (Lección 2) y la secuencia cíclica de los ",
+    "descStrong2": "palos",
+    "descMid2": " (Lección 3). En la ",
+    "descStrong3": "próxima lección",
+    "descAfter": " unificaremos ambas reglas para calcular la carta siguiente completa en toda la baraja de 52 cartas.",
+    "completeBtn": "Completar Lección 3",
+    "completedBtn": "Lección 3 completada",
+    "nextLesson": "Ir a la Lección 4",
+    "reviewPrev": "Repasar Lección 2",
+    "backHome": "Volver a la portada",
+    "completedStatus": "¡Magnífico! Tu progreso en la Lección 3 ha quedado guardado en este navegador."
+  },
+  "diagram": {
+    "introBefore": "Cada marcador numerado señala las ",
+    "introStrong": "puntas o sobresalientes",
+    "introAfter": " que dan su posición al palo. Pulsa cualquier figura para inspeccionarla:",
+    "hideMarkers": "Ocultar marcadores (probar vista limpia)",
+    "showMarkers": "Mostrar marcadores numerados",
+    "gridAria": "Representación gráfica de puntas y sobresalientes por palo",
+    "cardAria": "{order}. {name}: {count}",
+    "suitOrderBadge": "Palo {order}",
+    "svgAria": "Esquema visual de {name} mostrando {count}",
+    "stemNote": "pie / base (no cuenta)",
+    "deckColorInfo": "Color en baraja: {color} ({parity})",
+    "parityOdd": "Impar",
+    "parityEven": "Par",
+    "nextSuitLabel": "Siguiente palo (+1)",
+    "twinSuitLabel": "Palo gemelo (+2, mismo color)",
+    "suits": {
+      "P": {
+        "displayName": "Picas",
+        "shortHint": "1 punta aguda arriba",
+        "countBadge": "1 punta",
+        "featureKindLabel": "1 pico superior",
+        "explanation": "La pica culmina arriba en una única punta afilada. Su pequeño pie inferior actúa solo como base o tallo de apoyo, por lo que representa el número 1."
+      },
+      "C": {
+        "displayName": "Corazones",
+        "shortHint": "2 curvas superiores",
+        "countBadge": "2 sobresalientes",
+        "featureKindLabel": "2 curvas / lóbulos superiores",
+        "explanation": "Al mirar la parte superior del corazón destacan claramente dos lóbulos o curvas redondeadas que sobresalen en paralelo, dándole el valor 2."
+      },
+      "T": {
+        "displayName": "Tréboles",
+        "shortHint": "3 hojas redondeadas",
+        "countBadge": "3 sobresalientes",
+        "featureKindLabel": "3 hojas sobresalientes",
+        "explanation": "El trébol despliega tres hojas bien diferenciadas (una arriba y dos a los lados). Igual que en la pica, el tallo inferior es solo el pie y no se cuenta: valor 3."
+      },
+      "D": {
+        "displayName": "Diamantes (Rombos)",
+        "shortHint": "4 esquinas o vértices",
+        "countBadge": "4 puntas",
+        "featureKindLabel": "4 puntas o esquinas",
+        "explanation": "El diamante o rombo es una figura geométrica de cuatro vértices afilados (arriba, derecha, abajo e izquierda), lo que lo asocia de inmediato con el número 4."
+      }
+    }
+  },
+  "trainer": {
+    "modeGroupAria": "Modo de práctica de palos",
+    "modeNext": "Siguiente palo (+1)",
+    "modePoints": "Por nº de puntas (1–4)",
+    "modeSteps": "Salto +1 o +2 palos",
+    "scoreboardAria": "Marcador del entrenador de palos",
+    "hits": "Aciertos",
+    "misses": "Fallos",
+    "accuracy": "Precisión",
+    "resetCounter": "Resetear contador",
+    "pointsLabel": "Posición / puntas",
+    "pointsAria": "Palo número {order}: {description}",
+    "currentSuitLabel": "Palo actual",
+    "currentSuitAria": "Palo actual: {name}",
+    "stepBadgeOne": "Avanza +1 palo",
+    "stepBadgeTwo": "Avanza +2 palos (gemelo)",
+    "questionPointsBefore": "¿Qué palo ocupa el lugar ",
+    "questionPointsAfter": " ({description})?",
+    "instructionPointsOne": "Elige el palo cuya forma tiene exactamente 1 punta:",
+    "instructionPointsMany": "Elige el palo cuya forma tiene exactamente {order} puntas o sobresalientes:",
+    "questionStepsTwoBefore": "Si avanzas ",
+    "questionStepsTwoStrong": "+2 palos",
+    "questionStepsTwoMid": " desde ",
+    "questionStepsTwoAfter": ", ¿a cuál llegas?",
+    "instructionStepsTwo": "Recuerda: un salto de 2 posiciones te lleva siempre al palo gemelo del mismo color.",
+    "questionNextBefore": "¿Qué palo sigue inmediatamente después de ",
+    "questionNextAfter": "?",
+    "instructionNext": "Pulsa el siguiente palo en la rueda canónica SSP:",
+    "choicesAria": "Palos disponibles para responder",
+    "chooseAria": "Elegir {name}",
+    "idleHintBefore": "Apóyate en las puntas (",
+    "idleHintMid": ") o en la palabra clave ",
+    "idleHintKeyword": "PI-CO-TRI-DIA",
+    "idleHintAfter": ".",
+    "suitLabels": {
+      "P": "Picas",
+      "C": "Corazones",
+      "T": "Tréboles",
+      "D": "Diamantes (Rombos)"
+    },
+    "pointDescriptions": {
+      "1": "1 punta aguda",
+      "2": "2 sobresalientes (curvas)",
+      "3": "3 sobresalientes (hojas)",
+      "4": "4 puntas (esquinas)"
+    },
+    "hitPointsHeading": "¡Acierto! El palo nº {order} es {suit}.",
+    "hitPointsDetail": "Tiene {description} en la secuencia PI-CO-TRI-DIA.",
+    "hitStepTwoHeading": "¡Acierto! Avanzando 2 palos desde {from} llegas a {to}.",
+    "hitStepTwoDetail": "Al avanzar 2 posiciones saltas al palo gemelo del mismo color.",
+    "hitNextHeading": "¡Acierto! Después de {from} sigue {to}.",
+    "hitNextDetail": "Ciclo: Picas (1) → Corazones (2) → Tréboles (3) → Diamantes (4) → Picas.",
+    "missHeading": "¡Fallo! {selected} no es la respuesta correcta. Prueba de nuevo.",
+    "missHintPoints": "Pista: busca la figura con {description} (PI-CO-TRI-DIA).",
+    "missHintStepTwo": "Pista: al sumar +2 desde {from} debes ir al otro palo de su mismo color.",
+    "missHintNext": "Pista: {from} es el palo {order}; el siguiente es el palo {nextOrder} en PI-CO-TRI-DIA."
+  }
+}

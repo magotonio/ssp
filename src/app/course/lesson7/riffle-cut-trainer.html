@@ -1,9 +1,11 @@
+@let tr = i18n.t().lesson7.trainer;
+
 <div class="flex flex-col gap-4.5 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200">
   <!-- Selector de las 4 fases de entrenamiento -->
   <div
     class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"
     role="tablist"
-    aria-label="Fases del entrenamiento de corte y localización"
+    [attr.aria-label]="tr.phasesTablistAria"
     data-testid="cut-trainer-phases"
   >
     @for (phase of phases; track phase.id) {
@@ -29,9 +31,9 @@
               {{ phase.stepNumber }}
             }
           </span>
-          <span class="text-[11px] font-bold text-slate-500 truncate">{{ phase.badgeLabel }}</span>
+          <span class="text-[11px] font-bold text-slate-500 truncate">{{ phaseCopy(phase.id).badgeLabel }}</span>
         </div>
-        <strong class="text-[13px] text-slate-900 leading-snug">{{ phase.shortLabel }}</strong>
+        <strong class="text-[13px] text-slate-900 leading-snug">{{ phaseCopy(phase.id).shortLabel }}</strong>
       </button>
     }
   </div>
@@ -39,18 +41,18 @@
   <!-- Cabecera de la fase activa y marcadores -->
   <div class="flex flex-col gap-3 pb-3.5 border-b border-slate-200">
     <div class="flex flex-col gap-1">
-      <h3 class="text-[16px] text-slate-900">{{ activePhase().title }}</h3>
-      <p class="text-[13px] text-slate-600 leading-relaxed">{{ activePhase().description }}</p>
+      <h3 class="text-[16px] text-slate-900">{{ activePhaseCopy().title }}</h3>
+      <p class="text-[13px] text-slate-600 leading-relaxed">{{ activePhaseCopy().description }}</p>
     </div>
 
     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div
         class="flex flex-wrap items-center gap-2 sm:gap-2.5"
-        aria-label="Marcadores de la fase actual"
+        [attr.aria-label]="tr.scoreboardAria"
       >
         @if (isCycle52Phase()) {
           <div class="score-pill score-pill-progress" data-testid="cut-trainer-progress">
-            <span class="score-label">Ciclo</span>
+            <span class="score-label">{{ tr.cycleLabel }}</span>
             <strong class="score-value tabular-nums">
               {{ isCycleCompleted() ? deckSize : cycleStepNumber() }} / {{ deckSize }}
             </strong>
@@ -58,13 +60,13 @@
 
           <div class="score-pill score-pill-timer" data-testid="cut-trainer-timer">
             <app-icon name="clock" />
-            <span class="score-label">Tiempo</span>
+            <span class="score-label">{{ tr.timeLabel }}</span>
             <strong class="score-value tabular-nums">{{ formattedTime() }}</strong>
             @if (!isCycleCompleted()) {
               <button
                 type="button"
                 class="timer-toggle-btn"
-                [attr.aria-label]="isTimerRunning() ? 'Pausar cronómetro' : 'Iniciar cronómetro'"
+                [attr.aria-label]="isTimerRunning() ? tr.pauseTimerAria : tr.startTimerAria"
                 [attr.aria-pressed]="isTimerRunning()"
                 data-testid="cut-trainer-timer-toggle"
                 (click)="toggleTimer()"
@@ -75,10 +77,10 @@
           </div>
         } @else {
           <div class="score-pill score-pill-progress" data-testid="cut-trainer-progress">
-            <span class="score-label">Calibración</span>
+            <span class="score-label">{{ tr.calibrationLabel }}</span>
             <strong class="score-value tabular-nums">
               @if (isCurrentPhaseCompleted()) {
-                Superada ✓
+                {{ tr.calibrationPassed }}
               } @else {
                 {{ phaseResolvedCount() }} / {{ activePhase().goalCount }}
               }
@@ -87,23 +89,23 @@
         }
 
         <div class="score-pill score-pill-hits" data-testid="cut-trainer-exact">
-          <span class="score-label">Exactos</span>
+          <span class="score-label">{{ tr.exactLabel }}</span>
           <strong class="score-value tabular-nums">{{ exactCuts() }}</strong>
         </div>
 
         <div class="score-pill score-pill-neutral" data-testid="cut-trainer-tolerance">
-          <span class="score-label">Margen ±{{ toleranceLimit }}</span>
+          <span class="score-label">{{ i18n.format(tr.toleranceLabel, { tolerance: toleranceLimit }) }}</span>
           <strong class="score-value tabular-nums">{{ toleranceCuts() }}</strong>
         </div>
 
         <div class="score-pill score-pill-misses" data-testid="cut-trainer-misses">
-          <span class="score-label">Fallos</span>
+          <span class="score-label">{{ tr.missesLabel }}</span>
           <strong class="score-value tabular-nums">{{ totalMisses() }}</strong>
         </div>
 
         @if (averageDeviationLabel(); as avgDev) {
           <div class="score-pill score-pill-neutral">
-            <span class="score-label">Desvío medio</span>
+            <span class="score-label">{{ tr.avgDeviationLabel }}</span>
             <strong class="score-value tabular-nums">±{{ avgDev }}</strong>
           </div>
         }
@@ -116,7 +118,7 @@
         (click)="resetCurrentPhase()"
       >
         <span class="inline-flex w-4 h-4"><app-icon name="reset" /></span>
-        <span>{{ isCycle52Phase() ? 'Resetear ciclo' : 'Reiniciar fase' }}</span>
+        <span>{{ isCycle52Phase() ? tr.resetCycleBtn : tr.resetPhaseBtn }}</span>
       </button>
     </div>
 
@@ -125,7 +127,7 @@
       <div
         class="w-full h-2 rounded-full bg-slate-200 overflow-hidden"
         role="progressbar"
-        [attr.aria-label]="'Progreso de ' + activePhase().shortLabel"
+        [attr.aria-label]="i18n.format(tr.progressAria, { phase: activePhaseCopy().shortLabel })"
         [attr.aria-valuenow]="phaseProgressPercent()"
         aria-valuemin="0"
         aria-valuemax="100"
@@ -137,14 +139,13 @@
       </div>
       <div class="flex items-center justify-between text-[11.5px] text-slate-500">
         @if (isCycle52Phase()) {
-          <span>52 cartas mezcladas al azar sin repetición</span>
+          <span>{{ tr.cycleProgressSubtitle }}</span>
           <span class="font-semibold tabular-nums">
-            {{ phaseResolvedCount() }} de {{ deckSize }} localizadas
+            {{ i18n.format(tr.cycleProgressCount, { resolved: phaseResolvedCount(), total: deckSize }) }}
           </span>
         } @else {
           <span>
-            Objetivo: clavar la carta #{{ activePhase().fixedTargetPosition }} o calibrar
-            {{ activePhase().goalCount }} cortes calculando el desvío
+            {{ i18n.format(tr.calibrationGoal, { position: activePhase().fixedTargetPosition ?? '', goal: activePhase().goalCount }) }}
           </span>
           <span class="font-semibold tabular-nums">{{ phaseProgressPercent() }}%</span>
         }
@@ -165,10 +166,10 @@
           <span class="stat-icon sage"><app-icon name="check" /></span>
           <div class="flex flex-col gap-0.5">
             <span class="text-xs font-bold uppercase tracking-wide text-[#397153]">
-              Fase 4 superada · Baraja completa
+              {{ tr.summaryEyebrow }}
             </span>
             <h4 class="text-[18px] font-bold text-slate-900">
-              ¡Has localizado al corte las 52 cartas de la ordenación SSP!
+              {{ tr.summaryTitle }}
             </h4>
           </div>
         </div>
@@ -180,38 +181,38 @@
           (click)="resetCurrentPhase()"
         >
           <app-icon name="reset" />
-          <span>Nuevo ciclo de 52 cartas</span>
+          <span>{{ tr.newCycleBtn }}</span>
         </button>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
         <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-col gap-0.5">
-          <span class="text-xs font-semibold text-slate-500">Tiempo total</span>
+          <span class="text-xs font-semibold text-slate-500">{{ tr.totalTimeLabel }}</span>
           <strong class="text-lg font-extrabold text-slate-900 tabular-nums">
             {{ formattedTime() }}
           </strong>
-          <span class="text-[11px] text-slate-500">{{ averageSecondsPerCard() }} s / carta</span>
+          <span class="text-[11px] text-slate-500">{{ i18n.format(tr.secPerCard, { seconds: averageSecondsPerCard() }) }}</span>
         </div>
         <div class="p-3 rounded-lg bg-[#f0fdf4] border border-[#bbf7d0] flex flex-col gap-0.5">
-          <span class="text-xs font-semibold text-[#166534]">Cortes exactos</span>
+          <span class="text-xs font-semibold text-[#166534]">{{ tr.exactCutsLabel }}</span>
           <strong class="text-lg font-extrabold text-[#15803d] tabular-nums">
             {{ exactCuts() }} / {{ deckSize }}
           </strong>
         </div>
         <div class="p-3 rounded-lg bg-[#fdf0e5] border border-[#fed7aa] flex flex-col gap-0.5">
-          <span class="text-xs font-semibold text-[#9c4c1f]">En margen ±{{ toleranceLimit }}</span>
+          <span class="text-xs font-semibold text-[#9c4c1f]">{{ i18n.format(tr.withinToleranceLabel, { tolerance: toleranceLimit }) }}</span>
           <strong class="text-lg font-extrabold text-[#7c2d12] tabular-nums">
             {{ toleranceCuts() }} / {{ deckSize }}
           </strong>
         </div>
         <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-col gap-0.5">
-          <span class="text-xs font-semibold text-slate-500">Desvío medio</span>
+          <span class="text-xs font-semibold text-slate-500">{{ tr.avgDeviationLabel }}</span>
           <strong class="text-lg font-extrabold text-slate-900 tabular-nums">
-            ±{{ averageDeviationLabel() ?? '0,0' }} cartas
+            {{ i18n.format(tr.avgDeviationCards, { avg: averageDeviationLabel() ?? tr.zeroDecimal }) }}
           </strong>
         </div>
         <div class="p-3 rounded-lg bg-[#fff1f2] border border-[#fecdd3] flex flex-col gap-0.5">
-          <span class="text-xs font-semibold text-[#9f1239]">Fallos</span>
+          <span class="text-xs font-semibold text-[#9f1239]">{{ tr.missesLabel }}</span>
           <strong class="text-lg font-extrabold text-[#be123c] tabular-nums">
             {{ totalMisses() }}
           </strong>
@@ -238,7 +239,7 @@
         <div
           class="mini-playing-card shrink-0"
           [style.color]="targetCardInkHex()"
-          [attr.aria-label]="'Carta objetivo: ' + targetCard().fullName"
+          [attr.aria-label]="i18n.format(tr.targetCardAria, { card: i18n.cardFullName(targetCard()) })"
         >
           <span class="absolute top-1.5 left-2 text-[10px] font-extrabold leading-none" aria-hidden="true">
             {{ targetCard().rank }}
@@ -255,26 +256,26 @@
         <div class="flex flex-col gap-1 min-w-0">
           <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">
             @if (isCycle52Phase()) {
-              Carta {{ cycleStepNumber() }} de {{ deckSize }} · Localiza al corte
+              {{ i18n.format(tr.targetCycleHeader, { step: cycleStepNumber(), total: deckSize }) }}
             } @else {
-              Objetivo de corte · {{ activePhase().badgeLabel }}
+              {{ i18n.format(tr.targetPhaseHeader, { badge: activePhaseCopy().badgeLabel }) }}
             }
           </span>
           <strong class="text-[15.5px] text-slate-900 leading-snug">
             @if (!isCycle52Phase()) {
-              Cortar {{ activePhase().fixedTargetPosition }} cartas ({{ targetCard().fullName }})
+              {{ i18n.format(tr.targetPhaseTitle, { position: activePhase().fixedTargetPosition ?? '', card: i18n.cardFullName(targetCard()) }) }}
             } @else {
-              {{ targetCard().fullName }}
+              {{ i18n.cardFullName(targetCard()) }}
             }
           </strong>
           <span class="text-[12.5px] text-slate-600 leading-snug">
             @if (stage() === 'resolved') {
-              Posición real en SSP:
+              {{ tr.targetResolvedPos }}
               <strong class="text-slate-900">#{{ targetCard().position }}</strong>
             } @else if (isCycle52Phase()) {
-              Deduce su reino + posición interna, riflea y suelta en ese lugar.
+              {{ tr.targetCycleHint }}
             } @else {
-              Estima a ojo la posición #{{ activePhase().fixedTargetPosition }} sobre las 52 cartas y suelta.
+              {{ i18n.format(tr.targetPhaseHint, { position: activePhase().fixedTargetPosition ?? '' }) }}
             }
           </span>
         </div>
@@ -291,7 +292,7 @@
             [class.mini-playing-card-hit]="evalResult.isExact"
             [class.mini-playing-card-miss]="stage() === 'out-of-tolerance'"
             [style.color]="cardInkHex(evalResult.cutCard.suit)"
-            [attr.aria-label]="'Has cortado en: ' + evalResult.cutCard.fullName"
+            [attr.aria-label]="i18n.format(tr.cutCardAria, { card: i18n.cardFullName(evalResult.cutCard) })"
           >
             <span class="absolute top-1.5 left-2 text-[10px] font-extrabold leading-none" aria-hidden="true">
               {{ evalResult.cutCard.rank }}
@@ -311,44 +312,54 @@
 
           <div class="flex flex-col gap-1 min-w-0">
             <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">
-              Carta vista al cortar
+              {{ tr.cutCardHeader }}
             </span>
             <strong class="text-[15.5px] text-slate-900 leading-snug">
-              Has cortado en: {{ evalResult.cutCard.fullName }}
+              {{ i18n.format(tr.cutCardTitle, { card: i18n.cardFullName(evalResult.cutCard) }) }}
             </strong>
             <span class="text-[12.5px] text-slate-600 leading-snug">
               @if (evalResult.isExact) {
                 <strong class="text-[#15803d]">
-                  ¡Coincide con la carta elegida! (#{{ evalResult.cutPosition }})
+                  {{ i18n.format(tr.cutExactMatch, { position: evalResult.cutPosition }) }}
                 </strong>
               } @else if (stage() === 'out-of-tolerance') {
                 <strong class="text-[#be123c]">
-                  Has cortado a {{ evalResult.distance }} {{ evalResult.distance === 1 ? 'carta' : 'cartas' }} (fuera del margen de ±{{ toleranceLimit }}). Fallo: vuelve a riflear.
+                  {{
+                    i18n.format(tr.cutOutOfTolerance, {
+                      distance: evalResult.distance,
+                      cardWord: cardWord(evalResult.distance),
+                      tolerance: toleranceLimit,
+                    })
+                  }}
                 </strong>
               } @else if (stage() === 'resolved') {
-                Estaba en la posición
+                {{ tr.cutResolvedPrefix }}
                 <strong class="text-slate-900">#{{ evalResult.cutPosition }}</strong>
-                (a {{ evalResult.distance }}
-                {{ evalResult.distance === 1 ? 'carta' : 'cartas' }}
-                {{ evalResult.direction === 'above' ? 'por arriba' : 'por abajo' }}).
+                {{
+                  i18n.format(tr.cutResolvedDetail, {
+                    distance: evalResult.distance,
+                    cardWord: cardWord(evalResult.distance),
+                    direction: directionLabel(evalResult.direction),
+                  })
+                }}
               } @else {
-                Dentro del margen (±{{ toleranceLimit }}). Indica abajo cuántas cartas te has ido por arriba o por abajo.
+                {{ i18n.format(tr.cutAwaitingHint, { tolerance: toleranceLimit }) }}
               }
             </span>
           </div>
         } @else {
           <div class="mini-playing-card mini-playing-card-placeholder shrink-0" aria-hidden="true">
-            <span class="text-xs font-bold text-slate-400">Corte</span>
+            <span class="text-xs font-bold text-slate-400">{{ tr.cutPlaceholderBadge }}</span>
           </div>
           <div class="flex flex-col gap-1 min-w-0">
             <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">
-              Carta vista al cortar
+              {{ tr.cutCardHeader }}
             </span>
             <strong class="text-[14.5px] text-slate-700 leading-snug">
-              Esperando tu corte en la barra…
+              {{ tr.cutWaitingTitle }}
             </strong>
             <span class="text-[12.5px] text-slate-500 leading-snug">
-              Al soltar el marcador verás qué carta asoma por la cara del paquete cortado.
+              {{ tr.cutWaitingDesc }}
             </span>
           </div>
         }
@@ -359,7 +370,7 @@
     <div class="p-4 sm:p-5 rounded-[11px] bg-white border border-slate-200 flex flex-col gap-3">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-bold text-slate-700">
-          ← Arriba · Dorso (#1)
+          {{ tr.barTopLabel }}
         </span>
 
         <span
@@ -371,27 +382,37 @@
         >
           @if (stage() === 'ready') {
             @if (isDragging() && riffleSlot() >= 1) {
-              Rifleando el mazo… suelta en este punto para cortar
+              {{ tr.statusRiffling }}
             } @else if (riffleSlot() >= 1) {
-              Posición preparada · Pulsa Intro o Espacio para cortar aquí
+              {{ tr.statusKeyboardReady }}
             } @else {
-              Arrastra el marcador naranja, riflea las cartas y suelta para cortar
+              {{ tr.statusIdle }}
             }
           } @else if (stage() === 'out-of-tolerance' && lastEvaluation(); as evalOut) {
-            Corte fuera de margen ({{ evalOut.cutCard.code }} en #{{ evalOut.cutPosition }}) · Vuelve a riflear
+            {{
+              i18n.format(tr.statusOutOfTolerance, {
+                code: i18n.cardCode(evalOut.cutCard),
+                position: evalOut.cutPosition,
+              })
+            }}
           } @else if (stage() === 'awaiting-deviation' && lastEvaluation(); as evalWait) {
-            Corte detenido en {{ evalWait.cutCard.code }} · Indica abajo tu desvío
+            {{ i18n.format(tr.statusAwaitingDeviation, { code: i18n.cardCode(evalWait.cutCard) }) }}
           } @else if (stage() === 'resolved' && lastEvaluation(); as evalDone) {
             @if (evalDone.isExact) {
-              ¡Diana exacta en la posición #{{ evalDone.cutPosition }}!
+              {{ i18n.format(tr.statusExactBullseye, { position: evalDone.cutPosition }) }}
             } @else {
-              Comparativa en barra: tu corte (#{{ evalDone.cutPosition }}) frente a la buscada (#{{ evalDone.targetCard.position }})
+              {{
+                i18n.format(tr.statusComparison, {
+                  cutPos: evalDone.cutPosition,
+                  targetPos: evalDone.targetCard.position,
+                })
+              }}
             }
           }
         </span>
 
         <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-bold text-slate-700">
-          Abajo · Fondo (#52) →
+          {{ tr.barBottomLabel }}
         </span>
       </div>
 
@@ -436,7 +457,7 @@
                 data-testid="riffle-target-pin"
               >
                 <span class="whitespace-nowrap px-1.5 py-0.5 rounded bg-[#15803d] text-white text-[11px] font-extrabold">
-                  #{{ evalResolved.targetCard.position }} · {{ evalResolved.targetCard.code }}
+                  #{{ evalResolved.targetCard.position }} · {{ i18n.cardCode(evalResolved.targetCard) }}
                 </span>
                 <span class="w-0.5 h-3 bg-[#15803d]" aria-hidden="true"></span>
               </div>
@@ -458,16 +479,16 @@
             [style.left]="handleLeftCss()"
             [attr.tabindex]="stage() === 'ready' || stage() === 'out-of-tolerance' ? 0 : -1"
             role="slider"
-            aria-label="Marcador de rifleado y corte. Arrastra por la barra y suelta, o usa las flechas izquierda y derecha y pulsa Intro para cortar."
+            [attr.aria-label]="tr.sliderAria"
             aria-valuemin="0"
             [attr.aria-valuemax]="deckSize"
             [attr.aria-valuenow]="activeDisplaySlot() > 0 ? 1 : 0"
             [attr.aria-valuetext]="
               stage() === 'ready' || stage() === 'out-of-tolerance'
                 ? riffleSlot() > 0
-                  ? 'Rifleando sobre el mazo, pulsa Intro para soltar y cortar'
-                  : 'En posición inicial, arrastra o pulsa flecha derecha para riflear'
-                : 'Corte realizado'
+                  ? tr.sliderValueRiffling
+                  : tr.sliderValueIdle
+                : tr.sliderValueDone
             "
             data-testid="riffle-cutter-handle"
             (keydown)="onHandleKeydown($event)"
@@ -479,11 +500,11 @@
               [class.bg-slate-800]="!(stage() === 'resolved' && lastEvaluation()?.isExact) && stage() !== 'out-of-tolerance'"
             >
               @if (stage() === 'ready') {
-                {{ riffleSlot() > 0 ? 'Suelta' : 'Riflear' }}
+                {{ riffleSlot() > 0 ? tr.handleRelease : tr.handleRiffle }}
               } @else if (stage() === 'out-of-tolerance' && lastEvaluation(); as evalOut) {
-                {{ evalOut.cutCard.code }}
+                {{ i18n.cardCode(evalOut.cutCard) }}
               } @else if (stage() === 'awaiting-deviation' && lastEvaluation(); as evalWait) {
-                {{ evalWait.cutCard.code }}
+                {{ i18n.cardCode(evalWait.cutCard) }}
               } @else if (lastEvaluation(); as evalDone) {
                 #{{ evalDone.cutPosition }}
               }
@@ -520,7 +541,7 @@
 
       @if (stage() === 'ready') {
         <p class="text-[12px] text-slate-500 leading-relaxed">
-          <strong>Cómo cortar:</strong> sujeta el marcador naranja, deslízalo rifleando a lo largo del mazo y suéltalo donde creas que está la carta (también puedes usar las <strong>flechas ← / →</strong> y pulsar <strong>Intro</strong>).
+          <strong>{{ tr.howToCutLabel }}</strong>{{ tr.howToCutPrefix }}<strong>{{ tr.howToCutArrows }}</strong>{{ tr.howToCutMiddle }}<strong>{{ tr.howToCutEnter }}</strong>{{ tr.howToCutSuffix }}
         </p>
       }
     </div>
@@ -536,12 +557,22 @@
         <div class="px-3.5 py-2.5 rounded-[9px] border border-[#fecdd3] bg-[#fff1f2] text-[#881337]">
           <div class="flex flex-col gap-0.5">
             <strong class="text-[13.5px]">
-              Corte fuera de margen: te has desviado {{ evalOut.distance }}
-              {{ evalOut.distance === 1 ? 'carta' : 'cartas' }}
-              {{ evalOut.direction === 'above' ? 'por arriba' : 'por abajo' }}
+              {{
+                i18n.format(tr.outOfTolerancePanelHeading, {
+                  distance: evalOut.distance,
+                  cardWord: cardWord(evalOut.distance),
+                  direction: directionLabel(evalOut.direction),
+                })
+              }}
             </strong>
             <span class="text-[12.5px] opacity-90">
-              Has cortado en {{ evalOut.cutCard.fullName }} (#{{ evalOut.cutPosition }}), más allá del margen de ±{{ toleranceLimit }} cartas respecto al objetivo. Se anota un fallo: vuelve a riflear para acercarte a la carta buscada.
+              {{
+                i18n.format(tr.outOfTolerancePanelDetail, {
+                  card: i18n.cardFullName(evalOut.cutCard),
+                  position: evalOut.cutPosition,
+                  tolerance: toleranceLimit,
+                })
+              }}
             </span>
           </div>
         </div>
@@ -553,7 +584,7 @@
           (click)="retryRiffle()"
         >
           <app-icon name="reset" />
-          <span>Volver a riflear</span>
+          <span>{{ tr.retryRiffleBtn }}</span>
         </button>
       </div>
     }
@@ -567,26 +598,30 @@
       >
         <div class="flex flex-col gap-1">
           <span class="text-xs font-bold uppercase tracking-wide text-[#9c4c1f]">
-            Cálculo del desvío de corte (dentro del margen de ±{{ toleranceLimit }})
+            {{ i18n.format(tr.deviationEyebrow, { tolerance: toleranceLimit }) }}
           </span>
           <h4 class="text-[15.5px] font-bold text-slate-900">
-            Has cortado por {{ evalPending.cutCard.fullName }} ({{ evalPending.cutCard.code }}).
-            ¿Cuántas cartas te has pasado, por arriba o por abajo?
+            {{
+              i18n.format(tr.deviationQuestion, {
+                card: i18n.cardFullName(evalPending.cutCard),
+                code: i18n.cardCode(evalPending.cutCard),
+              })
+            }}
           </h4>
           <p class="text-[13px] text-slate-600">
-            Compara la posición de la carta que has visto al cortar con la carta buscada e indica hacia qué lado del mazo quedó tu corte y cuántas cartas de margen hay entre ambas:
+            {{ tr.deviationInstruction }}
           </p>
         </div>
 
         <!-- Paso 1: Dirección (Por arriba vs Por abajo) -->
         <div class="flex flex-col gap-1.5">
           <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
-            1. ¿Hacia dónde quedó tu corte respecto a la carta buscada?
+            {{ tr.step1Label }}
           </span>
           <div
             class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
             role="group"
-            aria-label="Sentido del desvío: por arriba o por abajo"
+            [attr.aria-label]="tr.directionGroupAria"
           >
             <button
               type="button"
@@ -597,13 +632,13 @@
               (click)="selectDirection('above')"
             >
               <div class="flex items-center justify-between gap-2 w-full">
-                <strong class="text-[14px] text-slate-900">← Por arriba</strong>
+                <strong class="text-[14px] text-slate-900">{{ tr.aboveLabel }}</strong>
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">
-                  Hacia #1
+                  {{ tr.aboveBadge }}
                 </span>
               </div>
               <span class="text-[12px] text-slate-600">
-                Te quedaste corto (cortaste menos cartas, antes de llegar a la buscada)
+                {{ tr.aboveDesc }}
               </span>
             </button>
 
@@ -616,13 +651,13 @@
               (click)="selectDirection('below')"
             >
               <div class="flex items-center justify-between gap-2 w-full">
-                <strong class="text-[14px] text-slate-900">Por abajo →</strong>
+                <strong class="text-[14px] text-slate-900">{{ tr.belowLabel }}</strong>
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">
-                  Hacia #52
+                  {{ tr.belowBadge }}
                 </span>
               </div>
               <span class="text-[12px] text-slate-600">
-                Te pasaste de largo (cortaste más cartas, después de la buscada)
+                {{ tr.belowDesc }}
               </span>
             </button>
           </div>
@@ -631,7 +666,7 @@
         <!-- Paso 2: Cantidad de cartas de desvío (1 a 5) -->
         <div class="flex flex-col gap-2">
           <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
-            2. ¿Cuántas cartas de diferencia hay? (1 a 5)
+            {{ tr.step2Label }}
           </span>
 
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -639,7 +674,7 @@
             <div
               class="flex flex-wrap items-center gap-1.5"
               role="group"
-              aria-label="Cartas de diferencia de 1 a 5"
+              [attr.aria-label]="tr.distanceGroupAria"
             >
               @for (n of quickDistances; track n) {
                 <button
@@ -662,7 +697,7 @@
               data-testid="deviation-submit"
             >
               <app-icon name="check" />
-              <span>Comprobar desvío</span>
+              <span>{{ tr.submitDeviationBtn }}</span>
             </button>
           </div>
         </div>
@@ -707,7 +742,7 @@
                 data-testid="next-phase-btn"
                 (click)="goToNextPhase()"
               >
-                <span>Pasar a {{ nextPhase.shortLabel }}</span>
+                <span>{{ i18n.format(tr.nextPhaseBtn, { phase: phaseCopy(nextPhase.id).shortLabel }) }}</span>
                 <app-icon name="arrow" />
               </button>
 
@@ -718,7 +753,7 @@
                 (click)="repeatCurrentTargetCut()"
               >
                 <app-icon name="reset" />
-                <span>Practicar otro corte a {{ activePhase().fixedTargetPosition }}</span>
+                <span>{{ i18n.format(tr.practiceAnotherCutBtn, { position: activePhase().fixedTargetPosition ?? '' }) }}</span>
               </button>
             } @else {
               <button
@@ -728,8 +763,7 @@
                 (click)="advanceAfterResolved()"
               >
                 <span>
-                  Corregir y volver a cortar ({{ phaseResolvedCount() }} /
-                  {{ activePhase().goalCount }})
+                  {{ i18n.format(tr.correctAndRecutBtn, { resolved: phaseResolvedCount(), goal: activePhase().goalCount }) }}
                 </span>
                 <app-icon name="arrow" />
               </button>
@@ -741,7 +775,7 @@
               data-testid="next-card-btn"
               (click)="advanceAfterResolved()"
             >
-              <span>Siguiente carta ({{ cycleStepNumber() + 1 }} / {{ deckSize }})</span>
+              <span>{{ i18n.format(tr.nextCardBtn, { step: cycleStepNumber() + 1, total: deckSize }) }}</span>
               <app-icon name="arrow" />
             </button>
 
@@ -752,7 +786,7 @@
               (click)="repeatCurrentTargetCut()"
             >
               <app-icon name="reset" />
-              <span>Repetir corte a esta carta</span>
+              <span>{{ tr.repeatCardCutBtn }}</span>
             </button>
           }
         </div>

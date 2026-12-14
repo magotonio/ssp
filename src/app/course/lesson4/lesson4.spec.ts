@@ -70,6 +70,7 @@ describe('Lección 4 · Integración de índice y palo y entrenador de ciclo com
 
   describe('Pantalla interactiva Lesson4 (/curso/leccion-4)', () => {
     beforeEach(() => {
+      document.cookie = 'ssp_lang=es; path=/';
       TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
       clearCourseCookies(TestBed.inject(DOCUMENT));
     });

@@ -1,4 +1,4 @@
-<a href="#contenido-leccion-3" class="skip-link">Saltar al contenido</a>
+<a href="#contenido-leccion-3" class="skip-link">{{ i18n.t().common.nav.skipToContent }}</a>
 
 <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
   <div class="max-w-[1080px] mx-auto h-14 sm:h-16 px-4 sm:px-6 flex items-center justify-between gap-3">
@@ -6,33 +6,34 @@
       <a
         routerLink="/"
         class="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 shrink-0"
-        aria-label="Volver a la portada de StackSSP"
+        [attr.aria-label]="i18n.t().common.nav.backToHomeAria"
       >
         <span class="brand-mark brand-mark-sm" aria-hidden="true"><app-icon name="cards" /></span>
         <span>Stack<span class="brand-light">SSP</span></span>
       </a>
       <span class="text-slate-300 font-medium" aria-hidden="true">/</span>
-      <span class="text-[13px] font-semibold text-slate-600 truncate">Lección 3</span>
+      <span class="text-[13px] font-semibold text-slate-600 truncate">{{ i18n.lessonLabel('leccion-3') }}</span>
     </div>
 
     <div class="flex items-center gap-2 sm:gap-3 shrink-0">
       @if (isLessonCompleted()) {
         <span class="status-pill status-completed">
           <app-icon name="check" />
-          <span class="hidden sm:inline">Lección 3 completada</span>
+          <span class="hidden sm:inline">{{ i18n.t().lesson3.header.completed }}</span>
         </span>
       } @else {
         <span class="status-pill status-active hidden sm:inline-flex">
-          En progreso
+          {{ i18n.t().common.status.inProgress }}
         </span>
       }
       <a routerLink="/curso/leccion-2" class="back-link hidden md:inline-flex">
         <app-icon name="arrowLeft" />
-        <span>Lección 2</span>
+        <span>{{ i18n.lessonLabel('leccion-2') }}</span>
       </a>
       <a routerLink="/" class="back-link">
-        <span>Inicio</span>
+        <span>{{ i18n.t().common.nav.home }}</span>
       </a>
+      <app-language-switcher />
     </div>
   </div>
 </header>
@@ -49,7 +50,7 @@
     >
       <app-icon name="info" />
       <p class="text-[13px] text-orange-800">
-        Las cookies están desactivadas en tu navegador. Podrás estudiar y usar el entrenador con normalidad, aunque el progreso no se recordará al cerrar la pestaña.
+        {{ i18n.t().common.status.cookiesDisabled }}
       </p>
     </div>
   }
@@ -59,14 +60,14 @@
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
       <div class="flex flex-col gap-3 max-w-[780px]">
         <div class="flex flex-wrap items-center gap-2">
-          <p class="eyebrow">LECCIÓN 3 · EL ORDEN DE LOS PALOS</p>
+          <p class="eyebrow">{{ i18n.t().lesson3.intro.eyebrow }}</p>
           <span class="px-2 py-0.5 rounded bg-[#fdf0e5] text-[#9c4c1f] text-[11px] font-bold">
-            Memoria visual y ciclo
+            {{ i18n.t().lesson3.intro.badge }}
           </span>
         </div>
-        <h1 id="lesson3-title" class="lesson-h1">La secuencia canónica de los palos</h1>
+        <h1 id="lesson3-title" class="lesson-h1">{{ i18n.t().lesson3.intro.title }}</h1>
         <p class="text-[15px] leading-relaxed">
-          Ya sabes calcular qué índice sigue a cualquier otro; ahora completamos la otra mitad del sistema: memorizar sin esfuerzo el <strong>orden cíclico de los cuatro palos</strong> empleado en la ordenación SSP: <strong>Picas, Corazones, Tréboles y Diamantes (Rombos)</strong>.
+          {{ i18n.t().lesson3.intro.leadBefore }}<strong>{{ i18n.t().lesson3.intro.leadStrong1 }}</strong>{{ i18n.t().lesson3.intro.leadMid }}<strong>{{ i18n.t().lesson3.intro.leadStrong2 }}</strong>{{ i18n.t().lesson3.intro.leadAfter }}
         </p>
       </div>
 
@@ -75,19 +76,19 @@
         class="chip-action chip-action-accent self-start shrink-0"
         (click)="scrollToSection('entrenador-palos')"
       >
-        Ir al entrenador ↓
+        {{ i18n.t().lesson3.intro.goToTrainer }}
       </button>
     </div>
 
     <!-- Tira cíclica P -> C -> T -> D -> P -->
     <div class="flex flex-col gap-2.5">
-      <h2 class="text-[14.5px] text-slate-900">Ciclo continuo del 1 al 4 (Negro · Rojo · Negro · Rojo)</h2>
+      <h2 class="text-[14.5px] text-slate-900">{{ i18n.t().lesson3.intro.cycleTitle }}</h2>
       <div
         class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"
         role="list"
-        aria-label="Secuencia estándar de los cuatro palos"
+        [attr.aria-label]="i18n.t().lesson3.intro.cycleAria"
       >
-        @for (step of canonicalSteps; track step.code) {
+        @for (step of canonicalSteps(); track step.code) {
           <div
             class="p-3.5 rounded-[10px] bg-slate-50 border border-slate-200 flex items-center justify-between gap-3"
             role="listitem"
@@ -107,7 +108,7 @@
                   }
                 </div>
                 <span class="text-xs text-slate-600">
-                  Color {{ step.deckColor }} · {{ step.pointsSummary }}
+                  {{ step.metaLine }}
                 </span>
               </div>
             </div>
@@ -118,7 +119,7 @@
         }
       </div>
       <p class="text-xs text-slate-600">
-        El ciclo es cerrado y continuo: después de <strong>Diamantes / Rombos (4)</strong> vuelve siempre a empezar en <strong>Picas (1)</strong>.
+        {{ i18n.t().lesson3.intro.cycleClosedBefore }}<strong>{{ i18n.t().lesson3.intro.cycleClosedStrong1 }}</strong>{{ i18n.t().lesson3.intro.cycleClosedMid }}<strong>{{ i18n.t().lesson3.intro.cycleClosedStrong2 }}</strong>{{ i18n.t().lesson3.intro.cycleClosedAfter }}
       </p>
     </div>
   </section>
@@ -127,47 +128,50 @@
   <section class="card p-5 sm:px-8 sm:py-7 flex flex-col gap-5" aria-labelledby="anatomy-title">
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
       <div class="flex flex-col gap-1.5 max-w-[760px]">
-        <p class="eyebrow">LÓGICA VISUAL · DE 1 A 4 PUNTAS O SOBRESALIENTES</p>
+        <p class="eyebrow">{{ i18n.t().lesson3.anatomySection.eyebrow }}</p>
         <h2 id="anatomy-title" class="text-[20px]">
-          El propio dibujo de cada palo te dice su número (1, 2, 3 y 4)
+          {{ i18n.t().lesson3.anatomySection.title }}
         </h2>
         <p class="text-sm leading-relaxed">
-          No necesitas memorizar el orden a ciegas: basta con observar cuántas <strong>puntas o partes sobresalientes</strong> tiene el símbolo de cada palo. Así entiendes de un vistazo por qué <strong>Picas es 1</strong>, <strong>Corazones es 2</strong>, <strong>Tréboles es 3</strong> y <strong>Rombos es 4</strong>:
+          {{ i18n.t().lesson3.anatomySection.descBefore }}<strong>{{ i18n.t().lesson3.anatomySection.descStrong1 }}</strong>{{ i18n.t().lesson3.anatomySection.descMid1 }}<strong>{{ i18n.t().lesson3.anatomySection.descStrong2 }}</strong>{{ i18n.t().lesson3.anatomySection.descMid2 }}<strong>{{ i18n.t().lesson3.anatomySection.descStrong3 }}</strong>{{ i18n.t().lesson3.anatomySection.descMid3 }}<strong>{{ i18n.t().lesson3.anatomySection.descStrong4 }}</strong>{{ i18n.t().lesson3.anatomySection.descMid4 }}<strong>{{ i18n.t().lesson3.anatomySection.descStrong5 }}</strong>{{ i18n.t().lesson3.anatomySection.descAfter }}
         </p>
       </div>
       <span class="self-start shrink-0 px-2.5 py-1.5 rounded-md bg-[#edf2eb] text-[#397153] text-xs font-semibold">
-        Regla visual 1–2–3–4
+        {{ i18n.t().lesson3.anatomySection.badge }}
       </span>
     </div>
 
     <app-suit-points-diagram />
   </section>
 
-  <!-- 3. Reglas mnemotécnicas (picotridia, picotudo, SHCD) y estandarización -->
-  <section class="grid grid-cols-1 lg:grid-cols-2 gap-4.5 sm:gap-6" aria-label="Recursos mnemotécnicos y estandarización">
+  <!-- 3. Reglas mnemotécnicas y estandarización -->
+  <section
+    class="grid grid-cols-1 lg:grid-cols-2 gap-4.5 sm:gap-6"
+    [attr.aria-label]="i18n.t().lesson3.mnemonics.sectionAria"
+  >
     <!-- Mnemotecnia verbal y siglas -->
     <article class="card p-5 sm:p-7 flex flex-col justify-between gap-4">
       <div class="flex flex-col gap-3.5">
         <div class="flex items-center justify-between gap-2">
           <span class="stat-icon peach"><app-icon name="book" /></span>
           <span class="px-2.5 py-1 rounded-md bg-[#fdf0e5] text-[#9c4c1f] text-xs font-bold">
-            Palabras clave y siglas
+            {{ i18n.t().lesson3.mnemonics.verbal.badge }}
           </span>
         </div>
 
-        <h2 class="text-[19px]">Palabras mnemotécnicas para recitar el ciclo</h2>
+        <h2 class="text-[19px]">{{ i18n.t().lesson3.mnemonics.verbal.title }}</h2>
         <p class="text-sm leading-relaxed">
-          Además de la forma visual de las puntas, puedes fijar la secuencia fonéticamente con una sola palabra clave:
+          {{ i18n.t().lesson3.mnemonics.verbal.desc }}
         </p>
 
-        <!-- Desglose PI-CO-TRI-DIA -->
+        <!-- Bloque mnemotécnico principal -->
         <div class="p-3.5 rounded-[10px] bg-slate-50 border border-slate-200 flex flex-col gap-2.5">
           <div class="flex items-center justify-between gap-2">
-            <strong class="text-[13.5px] text-slate-900">«PICOTRIDIA» (o «PICOTUDO»)</strong>
-            <span class="text-[11.5px] font-semibold text-slate-500">4 sílabas = 4 palos</span>
+            <strong class="text-[13.5px] text-slate-900">{{ i18n.t().lesson3.mnemonics.verbal.primary.title }}</strong>
+            <span class="text-[11.5px] font-semibold text-slate-500">{{ i18n.t().lesson3.mnemonics.verbal.primary.badge }}</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            @for (part of picotridiaParts; track part.fragment) {
+            @for (part of primaryMnemonicParts(); track part.suit) {
               <div class="p-2 rounded-lg bg-white border border-slate-200 flex flex-col items-center gap-0.5 text-center">
                 <strong class="text-base font-extrabold tracking-tight" [style.color]="part.inkHex">
                   {{ part.fragment }}
@@ -180,15 +184,15 @@
             }
           </div>
           <p class="text-xs text-slate-600">
-            Variante muy fácil de recordar: <strong>PI-CO-TU-DO</strong> (<strong>PI</strong>cas · <strong>CO</strong>razones · <strong>T</strong>réboles · <strong>D</strong>iamantes).
+            {{ i18n.t().lesson3.mnemonics.verbal.primary.footnoteBefore }}<strong>{{ i18n.t().lesson3.mnemonics.verbal.primary.footnoteStrong }}</strong>{{ i18n.t().lesson3.mnemonics.verbal.primary.footnoteAfter }}
           </p>
         </div>
 
-        <!-- Siglas en inglés SHCD -->
+        <!-- Bloque mnemotécnico secundario -->
         <div class="p-3.5 rounded-[10px] bg-slate-50 border border-slate-200 flex flex-col gap-2">
-          <strong class="text-[13.5px] text-slate-900">Siglas en inglés: S · H · C · D</strong>
+          <strong class="text-[13.5px] text-slate-900">{{ i18n.t().lesson3.mnemonics.verbal.secondary.title }}</strong>
           <div class="flex flex-wrap gap-1.5">
-            @for (part of englishParts; track part.fragment) {
+            @for (part of secondaryMnemonicParts(); track part.suit) {
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-800">
                 <strong [style.color]="part.inkHex">{{ part.fragment }}</strong>
                 <span>= {{ part.suitLabel }}</span>
@@ -196,7 +200,7 @@
             }
           </div>
           <p class="text-xs text-slate-600">
-            Coincide con el clásico orden anglosajón <em>CHaSeD</em> comenzando desde <em>Spades</em> (Picas).
+            {{ i18n.t().lesson3.mnemonics.verbal.secondary.footnote }}
           </p>
         </div>
       </div>
@@ -208,34 +212,34 @@
         <div class="flex items-center justify-between gap-2">
           <span class="stat-icon lavender"><app-icon name="cycle" /></span>
           <span class="px-2.5 py-1 rounded-md bg-[#f0eef9] text-[#5b4b8a] text-xs font-bold">
-            Estándar oficial SSP
+            {{ i18n.t().lesson3.mnemonics.standard.badge }}
           </span>
         </div>
 
-        <h2 class="text-[19px]">Por qué estandarizamos Picas → Corazones → Tréboles → Diamantes</h2>
+        <h2 class="text-[19px]">{{ i18n.t().lesson3.mnemonics.standard.title }}</h2>
         <p class="text-sm leading-relaxed">
-          Desde un punto de vista puramente matemático, cualquier mago podría adaptar otro orden personal de palos si mantuviera la misma estructura. Sin embargo, adoptar <strong>Picas → Corazones → Tréboles → Diamantes</strong> como <strong>estándar único en los vídeos y aplicaciones de la SSP</strong> te aporta ventajas clave:
+          {{ i18n.t().lesson3.mnemonics.standard.descBefore }}<strong>{{ i18n.t().lesson3.mnemonics.standard.descStrong1 }}</strong>{{ i18n.t().lesson3.mnemonics.standard.descMid }}<strong>{{ i18n.t().lesson3.mnemonics.standard.descStrong2 }}</strong>{{ i18n.t().lesson3.mnemonics.standard.descAfter }}
         </p>
 
         <div class="flex flex-col gap-2.5">
           <div class="p-3 rounded-[9px] bg-slate-50 border border-slate-200 flex flex-col gap-1">
-            <strong class="text-[13.5px] text-slate-900">1. Lenguaje común y entrenamiento directo</strong>
+            <strong class="text-[13.5px] text-slate-900">{{ i18n.t().lesson3.mnemonics.standard.point1Title }}</strong>
             <p class="text-xs text-slate-600 leading-relaxed">
-              Todas las referencias rápidas (como empezar en el <strong>9 de Picas</strong> en posición 1 y cerrar en el <strong>Rey de Diamantes</strong> en posición 52) coinciden exactamente con los entrenadores de esta plataforma.
+              {{ i18n.t().lesson3.mnemonics.standard.point1Before }}<strong>{{ i18n.t().lesson3.mnemonics.standard.point1Strong1 }}</strong>{{ i18n.t().lesson3.mnemonics.standard.point1Mid }}<strong>{{ i18n.t().lesson3.mnemonics.standard.point1Strong2 }}</strong>{{ i18n.t().lesson3.mnemonics.standard.point1After }}
             </p>
           </div>
 
           <div class="p-3 rounded-[9px] bg-slate-50 border border-slate-200 flex flex-col gap-1">
-            <strong class="text-[13.5px] text-slate-900">2. Alternancia natural Negro / Rojo y palos gemelos</strong>
+            <strong class="text-[13.5px] text-slate-900">{{ i18n.t().lesson3.mnemonics.standard.point2Title }}</strong>
             <p class="text-xs text-slate-600 leading-relaxed">
-              Los palos impares (<strong>1 Picas</strong> y <strong>3 Tréboles</strong>) son <strong>negros</strong>, y los pares (<strong>2 Corazones</strong> y <strong>4 Diamantes</strong>) son <strong>rojos</strong>. Así, avanzar <strong>+1 palo</strong> cambia siempre de color, y avanzar <strong>+2 palos</strong> salta directamente al palo gemelo del mismo color (<code class="code-pill">P ↔ T</code> y <code class="code-pill">C ↔ D</code>).
+              {{ i18n.t().lesson3.mnemonics.standard.point2Before }}<strong>{{ i18n.t().lesson3.mnemonics.standard.point2Odd1 }}</strong>{{ i18n.t().lesson3.mnemonics.standard.point2And1 }}<strong>{{ i18n.t().lesson3.mnemonics.standard.point2Odd2 }}</strong>{{ i18n.t().lesson3.mnemonics.standard.point2Mid1 }}<strong>{{ i18n.t().lesson3.mnemonics.standard.point2Black }}</strong>{{ i18n.t().lesson3.mnemonics.standard.point2Mid2 }}<strong>{{ i18n.t().lesson3.mnemonics.standard.point2Even1 }}</strong>{{ i18n.t().lesson3.mnemonics.standard.point2And2 }}<strong>{{ i18n.t().lesson3.mnemonics.standard.point2Even2 }}</strong>{{ i18n.t().lesson3.mnemonics.standard.point2Mid3 }}<strong>{{ i18n.t().lesson3.mnemonics.standard.point2Red }}</strong>{{ i18n.t().lesson3.mnemonics.standard.point2Mid4 }}<strong>{{ i18n.t().lesson3.mnemonics.standard.point2Step1 }}</strong>{{ i18n.t().lesson3.mnemonics.standard.point2Mid5 }}<strong>{{ i18n.t().lesson3.mnemonics.standard.point2Step2 }}</strong>{{ i18n.t().lesson3.mnemonics.standard.point2Mid6 }}<code class="code-pill">{{ i18n.suitCode('P') }} ↔ {{ i18n.suitCode('T') }}</code>{{ i18n.t().lesson3.mnemonics.standard.point2And3 }}<code class="code-pill">{{ i18n.suitCode('C') }} ↔ {{ i18n.suitCode('D') }}</code>{{ i18n.t().lesson3.mnemonics.standard.point2After }}
             </p>
           </div>
         </div>
       </div>
 
       <p class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5">
-        Dominar tanto el paso al <strong>siguiente palo (+1)</strong> como el salto al <strong>palo gemelo (+2)</strong> te hará volar en la Lección 4.
+        {{ i18n.t().lesson3.mnemonics.standard.tipBefore }}<strong>{{ i18n.t().lesson3.mnemonics.standard.tipStrong1 }}</strong>{{ i18n.t().lesson3.mnemonics.standard.tipMid }}<strong>{{ i18n.t().lesson3.mnemonics.standard.tipStrong2 }}</strong>{{ i18n.t().lesson3.mnemonics.standard.tipAfter }}
       </p>
     </article>
   </section>
@@ -249,14 +253,14 @@
   >
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
       <div class="flex flex-col gap-1.5 max-w-[760px]">
-        <p class="eyebrow">PRÁCTICA INTERACTIVA · AUTOMATIZA LA RUEDA</p>
-        <h2 id="suit-trainer-title" class="text-[20px]">Entrenador del orden de los palos</h2>
+        <p class="eyebrow">{{ i18n.t().lesson3.trainerSection.eyebrow }}</p>
+        <h2 id="suit-trainer-title" class="text-[20px]">{{ i18n.t().lesson3.trainerSection.title }}</h2>
         <p class="text-sm leading-relaxed">
-          Practica el ciclo hasta que la respuesta sea instantánea. Puedes alternar entre adivinar el <strong>siguiente palo (+1)</strong>, identificar cada palo por su <strong>número de puntas (1–4)</strong> o combinar <strong>saltos de +1 y +2 palos</strong>.
+          {{ i18n.t().lesson3.trainerSection.descBefore }}<strong>{{ i18n.t().lesson3.trainerSection.descStrong1 }}</strong>{{ i18n.t().lesson3.trainerSection.descMid1 }}<strong>{{ i18n.t().lesson3.trainerSection.descStrong2 }}</strong>{{ i18n.t().lesson3.trainerSection.descMid2 }}<strong>{{ i18n.t().lesson3.trainerSection.descStrong3 }}</strong>{{ i18n.t().lesson3.trainerSection.descAfter }}
         </p>
       </div>
       <span class="self-start shrink-0 px-2.5 py-1.5 rounded-md bg-[#fdf0e5] text-[#9c4c1f] text-xs font-semibold">
-        3 modos de práctica
+        {{ i18n.t().lesson3.trainerSection.badge }}
       </span>
     </div>
 
@@ -265,7 +269,7 @@
     <div class="px-4 py-3 rounded-[10px] bg-slate-50 border border-slate-200 flex items-start gap-2.5">
       <span class="text-slate-600 mt-0.5"><app-icon name="cards" /></span>
       <p class="text-[13px] text-slate-600">
-        <strong>Ejercicio rápido con cartas físicas:</strong> saca los 4 Ases de tu baraja, mézclalos dorso arriba y voltea uno tras otro diciendo al instante cuántas puntas tiene (1–4) y qué palo le sigue en la rueda.
+        <strong>{{ i18n.t().lesson3.trainerSection.physicalTipTitle }}</strong> {{ i18n.t().lesson3.trainerSection.physicalTipBody }}
       </p>
     </div>
   </section>
@@ -273,10 +277,10 @@
   <!-- 5. Cierre y preparación para la integración final (Lección 4) -->
   <section class="card p-5 sm:p-8 flex flex-col gap-5" aria-labelledby="closing-lesson3-title">
     <div class="flex flex-col gap-2.5 max-w-[780px]">
-      <p class="eyebrow">CIERRE · PREPARACIÓN PARA LA INTEGRACIÓN FINAL</p>
-      <h2 id="closing-lesson3-title" class="text-xl">Todo listo para unir índices y palos</h2>
+      <p class="eyebrow">{{ i18n.t().lesson3.closing.eyebrow }}</p>
+      <h2 id="closing-lesson3-title" class="text-xl">{{ i18n.t().lesson3.closing.title }}</h2>
       <p>
-        Ya tienes las dos piezas fundamentales por separado: la regla numérica de los <strong>índices</strong> (Lección 2) y la secuencia cíclica de los <strong>palos</strong> (Lección 3). En la <strong>próxima lección</strong> unificaremos ambas reglas para calcular la carta siguiente completa en toda la baraja de 52 cartas.
+        {{ i18n.t().lesson3.closing.descBefore }}<strong>{{ i18n.t().lesson3.closing.descStrong1 }}</strong>{{ i18n.t().lesson3.closing.descMid1 }}<strong>{{ i18n.t().lesson3.closing.descStrong2 }}</strong>{{ i18n.t().lesson3.closing.descMid2 }}<strong>{{ i18n.t().lesson3.closing.descStrong3 }}</strong>{{ i18n.t().lesson3.closing.descAfter }}
       </p>
     </div>
 
@@ -289,7 +293,7 @@
         (click)="completeLesson()"
       >
         <app-icon name="check" />
-        <span>{{ isLessonCompleted() ? 'Lección 3 completada' : 'Completar Lección 3' }}</span>
+        <span>{{ isLessonCompleted() ? i18n.t().lesson3.closing.completedBtn : i18n.t().lesson3.closing.completeBtn }}</span>
       </button>
 
       <a
@@ -298,23 +302,23 @@
         [class.button-accent]="isLessonCompleted()"
         [class.button-secondary]="!isLessonCompleted()"
       >
-        <span>Ir a la Lección 4</span>
+        <span>{{ i18n.t().lesson3.closing.nextLesson }}</span>
         <app-icon name="arrow" />
       </a>
 
       <a routerLink="/curso/leccion-2" class="button button-secondary w-full sm:w-auto">
         <app-icon name="arrowLeft" />
-        <span>Repasar Lección 2</span>
+        <span>{{ i18n.t().lesson3.closing.reviewPrev }}</span>
       </a>
 
       <a routerLink="/" class="button button-secondary w-full sm:w-auto">
-        <span>Volver a la portada</span>
+        <span>{{ i18n.t().lesson3.closing.backHome }}</span>
       </a>
     </div>
 
     @if (isLessonCompleted()) {
       <p class="text-[13px] font-medium text-[#397153]" role="status">
-        ¡Magnífico! Tu progreso en la Lección 3 ha quedado guardado en este navegador.
+        {{ i18n.t().lesson3.closing.completedStatus }}
       </p>
     }
   </section>

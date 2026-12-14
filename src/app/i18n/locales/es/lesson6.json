@@ -1,0 +1,384 @@
+{
+  "header": {
+    "completed": "Lección 6 completada"
+  },
+  "hero": {
+    "eyebrow": "LECCIÓN 6 · POSICIÓN INTERNA EN CADA REINO (1 AL 13)",
+    "badge": "Localización exacta",
+    "title": "Posición interna exacta: del 1 al 13 dentro de cada reino",
+    "introPrefix": "En la lección anterior aprendiste a saber en qué ",
+    "introKingdom": "reino",
+    "introMiddle1": " cae cualquier carta. Ahora dominarás la ",
+    "introInternalPos": "posición interna exacta (del 1 al 13)",
+    "introMiddle2": " que ocupa cada uno de los 13 índices (del ",
+    "introAceToKing": "As al Rey",
+    "introMiddle3": ") dentro de su bloque. Al sumar el ",
+    "introOffset": "desfase del reino",
+    "introMiddle4": " obtienes al instante su posición del ",
+    "introDeckRange": "1 al 52",
+    "introSuffix": ".",
+    "jumpToFlashcards": "Fichas de estudio ↓",
+    "jumpToTrainer": "Ir al entrenador ↓",
+    "offsetsAria": "Desfase de posiciones de cada reino"
+  },
+  "kingdoms": {
+    "P": {
+      "name": "Reino de Picas",
+      "displaySuitLabel": "Picas",
+      "rangeLabel": "Cartas 1 a 13"
+    },
+    "C": {
+      "name": "Reino de Corazones",
+      "displaySuitLabel": "Corazones",
+      "rangeLabel": "Cartas 14 a 26"
+    },
+    "T": {
+      "name": "Reino de Tréboles",
+      "displaySuitLabel": "Tréboles",
+      "rangeLabel": "Cartas 27 a 39"
+    },
+    "D": {
+      "name": "Reino de Diamantes",
+      "displaySuitLabel": "Diamantes / Rombos",
+      "rangeLabel": "Cartas 40 a 52"
+    }
+  },
+  "math": {
+    "eyebrow": "ENFOQUE A · EL MÉTODO MATEMÁTICO",
+    "title": "La fórmula del × 3 ajustada al rango del 1 al 13",
+    "descPrefix": "Multiplica el valor numérico del índice por ",
+    "descMiddle1": ". Si el resultado supera ",
+    "descMiddle2": ", réstale ",
+    "descMiddle3": " (o réstale ",
+    "descMiddle4": " si supera ",
+    "descSuffix": ") para devolverlo al rango del 1 al 13. Pulsa cualquier casilla para llevarla al comprobador:",
+    "pill": "Valor × 3 (mód. 13)",
+    "group1Title": "As al 4 · Directo (≤ 13)",
+    "group1Badge": "Sin resta",
+    "group2Title": "5 al 8 · Supera 13",
+    "group2Badge": "− 13",
+    "group3Title": "9 al Rey · Supera 26",
+    "group3Badge": "− 26",
+    "posShort": "pos."
+  },
+  "mnemonic": {
+    "eyebrow": "ENFOQUE B · EL MÉTODO MNEMOTÉCNICO DEL AUTOR",
+    "title": "Asociaciones directas para no calcular en pleno acto de magia",
+    "descPrefix": "Para evitar restar en mitad de una actuación, el autor divide los 13 índices en dos bloques inmediatos y ",
+    "descHighlight": "siete asociaciones visuales o verbales",
+    "descSuffix": " inolvidables:",
+    "pill": "Cero cuentas en escena",
+    "pillar1Label": "1. Cartas bajas (As al 4)",
+    "pillar1Pill": "3 · 6 · 9 · 12",
+    "pillar1Title": "Multiplicación instantánea por 3",
+    "pillar1DescPrefix": "Del ",
+    "pillar1DescRange": "As al 4",
+    "pillar1DescMiddle": " la tabla del 3 es inmediata en la mente sin restar nada: ",
+    "pillar1Pair1": "As → 3.ª",
+    "pillar1Pair2": "2 → 6.ª",
+    "pillar1Pair3": "3 → 9.ª",
+    "pillar1And": " y ",
+    "pillar1Pair4": "4 → 12.ª",
+    "pillar2Label": "2. Extremos conocidos (9 y Rey)",
+    "pillar2Pill": "9 → 1.ª · K → 13.ª",
+    "pillar2Title": "Apertura y cierre de cada reino",
+    "pillar2DescPrefix": "El ",
+    "pillar2DescMiddle1": " ocupa siempre la ",
+    "pillar2DescFirstPos": "1.ª posición",
+    "pillar2DescMiddle2": " (inicio de reino y de la baraja con el 9♠) y el ",
+    "pillar2DescKing": "Rey (K)",
+    "pillar2DescMiddle3": " cierra siempre en la ",
+    "pillar2DescLastPos": "13.ª posición",
+    "associationsHeading": "3. Reglas visuales y verbales para las 7 cartas restantes",
+    "associationsAria": "Asociaciones mnemotécnicas de las 7 cartas restantes",
+    "rankBadgePrefix": "Índice",
+    "cards": {
+      "5": {
+        "badgeRank": "5",
+        "positionLabel": "2.ª posición",
+        "title": "Espejo del 2",
+        "description": "El 5 se parece al número 2 de forma especular o reflejada → ocupa la 2.ª posición."
+      },
+      "6_7": {
+        "badgeRank": "6 y 7",
+        "positionLabel": "5.ª y 8.ª pos.",
+        "title": "Corto y pasado",
+        "description": "El 6 «se queda corto» (5.ª posición en vez de 6.ª) y el 7 «se pasa» (8.ª posición en vez de 7.ª)."
+      },
+      "8": {
+        "badgeRank": "8",
+        "positionLabel": "11.ª posición",
+        "title": "\"Muñeco de nieve\"",
+        "description": "El 8 está formado por dos círculos superpuestos que recuerdan a un muñeco de nieve (2 bolas). Como el número 11 se compone de dos unos (2 elementos), conectamos un par con el otro par → 11.ª posición."
+      },
+      "10": {
+        "badgeRank": "10",
+        "positionLabel": "4.ª posición",
+        "title": "«D-I-E-Z» (4 letras)",
+        "description": "La palabra «DIEZ» se escribe exactamente con 4 letras → ocupa la 4.ª posición."
+      },
+      "11": {
+        "badgeRank": "J",
+        "positionLabel": "7.ª posición",
+        "title": "Forma y sonido del 7",
+        "description": "Tanto por sonoridad («Sota») como por su forma gráfica, la J se asocia directamente al 7 → 7.ª posición."
+      },
+      "12": {
+        "badgeRank": "Q",
+        "positionLabel": "10.ª posición",
+        "title": "La «chica 10»",
+        "description": "La Reina (Q) se recuerda como la «chica 10» → ocupa directamente la 10.ª posición."
+      }
+    }
+  },
+  "inspector": {
+    "eyebrow": "UNIÓN CON LOS REINOS · DEL 1 AL 52",
+    "title": "Cómo se suma la posición interna con el desfase del reino",
+    "descPrefix": "Prueba cualquiera de los ejemplos o elige un índice y palo para ver cómo la ",
+    "descInternal": "posición interna (1–13)",
+    "descMiddle": " más el ",
+    "descOffset": "desfase del reino (+0, +13, +26 o +39)",
+    "descSuffix": " revela el lugar exacto en la baraja:",
+    "pill": "Pos. interna + Reino = #1–52",
+    "examplesAria": "Ejemplos de suma con el desfase del reino",
+    "examples": {
+      "9P": "9 = 1.ª pos. + Picas (+0) → #1",
+      "10C": "«DIEZ» = 4.ª pos. + Corazones (+13) → #17",
+      "7D": "7 se pasa = 8.ª pos. + Tréboles (+26) → #34",
+      "AC": "As (1×3) = 3.ª pos. + Diamantes (+39) → #42"
+    },
+    "heading": "Inspecciona cualquier carta de la baraja",
+    "rankGroupAria": "Índice a consultar",
+    "suitGroupAria": "Palo a consultar",
+    "internalPosArrow": "→ Posición interna",
+    "positionResult": "Posición #{position}",
+    "rankRuleLabel": "Índice ({rank}):"
+  },
+  "flashcardsSection": {
+    "eyebrow": "ENFOQUE C · FICHAS DE ESTUDIO Y MARCADO DE BARAJA",
+    "title": "Mazo de 13 fichas de doble cara (Flashcards)",
+    "descPrefix": "Ensaya como con ",
+    "descCards": "13 tarjetas físicas de doble cara",
+    "descMiddle": " (el índice en un lado y su posición del 1 al 13 en el otro). Puedes mezclarlas al azar, girar cada ficha para comprobar tu respuesta o invertir el sentido (",
+    "descReverse": "Posición → Índice",
+    "descSuffix": "):",
+    "pill": "13 fichas giratorias",
+    "markedDeckTitle": "Práctica física recomendada: marcado de una baraja del 1 al 52",
+    "markedDeckPrefix": "Ordena una baraja de estudio completa en ",
+    "markedDeckStack": "ordenación SSP",
+    "markedDeckMiddle1": " (desde el ",
+    "markedDeckMiddle2": " en la posición 1 hasta el ",
+    "markedDeckMiddle3": " en la 52) y numera sus dorsos del ",
+    "markedDeckRange": "1 al 52",
+    "markedDeckSuffix": " con rotulador permanente. Así podrás entrenarte mirando caras o dorsos al instante e incluso utilizar esa baraja en juegos mágicos de predicción."
+  },
+  "flashcards": {
+    "modeGroupAria": "Sentido de las fichas de estudio",
+    "modeRankToPos": "Índice → Posición",
+    "modePosToRank": "Posición → Índice",
+    "shuffleBtn": "Mezclar 13 fichas",
+    "orderBtn": "Orden A → K",
+    "cardAriaFlipped": "Reverso de la ficha {step}. Pulsa para volver al anverso",
+    "cardAriaFront": "Anverso de la ficha {step}. Pulsa para girar y descubrir el reverso",
+    "cardStep": "Ficha {step}",
+    "badgeBack": "Reverso · Respuesta",
+    "badgeFront": "Anverso · Pregunta",
+    "rankSideLabel": "Índice de la carta",
+    "rankValueDetail": "{displayName} · Valor numérico {value}",
+    "posSideLabel": "Posición interna en el reino",
+    "posDetail": "Posición {position} de 13 · {tag}",
+    "tapToHide": "Pulsa la ficha para ocultarla de nuevo",
+    "tapToFlip": "Pulsa la ficha para girarla y comprobar el otro lado",
+    "studyNoteHeading": "Apunte de estudio",
+    "answerSummary": "{displayName} ↔ {ordinal} posición",
+    "mnemonicLabel": "Mnemotecnia:",
+    "promptRankPrefix": "Di mentalmente qué posición del ",
+    "promptRankRange": "1 al 13",
+    "promptRankMiddle": " ocupa el índice ",
+    "promptRankSuffix": " y pulsa la ficha para comprobarlo.",
+    "promptPosPrefix": "Di mentalmente qué índice ocupa la ",
+    "promptPosOrdinal": "{ordinal} posición",
+    "promptPosSuffix": " de cada reino y gira la ficha.",
+    "hideBackBtn": "Ocultar reverso",
+    "flipBtn": "Girar ficha",
+    "prevAria": "Ficha anterior",
+    "prevBtn": "Anterior",
+    "nextAria": "Ficha siguiente",
+    "nextBtn": "Siguiente",
+    "quickSelectAria": "Seleccionar ficha de estudio",
+    "quickSelectRankAria": "Ir a la ficha del índice {rank}",
+    "quickSelectPosAria": "Ir a la ficha de la {ordinal} posición"
+  },
+  "trainerSection": {
+    "eyebrow": "PRÁCTICA CRONOMETRADA · LOS 13 ÍNDICES SIN REPETICIÓN",
+    "title": "Entrenador de posición interna (ciclo de 13 índices)",
+    "descPrefix": "Los ",
+    "descRanks": "13 índices (del As al Rey)",
+    "descMiddle": " se mezclan internamente y aparecen uno a uno para que pulses qué ",
+    "descPos": "posición del 1 al 13",
+    "descSuffix": " ocupan dentro de su reino, con cronómetro, marcador de aciertos y fallos, pistas mnemotécnicas si fallas y opción de resetear el ciclo.",
+    "pill": "13 índices · Posición 1–13",
+    "goalLabel": "Meta recomendada:",
+    "goalPrefix": " apóyate primero en las asociaciones del autor (",
+    "goalSuffix": ") hasta completar los 13 índices sin errores y en menos de 20 segundos."
+  },
+  "trainer": {
+    "scoreboardAria": "Marcador y cronómetro del entrenador de posición interna",
+    "cycleLabel": "Ciclo",
+    "timeLabel": "Tiempo",
+    "pauseTimerAria": "Pausar cronómetro y ocultar índice",
+    "startTimerAria": "Iniciar cronómetro y revelar índice",
+    "hitsLabel": "Aciertos",
+    "missesLabel": "Fallos",
+    "accuracyLabel": "Precisión",
+    "resetBtn": "Resetear ciclo",
+    "progressAria": "Índices resueltos en el ciclo de 13 posiciones internas",
+    "progressSubtitle": "13 índices (As al Rey) mezclados sin repetición",
+    "completedCount": "{hits} de {total} completados",
+    "summaryEyebrow": "Ciclo de 13 índices finalizado",
+    "summaryTitle": "¡Has resuelto la posición interna de los 13 índices!",
+    "newCycleBtn": "Nuevo ciclo de 13 índices",
+    "totalTimeLabel": "Tiempo total",
+    "avgPaceLabel": "Ritmo medio",
+    "paceUnit": "{seconds} s / índice",
+    "stepLabel": "Índice {step} de {total}",
+    "currentRankAria": "Índice actual: {name}",
+    "valueBadge": "Valor {value}",
+    "hiddenResumeAria": "Reanudar cronómetro y revelar el índice {step} de {total}",
+    "hiddenStartAria": "Iniciar cronómetro y revelar el primer índice",
+    "pausedTitle": "Cronómetro en pausa",
+    "hiddenTitle": "Índice oculto",
+    "tapHintPrefix": "Pulsa ",
+    "tapHintOr": " o ",
+    "tapHintPlay": "Play",
+    "tapHintSuffix": " para revelar",
+    "questionActivePrefix": "¿Qué posición interna (del 1 al 13) ocupa el índice ",
+    "questionActiveSuffix": "?",
+    "questionIdle": "¿Qué posición interna ocupa el índice dentro de su reino?",
+    "instructionActivePrefix": "Usa la ",
+    "instructionActiveMnemonic": "asociación mnemotécnica",
+    "instructionActiveOr": " o la ",
+    "instructionActiveFormula": "fórmula del × 3",
+    "instructionActiveSuffix": " y pulsa su posición exacta:",
+    "instructionIdlePrefix": "Inicia el cronómetro pulsando la interrogación (",
+    "instructionIdleMiddle": ") o el botón ",
+    "instructionIdlePlay": "Play",
+    "instructionIdleSuffix": " para ver el índice y activar las 13 posiciones:",
+    "selectPosLabel": "Selecciona la posición interna en el bloque (1.ª a 13.ª)",
+    "posGroupAria": "Posición interna del 1 al 13",
+    "posBtnAria": "{ordinal} posición",
+    "posWordShort": "pos",
+    "disabledNoticePrefix": "Las posiciones del 1 al 13 están desactivadas mientras el índice permanece oculto. Pulsa ",
+    "disabledNoticeOr": " o ",
+    "disabledNoticePlay": "Play",
+    "disabledNoticeSuffix": " cuando estés listo.",
+    "shortcutsLabel": "Atajos clave:",
+    "shortcutsPrefix": " A–4 multiplican ",
+    "shortcutsFormula": "× 3",
+    "shortcutsNineEq": " = 1.ª · ",
+    "shortcutsKingEq": " = 13.ª · ",
+    "feedbackCycleDoneHeading": "¡Ciclo de 13 índices superado! Último acierto: {name} → {ordinal} posición.",
+    "feedbackHitHeading": "¡Acierto! El índice {name} ocupa la {ordinal} posición de su reino.",
+    "feedbackHitDetail": "{rule} (Fórmula: {formula}).",
+    "feedbackMissHeading": "¡Fallo! El índice {name} no ocupa la {ordinal} posición. Inténtalo de nuevo."
+  },
+  "rules": {
+    "1": {
+      "displayName": "As (A)",
+      "mnemonicTag": "Directo × 3",
+      "mnemonicRule": "Del As al 4 se calcula al instante multiplicando por 3: 1 × 3 = 3.ª posición.",
+      "hintOnMiss": "Pista: El As vale 1. En las cartas bajas (A–4) basta multiplicar por 3 directamente (1 × 3)."
+    },
+    "2": {
+      "displayName": "2",
+      "mnemonicTag": "Directo × 3",
+      "mnemonicRule": "Del As al 4 se calcula al instante multiplicando por 3: 2 × 3 = 6.ª posición.",
+      "hintOnMiss": "Pista: En las cartas del As al 4 multiplicas directamente su valor por 3 (2 × 3)."
+    },
+    "3": {
+      "displayName": "3",
+      "mnemonicTag": "Directo × 3",
+      "mnemonicRule": "Del As al 4 se calcula al instante multiplicando por 3: 3 × 3 = 9.ª posición.",
+      "hintOnMiss": "Pista: En las cartas del As al 4 multiplicas directamente su valor por 3 (3 × 3)."
+    },
+    "4": {
+      "displayName": "4",
+      "mnemonicTag": "Directo × 3",
+      "mnemonicRule": "Del As al 4 se calcula al instante multiplicando por 3: 4 × 3 = 12.ª posición.",
+      "hintOnMiss": "Pista: En las cartas del As al 4 multiplicas directamente su valor por 3 (4 × 3)."
+    },
+    "5": {
+      "displayName": "5",
+      "mnemonicTag": "Reflejo del 2",
+      "mnemonicRule": "El 5 se parece gráficamente al número 2 en espejo / reflejado → 2.ª posición.",
+      "hintOnMiss": "Pista mnemotécnica: mira la silueta del 5 como un reflejo especular de otro dígito (o calcula 15 − 13)."
+    },
+    "6": {
+      "displayName": "6",
+      "mnemonicTag": "Se queda corto",
+      "mnemonicRule": "En el par 6 y 7, el 6 «se queda corto» por uno: 5.ª posición en vez de 6.ª.",
+      "hintOnMiss": "Pista mnemotécnica: recuerda la pareja 6 y 7; el 6 «se queda corto» respecto a su propio número (o haz 18 − 13)."
+    },
+    "7": {
+      "displayName": "7",
+      "mnemonicTag": "Se pasa",
+      "mnemonicRule": "En el par 6 y 7, el 7 «se pasa» por uno: 8.ª posición en vez de 7.ª.",
+      "hintOnMiss": "Pista mnemotécnica: recuerda la pareja 6 y 7; el 7 «se pasa» una posición respecto a su número (o haz 21 − 13)."
+    },
+    "8": {
+      "displayName": "8",
+      "mnemonicTag": "\"Muñeco de nieve\" (11)",
+      "mnemonicRule": "El 8 está formado por dos círculos superpuestos que recuerdan a un muñeco de nieve (2 bolas). Como el número 11 se compone de dos unos (2 elementos), conectamos un par con el otro par → 11.ª posición.",
+      "hintOnMiss": "Pista mnemotécnica: el 8 son 2 bolas (\"Muñeco de nieve\") que conectamos con el otro par de elementos (los dos unos del 11), o calcula 24 − 13."
+    },
+    "9": {
+      "displayName": "9",
+      "mnemonicTag": "Inicio de reino",
+      "mnemonicRule": "Extremo conocido: el 9 abre siempre cada reino (igual que el 9♠ inicia la baraja) → 1.ª posición.",
+      "hintOnMiss": "Pista: el 9 es uno de los dos extremos fijos de cada bloque; recuerda con qué índice arranca la baraja (27 − 26)."
+    },
+    "10": {
+      "displayName": "10",
+      "mnemonicTag": "«DIEZ» = 4 letras",
+      "mnemonicRule": "La palabra «DIEZ» tiene exactamente 4 letras (D-I-E-Z) → 4.ª posición.",
+      "hintOnMiss": "Pista mnemotécnica: cuenta cuántas letras tiene la palabra «DIEZ» (o calcula 30 − 26)."
+    },
+    "11": {
+      "displayName": "Sota (J / 11)",
+      "mnemonicTag": "Forma y sonido del 7",
+      "mnemonicRule": "Tanto por sonido como por su forma gráfica, la J (Sota) se asocia al 7 → 7.ª posición.",
+      "hintOnMiss": "Pista mnemotécnica: fíjate en la forma gráfica y sonoridad de la J / Sota (o calcula 33 − 26)."
+    },
+    "12": {
+      "displayName": "Reina (Q / 12)",
+      "mnemonicTag": "La «chica 10»",
+      "mnemonicRule": "La Reina (Q) es la «chica 10» → 10.ª posición.",
+      "hintOnMiss": "Pista mnemotécnica: la Reina (Q) se recuerda como la «chica …» (o calcula 36 − 26)."
+    },
+    "13": {
+      "displayName": "Rey (K / 13)",
+      "mnemonicTag": "Cierre de reino",
+      "mnemonicRule": "Extremo conocido: el Rey (K) cierra siempre cada bloque de 13 cartas → 13.ª posición.",
+      "hintOnMiss": "Pista: el Rey (K, valor 13) es el extremo final que cierra cada reino (39 − 26)."
+    }
+  },
+  "closing": {
+    "eyebrow": "CIERRE · POSICIÓN INTERNA DOMINADA",
+    "title": "Las 13 posiciones de cada reino ya están bajo tu control",
+    "descPrefix": "Con el reino localizado (",
+    "descSpades": " Picas, ",
+    "descHearts": " Corazones, ",
+    "descClubs": " Tréboles y ",
+    "descDiamonds": " Diamantes) y la ",
+    "descInternal": "posición interna del 1 al 13",
+    "descMiddle": " automatizada para cada índice, ya tienes todas las piezas necesarias para determinar la ubicación exacta de cualquier carta. En la ",
+    "descNextLesson": "Lección 7",
+    "descSuffix": " llevarás este dominio al terreno práctico entrenando el corte al tacto, el rifleado y el cálculo del desvío sobre las 52 cartas.",
+    "completeBtn": "Completar Lección 6",
+    "completedBtn": "Lección 6 completada",
+    "nextLessonBtn": "Ir a la Lección 7",
+    "prevLessonBtn": "Repasar Lección 5",
+    "homeBtn": "Volver a la portada",
+    "savedMessage": "¡Magnífico trabajo! Tu progreso en la Lección 6 ha quedado guardado en este navegador."
+  }
+}

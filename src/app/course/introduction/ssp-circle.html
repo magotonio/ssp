@@ -1,6 +1,6 @@
 <div class="flex flex-col gap-4">
   <!-- Leyenda de 4 colores y acceso rápido por palo -->
-  <div class="suit-legend grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Leyenda de colores por palo y avance rápido">
+  <div class="suit-legend grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" [attr.aria-label]="i18n.t().introduction.circle.legendAria">
     @for (suit of suits; track suit.code) {
       <button
         type="button"
@@ -11,11 +11,11 @@
         [style.--suit-border]="suit.surfaceBorder"
         [style.--suit-text]="suit.textColor"
         (click)="jumpToSuitStage(suit.code)"
-        [attr.aria-label]="'Mostrar reparto hasta ' + suit.pluralName + ' (' + suit.colorName + ')'"
+        [attr.aria-label]="i18n.format(i18n.t().introduction.circle.legendPillAria, { suit: i18n.suitName(suit.code), color: i18n.suitColorName(suit.code) })"
       >
         <span class="suit-dot" aria-hidden="true"></span>
         <span class="inline-flex items-center" [style.color]="suit.dotColor"><app-suit-icon [suit]="suit.code" /></span>
-        <span class="truncate">{{ suit.pluralName }}</span>
+        <span class="truncate">{{ i18n.suitName(suit.code) }}</span>
         <span class="ml-auto text-[11px] font-medium text-slate-500">{{ suitPlacedCount(suit.code) }}/13</span>
       </button>
     }
@@ -27,13 +27,13 @@
       class="w-full h-full block touch-manipulation"
       viewBox="0 0 440 460"
       role="group"
-      aria-label="Círculo interactivo de 52 huecos de la baraja SSP. Pulsa o usa las flechas del teclado sobre un punto para ver qué carta contiene."
+      [attr.aria-label]="i18n.t().introduction.circle.svgAria"
     >
       <!-- Marca superior de las 12 en punto (inicio del reparto con AP) -->
       <line x1="220" y1="38" x2="220" y2="50" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" />
       <g class="cursor-pointer" (click)="selectSlot(0)">
         <rect x="148" y="12" width="144" height="23" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
-        <text x="220" y="27" text-anchor="middle" class="landmark-text">12 h · Hueco inicial (AP)</text>
+        <text x="220" y="27" text-anchor="middle" class="landmark-text">{{ i18n.t().introduction.circle.landmarkStartSlot }}</text>
       </g>
 
       <!-- Guía circular -->
@@ -56,14 +56,14 @@
         <line
           [attr.x1]="startSlotCoords.x"
           [attr.y1]="startSlotCoords.y + 11"
-          x2="206"
+          x2="204"
           y2="420"
           stroke="#f97316"
           stroke-width="1.5"
         />
         <g class="cursor-pointer" (click)="inspectSspBoundary('start')">
-          <rect x="140" y="420" width="128" height="25" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.3" />
-          <text x="204" y="436" text-anchor="middle" class="landmark-text landmark-accent">← 1ª SSP · 9 de Picas</text>
+          <rect x="136" y="420" width="136" height="25" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.3" />
+          <text x="204" y="436" text-anchor="middle" class="landmark-text landmark-accent">{{ i18n.t().introduction.circle.landmarkFirstSsp }}</text>
         </g>
       }
 
@@ -79,7 +79,7 @@
         />
         <g class="cursor-pointer" (click)="inspectSspBoundary('end')">
           <rect x="278" y="420" width="106" height="25" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.1" />
-          <text x="331" y="436" text-anchor="middle" class="landmark-text landmark-blue">52ª · KD (final)</text>
+          <text x="331" y="436" text-anchor="middle" class="landmark-text landmark-blue">{{ i18n.t().introduction.circle.landmarkLastSsp }}</text>
         </g>
       }
 
@@ -162,8 +162,8 @@
               type="button"
               class="neighbor-btn"
               (click)="inspectNeighborSlot(-1)"
-              aria-label="Inspeccionar hueco anterior (sentido antihorario)"
-              title="Hueco anterior"
+              [attr.aria-label]="i18n.t().introduction.circle.prevSlotAria"
+              [attr.title]="i18n.t().introduction.circle.prevSlotTitle"
             >
               <app-icon name="chevronLeft" />
             </button>
@@ -182,23 +182,23 @@
               type="button"
               class="neighbor-btn"
               (click)="inspectNeighborSlot(1)"
-              aria-label="Inspeccionar hueco siguiente (sentido horario)"
-              title="Siguiente en sentido horario"
+              [attr.aria-label]="i18n.t().introduction.circle.nextSlotAria"
+              [attr.title]="i18n.t().introduction.circle.nextSlotTitle"
             >
               <app-icon name="chevronRight" />
             </button>
           </div>
 
-          <strong class="inspector-card-name text-xs sm:text-[13.5px] font-bold text-slate-900 leading-tight">{{ step.card.fullName }}</strong>
+          <strong class="inspector-card-name text-xs sm:text-[13.5px] font-bold text-slate-900 leading-tight">{{ i18n.cardFullName(step.card) }}</strong>
           <span
             class="inspector-ssp-pos"
             [class.inspector-ssp-highlight]="step.card.position === 1 || step.card.position === 52"
           >
-            Posición {{ step.card.position }} en SSP
-            @if (step.card.position === 1) { · Inicio }
-            @if (step.card.position === 52) { · Final }
+            {{ i18n.format(i18n.t().introduction.circle.positionLabel, { position: step.card.position }) }}
+            @if (step.card.position === 1) { {{ i18n.t().introduction.circle.startTag }} }
+            @if (step.card.position === 52) { {{ i18n.t().introduction.circle.endTag }} }
           </span>
-          <span class="hidden sm:inline text-[11px] text-slate-500 leading-snug">{{ step.ruleDescription }}</span>
+          <span class="hidden sm:inline text-[11px] text-slate-500 leading-snug">{{ ruleDescriptionFor(step) }}</span>
         }
       } @else if (activeSlotIndex() !== null) {
         <div class="flex items-center justify-between w-full gap-1.5">
@@ -206,26 +206,26 @@
             type="button"
             class="neighbor-btn"
             (click)="inspectNeighborSlot(-1)"
-            aria-label="Inspeccionar hueco anterior"
+            [attr.aria-label]="i18n.t().introduction.circle.prevSlotShortAria"
           >
             <app-icon name="chevronLeft" />
           </button>
-          <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px] font-semibold">Vacío</span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px] font-semibold">{{ i18n.t().introduction.circle.emptyBadge }}</span>
           <button
             type="button"
             class="neighbor-btn"
             (click)="inspectNeighborSlot(1)"
-            aria-label="Inspeccionar hueco siguiente"
+            [attr.aria-label]="i18n.t().introduction.circle.nextSlotShortAria"
           >
             <app-icon name="chevronRight" />
           </button>
         </div>
-        <strong class="inspector-card-name text-xs sm:text-[13.5px] font-bold text-slate-900 leading-tight">Hueco {{ (activeSlotIndex() ?? 0) + 1 }} libre</strong>
-        <span class="hidden sm:inline text-[11px] text-slate-500 leading-snug">Aún no se ha repartido carta en este punto ({{ currentStep() }}/52).</span>
+        <strong class="inspector-card-name text-xs sm:text-[13.5px] font-bold text-slate-900 leading-tight">{{ i18n.format(i18n.t().introduction.circle.emptySlotTitle, { slot: (activeSlotIndex() ?? 0) + 1 }) }}</strong>
+        <span class="hidden sm:inline text-[11px] text-slate-500 leading-snug">{{ i18n.format(i18n.t().introduction.circle.emptySlotDetail, { current: currentStep(), total: deckSize }) }}</span>
       } @else {
-        <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px] font-semibold">0 / 52 cartas</span>
-        <strong class="inspector-card-name text-xs sm:text-[13.5px] font-bold text-slate-900 leading-tight">Reloj de 52 puntos</strong>
-        <span class="hidden sm:inline text-[11px] text-slate-500 leading-snug">Inicia la animación o toca un punto para explorarlo.</span>
+        <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px] font-semibold">{{ i18n.format(i18n.t().introduction.circle.idleBadge, { total: deckSize }) }}</span>
+        <strong class="inspector-card-name text-xs sm:text-[13.5px] font-bold text-slate-900 leading-tight">{{ i18n.t().introduction.circle.idleTitle }}</strong>
+        <span class="hidden sm:inline text-[11px] text-slate-500 leading-snug">{{ i18n.t().introduction.circle.idleDetail }}</span>
       }
     </div>
   </div>
@@ -234,7 +234,7 @@
   <div class="bg-slate-50 border border-slate-200 rounded-[10px] px-4 py-3.5 flex flex-col gap-2" role="status" aria-live="polite">
     <div class="flex items-center justify-between gap-2.5 text-[13px] text-slate-900">
       <strong>{{ stageMessage().title }}</strong>
-      <span class="text-xs font-semibold text-slate-600 whitespace-nowrap">{{ currentStep() }} / {{ deckSize }} cartas</span>
+      <span class="text-xs font-semibold text-slate-600 whitespace-nowrap">{{ i18n.format(i18n.t().introduction.circle.cardsProgress, { current: currentStep(), total: deckSize }) }}</span>
     </div>
     <div class="progress-bar h-1.5 w-full bg-slate-200 rounded-full overflow-hidden" aria-hidden="true">
       <span [style.width.%]="(currentStep() / deckSize) * 100"></span>
@@ -250,10 +250,10 @@
         class="button button-secondary px-2 sm:px-3 text-xs sm:text-[13px] gap-1.5 touch-manipulation disabled:opacity-50 disabled:cursor-not-allowed"
         (click)="stepBackward()"
         [disabled]="currentStep() === 0"
-        aria-label="Retroceder una carta"
+        [attr.aria-label]="i18n.t().introduction.circle.controls.stepBackAria"
       >
         <app-icon name="stepBack" />
-        <span>-1 carta</span>
+        <span>{{ i18n.t().introduction.circle.controls.stepBack }}</span>
       </button>
 
       <button
@@ -263,16 +263,16 @@
       >
         @if (isPlaying()) {
           <app-icon name="pause" />
-          <span>Pausar</span>
+          <span>{{ i18n.t().introduction.circle.controls.pause }}</span>
         } @else if (currentStep() === deckSize) {
           <app-icon name="reset" />
-          <span>Repetir</span>
+          <span>{{ i18n.t().introduction.circle.controls.replay }}</span>
         } @else if (currentStep() > 0) {
           <app-icon name="play" />
-          <span>Continuar</span>
+          <span>{{ i18n.t().introduction.circle.controls.resume }}</span>
         } @else {
           <app-icon name="play" />
-          <span>Reproducir</span>
+          <span>{{ i18n.t().introduction.circle.controls.play }}</span>
         }
       </button>
 
@@ -281,9 +281,9 @@
         class="button button-secondary px-2 sm:px-3 text-xs sm:text-[13px] gap-1.5 touch-manipulation disabled:opacity-50 disabled:cursor-not-allowed"
         (click)="stepForward()"
         [disabled]="currentStep() === deckSize"
-        aria-label="Avanzar una carta"
+        [attr.aria-label]="i18n.t().introduction.circle.controls.stepForwardAria"
       >
-        <span>+1 carta</span>
+        <span>{{ i18n.t().introduction.circle.controls.stepForward }}</span>
         <app-icon name="stepForward" />
       </button>
     </div>
@@ -296,7 +296,7 @@
           (click)="resetCircle()"
           [disabled]="currentStep() === 0"
         >
-          Vaciar
+          {{ i18n.t().introduction.circle.controls.clear }}
         </button>
         <button
           type="button"
@@ -304,13 +304,13 @@
           (click)="fillAllCards()"
           [disabled]="currentStep() === deckSize && activeSlotIndex() === startCardSlot"
         >
-          Ver las 52 cartas
+          {{ i18n.t().introduction.circle.controls.showAll }}
         </button>
       </div>
 
-      <div class="inline-flex items-center justify-between sm:justify-start gap-1 bg-slate-100 p-1 rounded-lg" role="group" aria-label="Velocidad de la animación">
-        <span class="text-[11px] text-slate-500 px-1.5 font-medium">Velocidad:</span>
-        @for (opt of speedOptions; track opt.id) {
+      <div class="inline-flex items-center justify-between sm:justify-start gap-1 bg-slate-100 p-1 rounded-lg" role="group" [attr.aria-label]="i18n.t().introduction.circle.controls.speedAria">
+        <span class="text-[11px] text-slate-500 px-1.5 font-medium">{{ i18n.t().introduction.circle.controls.speedLabel }}</span>
+        @for (opt of speedOptions(); track opt.id) {
           <button
             type="button"
             class="speed-btn"

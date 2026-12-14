@@ -76,6 +76,7 @@ describe('Lección 6 · Posición interna (1 al 13), fichas de estudio y entrena
 
   describe('Pantalla interactiva Lesson6 (/curso/leccion-6)', () => {
     beforeEach(() => {
+      document.cookie = 'ssp_lang=es; path=/';
       TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
       clearCourseCookies(TestBed.inject(DOCUMENT));
     });

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { I18nService } from '../../../i18n/i18n.service';
 import { SspCard } from '../../../ssp/ssp-stack';
 import { getInternalPosition } from '../../lesson6/internal-position-trainer';
 import { CardChip } from './card-chip';
@@ -10,11 +11,10 @@ import { cardAtPosition } from './principle-helpers';
   imports: [CardChip, PositionSlider],
   template: `
     <p class="text-sm leading-relaxed text-slate-700">
-      Suma los valores de <strong>tres cartas consecutivas</strong> y réstale
-      <strong>14</strong>: obtienes la posición interna (1–13) de la primera carta del trío.
+      {{ i18n.t().lesson8.demos.p11.introPart1 }}<strong>{{ i18n.t().lesson8.demos.p11.introStrong1 }}</strong>{{ i18n.t().lesson8.demos.p11.introPart2 }}<strong>{{ i18n.t().lesson8.demos.p11.introStrong2 }}</strong>{{ i18n.t().lesson8.demos.p11.introPart3 }}
     </p>
 
-    <app-position-slider label="Primera carta del trío" [(position)]="position" />
+    <app-position-slider [label]="i18n.t().lesson8.demos.p11.sliderLabel" [(position)]="position" />
 
     <div
       class="p-3.5 rounded-[10px] bg-white border border-slate-200 flex flex-col gap-2"
@@ -30,10 +30,9 @@ import { cardAtPosition } from './principle-helpers';
         {{ valuesText() }} = {{ sum() }} → {{ sum() }} − 14 = {{ result() }}
       </code>
       <p class="text-[13px] text-slate-600">
-        La posición interna de {{ trio()[0].rank }} es
-        <strong>{{ expected() }}.ª</strong>
+        {{ expectedBefore() }}<strong>{{ i18n.ordinal(expected()) }}</strong>
         @if (result() === expected()) {
-          · coincide.
+          {{ i18n.t().lesson8.demos.p11.matches }}
         }
       </p>
     </div>
@@ -42,6 +41,7 @@ import { cardAtPosition } from './principle-helpers';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Principle11ThreeSum {
+  protected readonly i18n = inject(I18nService);
   protected readonly position = signal<number>(1);
 
   protected readonly trio = computed<readonly SspCard[]>(() =>
@@ -56,5 +56,10 @@ export class Principle11ThreeSum {
     this.trio()
       .map((card) => card.value)
       .join(' + '),
+  );
+  protected readonly expectedBefore = computed<string>(() =>
+    this.i18n.format(this.i18n.t().lesson8.demos.p11.expectedBefore, {
+      rank: this.trio()[0].rank,
+    }),
   );
 }

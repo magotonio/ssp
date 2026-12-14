@@ -2,6 +2,8 @@ import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../../icon';
+import { I18nService } from '../../i18n/i18n.service';
+import { LanguageSwitcher } from '../../i18n/language-switcher';
 import {
   CARD_RANKS,
   CardValue,
@@ -31,7 +33,10 @@ interface KingdomOffsetView {
   readonly offsetLabel: string;
 }
 
+type MnemonicCardKey = '5' | '6_7' | '8' | '10' | '11' | '12';
+
 interface MnemonicAssociationCard {
+  readonly key: MnemonicCardKey;
   readonly badgeRank: string;
   readonly positionLabel: string;
   readonly title: string;
@@ -39,90 +44,40 @@ interface MnemonicAssociationCard {
   readonly inspectValue: CardValue;
 }
 
+type AbsoluteExampleKey = '9P' | '10C' | '7D' | 'AC';
+
 interface AbsoluteExampleItem {
+  readonly key: AbsoluteExampleKey;
   readonly card: SspCard;
   readonly summary: string;
 }
 
-const MNEMONIC_SEVEN_CARDS: readonly MnemonicAssociationCard[] = [
-  {
-    badgeRank: '5',
-    positionLabel: '2.ª posición',
-    title: 'Espejo del 2',
-    description:
-      'El 5 se parece al número 2 de forma especular o reflejada → ocupa la 2.ª posición.',
-    inspectValue: 5,
-  },
-  {
-    badgeRank: '6 y 7',
-    positionLabel: '5.ª y 8.ª pos.',
-    title: 'Corto y pasado',
-    description:
-      'El 6 «se queda corto» (5.ª posición en vez de 6.ª) y el 7 «se pasa» (8.ª posición en vez de 7.ª).',
-    inspectValue: 6,
-  },
-  {
-    badgeRank: '8',
-    positionLabel: '11.ª posición',
-    title: '"Muñeco de nieve"',
-    description:
-      'El 8 está formado por dos círculos superpuestos que recuerdan a un muñeco de nieve (2 bolas). Como el número 11 se compone de dos unos (2 elementos), conectamos un par con el otro par → 11.ª posición.',
-    inspectValue: 8,
-  },
-  {
-    badgeRank: '10',
-    positionLabel: '4.ª posición',
-    title: '«D-I-E-Z» (4 letras)',
-    description:
-      'La palabra «DIEZ» se escribe exactamente con 4 letras → ocupa la 4.ª posición.',
-    inspectValue: 10,
-  },
-  {
-    badgeRank: 'J',
-    positionLabel: '7.ª posición',
-    title: 'Forma y sonido del 7',
-    description:
-      'Tanto por sonoridad («Sota») como por su forma gráfica, la J se asocia directamente al 7 → 7.ª posición.',
-    inspectValue: 11,
-  },
-  {
-    badgeRank: 'Q',
-    positionLabel: '10.ª posición',
-    title: 'La «chica 10»',
-    description:
-      'La Reina (Q) se recuerda como la «chica 10» → ocupa directamente la 10.ª posición.',
-    inspectValue: 12,
-  },
+const MNEMONIC_CARD_SLOTS: readonly { readonly key: MnemonicCardKey; readonly inspectValue: CardValue }[] = [
+  { key: '5', inspectValue: 5 },
+  { key: '6_7', inspectValue: 6 },
+  { key: '8', inspectValue: 8 },
+  { key: '10', inspectValue: 10 },
+  { key: '11', inspectValue: 11 },
+  { key: '12', inspectValue: 12 },
 ] as const;
 
-const LESSON6_ABSOLUTE_EXAMPLES: readonly AbsoluteExampleItem[] = [
-  {
-    card: getSspCardByValueAndSuit(9, 'P'), // 9P -> #1
-    summary: '9 = 1.ª pos. + Picas (+0) → #1',
-  },
-  {
-    card: getSspCardByValueAndSuit(10, 'C'), // 10C -> #17
-    summary: '«DIEZ» = 4.ª pos. + Corazones (+13) → #17',
-  },
-  {
-    card: getSspCardByValueAndSuit(7, 'D'), // 7D -> #34
-    summary: '7 se pasa = 8.ª pos. + Tréboles (+26) → #34',
-  },
-  {
-    card: getSspCardByValueAndSuit(1, 'C'), // AC -> #42
-    summary: 'As (1×3) = 3.ª pos. + Diamantes (+39) → #42',
-  },
+const ABSOLUTE_EXAMPLE_SLOTS: readonly { readonly key: AbsoluteExampleKey; readonly card: SspCard }[] = [
+  { key: '9P', card: getSspCardByValueAndSuit(9, 'P') },
+  { key: '10C', card: getSspCardByValueAndSuit(10, 'C') },
+  { key: '7D', card: getSspCardByValueAndSuit(7, 'D') },
+  { key: 'AC', card: getSspCardByValueAndSuit(1, 'C') },
 ] as const;
 
 @Component({
   selector: 'app-lesson6',
-  imports: [RouterLink, Icon, SuitIcon, InternalPositionTrainer, StudyFlashcards],
+  imports: [RouterLink, Icon, SuitIcon, LanguageSwitcher, InternalPositionTrainer, StudyFlashcards],
   templateUrl: './lesson6.html',
   styleUrl: './lesson6.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Lesson6 {
   protected readonly progress = inject(CourseProgressService);
+  protected readonly i18n = inject(I18nService);
   private readonly document = inject(DOCUMENT);
 
   protected readonly ranks = CARD_RANKS;
@@ -135,8 +90,23 @@ export class Lesson6 {
   protected readonly minus26MathRules: readonly InternalPositionRuleMeta[] =
     INTERNAL_POSITION_RULES.filter((r) => r.mathAdjustment === 'minus26');
 
-  protected readonly mnemonicAssociations = MNEMONIC_SEVEN_CARDS;
-  protected readonly absoluteExamples = LESSON6_ABSOLUTE_EXAMPLES;
+  protected readonly mnemonicAssociations = computed<readonly MnemonicAssociationCard[]>(() => {
+    const cards = this.i18n.t().lesson6.mnemonic.cards;
+    return MNEMONIC_CARD_SLOTS.map(({ key, inspectValue }) => ({
+      key,
+      inspectValue,
+      ...cards[key],
+    }));
+  });
+
+  protected readonly absoluteExamples = computed<readonly AbsoluteExampleItem[]>(() => {
+    const examples = this.i18n.t().lesson6.inspector.examples;
+    return ABSOLUTE_EXAMPLE_SLOTS.map(({ key, card }) => ({
+      key,
+      card,
+      summary: examples[key],
+    }));
+  });
 
   protected readonly kingdomOffsets: readonly KingdomOffsetView[] = KINGDOMS.map((kingdom) => {
     const offset = getKingdomOffset(kingdom.suit);
@@ -162,12 +132,20 @@ export class Lesson6 {
     describeAbsolutePosition(this.inspectedCard()),
   );
 
+  protected readonly inspectedRuleCopy = computed(
+    () => this.i18n.t().lesson6.rules[`${this.inspectedValue()}`],
+  );
+
   constructor() {
     this.progress.recordLessonVisit('leccion-6');
   }
 
   protected cardInkHex(suit: SuitCode): string {
     return getCardDeckInkHex(suit);
+  }
+
+  protected kingdomCopy(suit: SuitCode) {
+    return this.i18n.t().lesson6.kingdoms[suit];
   }
 
   protected selectInspectorValue(value: CardValue): void {
@@ -195,4 +173,3 @@ export class Lesson6 {
     this.progress.markLessonCompleted('leccion-6');
   }
 }
-

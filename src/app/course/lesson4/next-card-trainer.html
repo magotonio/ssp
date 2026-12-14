@@ -4,11 +4,11 @@
     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div
         class="flex flex-wrap items-center gap-2 sm:gap-2.5"
-        aria-label="Marcador y cronómetro del entrenador de ciclo completo"
+        [attr.aria-label]="i18n.t().lesson4.trainer.scoreboardAria"
       >
         <!-- Progreso en el ciclo de 52 cartas -->
         <div class="score-pill score-pill-progress" data-testid="card-trainer-progress">
-          <span class="score-label">Ciclo</span>
+          <span class="score-label">{{ i18n.t().lesson4.trainer.cycleLabel }}</span>
           <strong class="score-value tabular-nums">
             {{ isCycleCompleted() ? deckSize : cardStepNumber() }} / {{ deckSize }}
           </strong>
@@ -17,7 +17,7 @@
         <!-- Cronómetro de tiempo -->
         <div class="score-pill score-pill-timer" data-testid="card-trainer-timer">
           <app-icon name="clock" />
-          <span class="score-label">Tiempo</span>
+          <span class="score-label">{{ i18n.t().lesson4.trainer.timeLabel }}</span>
           <strong class="score-value tabular-nums">{{ formattedTime() }}</strong>
           @if (!isCycleCompleted()) {
             <button
@@ -25,8 +25,8 @@
               class="timer-toggle-btn"
               [attr.aria-label]="
                 isTimerRunning()
-                  ? 'Pausar cronómetro y ocultar carta'
-                  : 'Iniciar cronómetro y revelar carta'
+                  ? i18n.t().lesson4.trainer.pauseTimerAria
+                  : i18n.t().lesson4.trainer.startTimerAria
               "
               [attr.aria-pressed]="isTimerRunning()"
               data-testid="card-trainer-timer-toggle"
@@ -39,19 +39,19 @@
 
         <!-- Aciertos -->
         <div class="score-pill score-pill-hits" data-testid="card-trainer-hits">
-          <span class="score-label">Aciertos</span>
+          <span class="score-label">{{ i18n.t().lesson4.trainer.hitsLabel }}</span>
           <strong class="score-value tabular-nums">{{ hits() }}</strong>
         </div>
 
         <!-- Fallos -->
         <div class="score-pill score-pill-misses" data-testid="card-trainer-misses">
-          <span class="score-label">Fallos</span>
+          <span class="score-label">{{ i18n.t().lesson4.trainer.missesLabel }}</span>
           <strong class="score-value tabular-nums">{{ misses() }}</strong>
         </div>
 
         @if (accuracyPercent() !== null) {
           <div class="score-pill score-pill-neutral">
-            <span class="score-label">Precisión</span>
+            <span class="score-label">{{ i18n.t().lesson4.trainer.accuracyLabel }}</span>
             <strong class="score-value tabular-nums">{{ accuracyPercent() }}%</strong>
           </div>
         }
@@ -64,7 +64,7 @@
         (click)="resetCycle()"
       >
         <app-icon name="reset" />
-        <span>Resetear ciclo</span>
+        <span>{{ i18n.t().lesson4.trainer.resetCycle }}</span>
       </button>
     </div>
 
@@ -73,7 +73,7 @@
       <div
         class="w-full h-2 rounded-full bg-slate-200 overflow-hidden"
         role="progressbar"
-        aria-label="Cartas superadas en el ciclo de 52 cartas"
+        [attr.aria-label]="i18n.t().lesson4.trainer.progressAria"
         [attr.aria-valuenow]="hits()"
         aria-valuemin="0"
         [attr.aria-valuemax]="deckSize"
@@ -84,8 +84,10 @@
         ></div>
       </div>
       <div class="flex items-center justify-between text-[11.5px] text-slate-500">
-        <span>Baraja de 52 cartas mezclada internamente (sin repeticiones)</span>
-        <span class="font-semibold tabular-nums">{{ hits() }} de {{ deckSize }} completadas</span>
+        <span>{{ i18n.t().lesson4.trainer.deckShuffledNote }}</span>
+        <span class="font-semibold tabular-nums">
+          {{ i18n.format(i18n.t().lesson4.trainer.completedCount, { hits: hits(), total: deckSize }) }}
+        </span>
       </div>
     </div>
   </div>
@@ -103,10 +105,10 @@
           <span class="stat-icon sage"><app-icon name="check" /></span>
           <div class="flex flex-col gap-0.5">
             <span class="text-xs font-bold uppercase tracking-wide text-[#397153]">
-              Ciclo de 52 cartas finalizado
+              {{ i18n.t().lesson4.trainer.summary.eyebrow }}
             </span>
             <h3 class="text-[18px] text-slate-900">
-              ¡Has recorrido las 52 cartas de la baraja sin repetir ninguna!
+              {{ i18n.t().lesson4.trainer.summary.heading }}
             </h3>
           </div>
         </div>
@@ -118,33 +120,33 @@
           (click)="resetCycle()"
         >
           <app-icon name="reset" />
-          <span>Nuevo ciclo de 52 cartas</span>
+          <span>{{ i18n.t().lesson4.trainer.summary.newCycleBtn }}</span>
         </button>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-col gap-0.5">
-          <span class="text-xs font-semibold text-slate-500">Tiempo total</span>
+          <span class="text-xs font-semibold text-slate-500">{{ i18n.t().lesson4.trainer.summary.totalTime }}</span>
           <strong class="text-lg font-extrabold text-slate-900 tabular-nums">
             {{ formattedTime() }}
           </strong>
         </div>
         <div class="p-3 rounded-lg bg-[#f0fdf4] border border-[#bbf7d0] flex flex-col gap-0.5">
-          <span class="text-xs font-semibold text-[#166534]">Aciertos</span>
+          <span class="text-xs font-semibold text-[#166534]">{{ i18n.t().lesson4.trainer.summary.hits }}</span>
           <strong class="text-lg font-extrabold text-[#15803d] tabular-nums">
             {{ hits() }} / {{ deckSize }}
           </strong>
         </div>
         <div class="p-3 rounded-lg bg-[#fff1f2] border border-[#fecdd3] flex flex-col gap-0.5">
-          <span class="text-xs font-semibold text-[#9f1239]">Fallos</span>
+          <span class="text-xs font-semibold text-[#9f1239]">{{ i18n.t().lesson4.trainer.summary.misses }}</span>
           <strong class="text-lg font-extrabold text-[#be123c] tabular-nums">
             {{ misses() }}
           </strong>
         </div>
         <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-col gap-0.5">
-          <span class="text-xs font-semibold text-slate-500">Ritmo medio</span>
+          <span class="text-xs font-semibold text-slate-500">{{ i18n.t().lesson4.trainer.summary.avgPace }}</span>
           <strong class="text-lg font-extrabold text-slate-900 tabular-nums">
-            {{ averageSecondsPerCard() }} s / carta
+            {{ i18n.format(i18n.t().lesson4.trainer.summary.secondsPerCard, { seconds: averageSecondsPerCard() }) }}
           </strong>
         </div>
       </div>
@@ -164,7 +166,7 @@
       <!-- Carta actual preguntada -->
       <div class="flex flex-col items-center justify-center gap-2.5 p-4 sm:p-5 rounded-[11px] bg-white border border-slate-200">
         <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
-          Carta {{ cardStepNumber() }} de {{ deckSize }}
+          {{ i18n.format(i18n.t().lesson4.trainer.cardStep, { step: cardStepNumber(), total: deckSize }) }}
         </span>
 
         @if (isTimerRunning()) {
@@ -172,7 +174,11 @@
             class="prompt-playing-card"
             data-testid="card-trainer-prompt"
             [style.color]="currentCardInkHex()"
-            [attr.aria-label]="'Carta actual: ' + currentCard().fullName"
+            [attr.aria-label]="
+              i18n.format(i18n.t().lesson4.trainer.currentCardAria, {
+                card: i18n.cardFullName(currentCard())
+              })
+            "
           >
             <span class="playing-card-corner absolute top-2 left-2.5 flex flex-col items-center gap-px leading-none" aria-hidden="true">
               <span class="text-[13px] font-extrabold">{{ currentCard().rank }}</span>
@@ -193,7 +199,7 @@
           </div>
 
           <div class="flex flex-col items-center gap-0.5 text-center">
-            <strong class="text-[14px] text-slate-900">{{ currentCard().fullName }}</strong>
+            <strong class="text-[14px] text-slate-900">{{ i18n.cardFullName(currentCard()) }}</strong>
           </div>
         } @else {
           <button
@@ -202,8 +208,11 @@
             data-testid="card-trainer-hidden-card"
             [attr.aria-label]="
               elapsedMs() > 0
-                ? 'Reanudar cronómetro y revelar la carta ' + cardStepNumber() + ' de ' + deckSize
-                : 'Iniciar cronómetro y revelar la primera carta'
+                ? i18n.format(i18n.t().lesson4.trainer.resumeCardAria, {
+                    step: cardStepNumber(),
+                    total: deckSize
+                  })
+                : i18n.t().lesson4.trainer.startFirstCardAria
             "
             (click)="startTimer()"
           >
@@ -214,10 +223,10 @@
 
           <div class="flex flex-col items-center gap-0.5 text-center">
             <strong class="text-[13.5px] text-slate-700">
-              {{ elapsedMs() > 0 ? 'Cronómetro en pausa' : 'Carta oculta' }}
+              {{ elapsedMs() > 0 ? i18n.t().lesson4.trainer.timerPaused : i18n.t().lesson4.trainer.cardHidden }}
             </strong>
             <span class="text-[11.5px] text-slate-500">
-              Pulsa <strong>?</strong> o <strong>Play</strong> para revelar
+              {{ i18n.t().lesson4.trainer.pressToRevealBefore }}<strong>?</strong>{{ i18n.t().lesson4.trainer.pressToRevealOr }}<strong>{{ i18n.t().lesson4.trainer.playLabel }}</strong>{{ i18n.t().lesson4.trainer.pressToRevealAfter }}
             </span>
           </div>
         }
@@ -229,17 +238,16 @@
           <div class="flex flex-col gap-0.5">
             <h3 class="text-[15.5px] text-slate-900">
               @if (isTimerRunning()) {
-                ¿Qué índice y qué palo tiene la carta siguiente al
-                <strong class="text-slate-950">{{ currentCard().fullName }}</strong>?
+                {{ i18n.t().lesson4.trainer.promptRunningBefore }}<strong class="text-slate-950">{{ i18n.cardFullName(currentCard()) }}</strong>{{ i18n.t().lesson4.trainer.promptRunningAfter }}
               } @else {
-                ¿Qué índice y qué palo tiene la siguiente carta?
+                {{ i18n.t().lesson4.trainer.promptPaused }}
               }
             </h3>
             <p class="text-[13px] text-slate-600">
               @if (isTimerRunning()) {
-                Marca el <strong>índice</strong> y el <strong>palo</strong> en el orden que prefieras; al completar ambos se comprueba al instante:
+                {{ i18n.t().lesson4.trainer.instructionsRunningBefore }}<strong>{{ i18n.t().lesson4.trainer.instructionsRunningValue }}</strong>{{ i18n.t().lesson4.trainer.instructionsRunningAnd }}<strong>{{ i18n.t().lesson4.trainer.instructionsRunningSuit }}</strong>{{ i18n.t().lesson4.trainer.instructionsRunningAfter }}
               } @else {
-                Inicia el cronómetro pulsando la interrogación (<strong>?</strong>) o el botón <strong>Play</strong> para ver la carta y activar la selección:
+                {{ i18n.t().lesson4.trainer.instructionsPausedBefore }}<strong>?</strong>{{ i18n.t().lesson4.trainer.instructionsPausedMid }}<strong>{{ i18n.t().lesson4.trainer.playLabel }}</strong>{{ i18n.t().lesson4.trainer.instructionsPausedAfter }}
               }
             </p>
           </div>
@@ -251,9 +259,9 @@
             data-testid="card-trainer-selection"
             aria-live="polite"
           >
-            <span class="text-[11.5px] font-semibold text-slate-500">Tu elección:</span>
+            <span class="text-[11.5px] font-semibold text-slate-500">{{ i18n.t().lesson4.trainer.yourChoice }}</span>
             <strong class="selection-slot" [class.selection-slot-filled]="selectedRankMeta() !== null">
-              {{ selectedRankMeta()?.rank ?? 'Índice' }}
+              {{ selectedRankMeta()?.rank ?? i18n.t().lesson4.trainer.placeholderRank }}
             </strong>
             <span class="text-slate-300" aria-hidden="true">·</span>
             <strong
@@ -264,9 +272,9 @@
                 <span class="inline-flex" [style.color]="suitOpt.inkHex">
                   <app-suit-icon [suit]="suitOpt.code" />
                 </span>
-                <span>{{ suitOpt.meta.pluralName }}</span>
+                <span>{{ i18n.suitName(suitOpt.code) }}</span>
               } @else {
-                <span>Palo</span>
+                <span>{{ i18n.t().lesson4.trainer.placeholderSuit }}</span>
               }
             </strong>
           </div>
@@ -275,12 +283,12 @@
         <!-- 1. Botonera de los 13 índices -->
         <div class="flex flex-col gap-1.5" [class.opacity-50]="!isTimerRunning()">
           <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
-            1. Índice de la siguiente carta
+            {{ i18n.t().lesson4.trainer.step1Label }}
           </span>
           <div
             class="grid grid-cols-5 sm:grid-cols-7 lg:grid-cols-13 gap-1.5"
             role="group"
-            aria-label="Índice de la siguiente carta"
+            [attr.aria-label]="i18n.t().lesson4.trainer.step1Aria"
           >
             @for (item of ranks; track item.value) {
               <button
@@ -290,9 +298,7 @@
                 [class.index-choice-btn-selected]="selectedValue() === item.value"
                 [attr.aria-pressed]="selectedValue() === item.value"
                 [attr.data-rank]="item.rank"
-                [attr.aria-label]="
-                  'Índice ' + item.valueName + (item.valueName !== item.rank ? ' (' + item.rank + ')' : '')
-                "
+                [attr.aria-label]="rankAriaLabel(item)"
                 (click)="selectRank(item.value)"
               >
                 {{ item.rank }}
@@ -304,12 +310,12 @@
         <!-- 2. Botonera de los 4 palos -->
         <div class="flex flex-col gap-1.5" [class.opacity-50]="!isTimerRunning()">
           <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
-            2. Palo de la siguiente carta
+            {{ i18n.t().lesson4.trainer.step2Label }}
           </span>
           <div
             class="grid grid-cols-2 sm:grid-cols-4 gap-2"
             role="group"
-            aria-label="Palo de la siguiente carta"
+            [attr.aria-label]="i18n.t().lesson4.trainer.step2Aria"
           >
             @for (opt of suitOptions; track opt.code) {
               <button
@@ -319,13 +325,15 @@
                 [class.suit-choice-btn-selected]="selectedSuit() === opt.code"
                 [attr.aria-pressed]="selectedSuit() === opt.code"
                 [attr.data-suit]="opt.code"
-                [attr.aria-label]="'Palo ' + opt.displayLabel"
+                [attr.aria-label]="
+                  i18n.format(i18n.t().lesson4.trainer.suitBtnAria, { suit: i18n.suitName(opt.code) })
+                "
                 (click)="selectSuit(opt.code)"
               >
                 <span class="suit-choice-icon inline-flex" [style.color]="opt.inkHex">
                   <app-suit-icon [suit]="opt.code" />
                 </span>
-                <span class="font-bold text-[13px]">{{ opt.meta.pluralName }}</span>
+                <span class="font-bold text-[13px]">{{ i18n.suitName(opt.code) }}</span>
               </button>
             }
           </div>
@@ -341,7 +349,7 @@
         >
           @if (!isTimerRunning()) {
             <p class="text-[13px] text-slate-600">
-              Las botoneras de índice y palo están desactivadas mientras la carta permanece oculta. Pulsa <strong>?</strong> o <strong>Play</strong> cuando estés listo.
+              {{ i18n.t().lesson4.trainer.disabledNoticeBefore }}<strong>?</strong>{{ i18n.t().lesson4.trainer.disabledNoticeOr }}<strong>{{ i18n.t().lesson4.trainer.playLabel }}</strong>{{ i18n.t().lesson4.trainer.disabledNoticeAfter }}
             </p>
           } @else if (feedback(); as fb) {
             <div class="flex flex-col gap-0.5">
@@ -350,7 +358,7 @@
             </div>
           } @else {
             <p class="text-[13px] text-slate-600">
-              Del <strong>5 al K</strong>: resta <strong>4</strong> y avanza <strong>+1 palo</strong> (cambia de color). En <strong>A, 2, 3 y 4</strong>: suma <strong>9</strong> y salta <strong>+2 palos</strong> (mismo color).
+              {{ i18n.t().lesson4.trainer.reminderBeforeHigh }}<strong>{{ i18n.t().lesson4.trainer.reminderHighRange }}</strong>{{ i18n.t().lesson4.trainer.reminderSub }}<strong>4</strong>{{ i18n.t().lesson4.trainer.reminderAndAdvance }}<strong>{{ i18n.t().lesson4.trainer.reminderPlus1Suit }}</strong>{{ i18n.t().lesson4.trainer.reminderChangesColor }}<strong>{{ i18n.t().lesson4.trainer.reminderLowRange }}</strong>{{ i18n.t().lesson4.trainer.reminderAdd }}<strong>9</strong>{{ i18n.t().lesson4.trainer.reminderAndJump }}<strong>{{ i18n.t().lesson4.trainer.reminderPlus2Suits }}</strong>{{ i18n.t().lesson4.trainer.reminderSameColor }}
             </p>
           }
         </div>

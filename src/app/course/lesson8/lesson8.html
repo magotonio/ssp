@@ -1,4 +1,4 @@
-<a href="#contenido-leccion-8" class="skip-link">Saltar al contenido</a>
+<a href="#contenido-leccion-8" class="skip-link">{{ i18n.t().common.nav.skipToContent }}</a>
 
 <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
   <div class="max-w-[1080px] mx-auto h-14 sm:h-16 px-4 sm:px-6 flex items-center justify-between gap-3">
@@ -6,31 +6,32 @@
       <a
         routerLink="/"
         class="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 shrink-0"
-        aria-label="Volver a la portada de StackSSP"
+        [attr.aria-label]="i18n.t().common.nav.backToHomeAria"
       >
         <span class="brand-mark brand-mark-sm" aria-hidden="true"><app-icon name="cards" /></span>
         <span>Stack<span class="brand-light">SSP</span></span>
       </a>
       <span class="text-slate-300 font-medium" aria-hidden="true">/</span>
-      <span class="text-[13px] font-semibold text-slate-600 truncate">Lección 8</span>
+      <span class="text-[13px] font-semibold text-slate-600 truncate">{{ i18n.lessonLabel('leccion-8') }}</span>
     </div>
 
     <div class="flex items-center gap-2 sm:gap-3 shrink-0">
       @if (isLessonCompleted()) {
         <span class="status-pill status-completed">
           <app-icon name="check" />
-          <span class="hidden sm:inline">Lección 8 completada</span>
+          <span class="hidden sm:inline">{{ i18n.t().lesson8.header.completedLabel }}</span>
         </span>
       } @else {
-        <span class="status-pill status-active hidden sm:inline-flex">En progreso</span>
+        <span class="status-pill status-active hidden sm:inline-flex">{{ i18n.t().common.status.inProgress }}</span>
       }
       <a routerLink="/curso/leccion-7" class="back-link hidden md:inline-flex">
         <app-icon name="arrowLeft" />
-        <span>Lección 7</span>
+        <span>{{ i18n.lessonLabel('leccion-7') }}</span>
       </a>
       <a routerLink="/" class="back-link">
-        <span>Inicio</span>
+        <span>{{ i18n.t().common.nav.home }}</span>
       </a>
+      <app-language-switcher />
     </div>
   </div>
 </header>
@@ -47,7 +48,7 @@
     >
       <app-icon name="info" />
       <p class="text-[13px] text-orange-800">
-        Las cookies están desactivadas en tu navegador. Podrás recorrer todos los principios con normalidad, aunque el progreso no se recordará al cerrar la pestaña.
+        {{ i18n.t().lesson8.cookiesDisabled }}
       </p>
     </div>
   }
@@ -55,19 +56,18 @@
   <section class="card p-5 sm:p-8 flex flex-col gap-4" aria-labelledby="lesson8-title">
     <div class="flex flex-col gap-3 max-w-[780px]">
       <div class="flex flex-wrap items-center gap-2">
-        <p class="eyebrow">LECCIÓN 8 · LOS 13 PRINCIPIOS</p>
+        <p class="eyebrow">{{ i18n.t().lesson8.hero.eyebrow }}</p>
         <span class="px-2 py-0.5 rounded bg-[#fdf0e5] text-[#9c4c1f] text-[11px] font-bold">
-          Entender por qué funciona
+          {{ i18n.t().lesson8.hero.badge }}
         </span>
       </div>
-      <h1 id="lesson8-title" class="lesson-h1">Los 13 principios de la ordenación SSP</h1>
+      <h1 id="lesson8-title" class="lesson-h1">{{ i18n.t().lesson8.hero.title }}</h1>
       <p class="text-[15px] leading-relaxed">
-        La ordenación no es una lista arbitraria: está regida por propiedades que se pueden comprobar
-        y aprovechar. Recorre los principios de uno en uno, de mayor a menor importancia, y prueba cada demostración.
+        {{ i18n.t().lesson8.hero.description }}
       </p>
     </div>
 
-    <nav aria-label="Principios de la ordenación SSP">
+    <nav [attr.aria-label]="i18n.t().lesson8.hero.navAria">
       <ol class="flex flex-wrap gap-1.5">
         @for (principle of principles; track principle.number; let i = $index) {
           <li>
@@ -76,7 +76,7 @@
               class="step-dot"
               [class.step-dot-active]="i === currentIndex()"
               [attr.aria-current]="i === currentIndex() ? 'step' : null"
-              [attr.aria-label]="'Principio ' + principle.number + ': ' + principle.title"
+              [attr.aria-label]="principleStepAria(principle)"
               (click)="goTo(i)"
             >
               {{ principle.number }}
@@ -89,9 +89,11 @@
 
   <section class="card p-5 sm:px-8 sm:py-7 flex flex-col gap-5" aria-labelledby="principio-actual">
     <div class="flex flex-col gap-2 max-w-[780px]">
-      <p class="eyebrow">PRINCIPIO {{ current().number }} DE {{ principles.length }}</p>
-      <h2 id="principio-actual" class="text-[22px]" tabindex="-1">{{ current().title }}</h2>
-      <p class="text-[15px] leading-relaxed text-slate-800">{{ current().statement }}</p>
+      <p class="eyebrow">
+        {{ i18n.format(i18n.t().lesson8.viewer.eyebrowTemplate, { number: current().number, total: principles.length }) }}
+      </p>
+      <h2 id="principio-actual" class="text-[22px]" tabindex="-1">{{ currentCopy().title }}</h2>
+      <p class="text-[15px] leading-relaxed text-slate-800">{{ currentCopy().statement }}</p>
     </div>
 
     <ng-container [ngComponentOutlet]="current().component" />
@@ -104,7 +106,7 @@
         (click)="previous()"
       >
         <app-icon name="arrowLeft" />
-        <span>Anterior</span>
+        <span>{{ i18n.t().lesson8.viewer.previous }}</span>
       </button>
       <span class="text-[13px] font-semibold text-slate-500 tabular-nums" aria-live="polite">
         {{ current().number }} / {{ principles.length }}
@@ -117,7 +119,7 @@
         [disabled]="isLast()"
         (click)="next()"
       >
-        <span>Siguiente</span>
+        <span>{{ i18n.t().lesson8.viewer.next }}</span>
         <app-icon name="arrow" />
       </button>
     </div>
@@ -125,11 +127,10 @@
 
   <section class="card p-5 sm:p-8 flex flex-col gap-5" aria-labelledby="closing-lesson8-title">
     <div class="flex flex-col gap-2.5 max-w-[780px]">
-      <p class="eyebrow">CIERRE · COMPRENDER LA SSP</p>
-      <h2 id="closing-lesson8-title" class="text-xl">De saber usarla a saber por qué funciona</h2>
+      <p class="eyebrow">{{ i18n.t().lesson8.closing.eyebrow }}</p>
+      <h2 id="closing-lesson8-title" class="text-xl">{{ i18n.t().lesson8.closing.title }}</h2>
       <p>
-        Ya conoces los trece principios que sostienen la ordenación SSP. Vuelve a ellos siempre que
-        quieras: cada uno es un atajo para comprobar, deducir o reconstruir cualquier carta de la baraja.
+        {{ i18n.t().lesson8.closing.description }}
       </p>
     </div>
 
@@ -142,22 +143,22 @@
         (click)="completeLesson()"
       >
         <app-icon name="check" />
-        <span>{{ isLessonCompleted() ? 'Lección 8 completada' : 'Completar Lección 8' }}</span>
+        <span>{{ isLessonCompleted() ? i18n.t().lesson8.closing.completedButton : i18n.t().lesson8.closing.completeButton }}</span>
       </button>
 
       <a routerLink="/curso/leccion-7" class="button button-secondary w-full sm:w-auto">
         <app-icon name="arrowLeft" />
-        <span>Repasar Lección 7</span>
+        <span>{{ i18n.t().lesson8.closing.reviewPrevious }}</span>
       </a>
 
       <a routerLink="/" class="button button-secondary w-full sm:w-auto">
-        <span>Volver a la portada</span>
+        <span>{{ i18n.t().lesson8.closing.backToHome }}</span>
       </a>
     </div>
 
     @if (isLessonCompleted()) {
       <p class="text-[13px] font-medium text-[#397153]" role="status">
-        ¡Enhorabuena! Has completado la Lección 8 y tu progreso ha quedado guardado en este navegador.
+        {{ i18n.t().lesson8.closing.completedMessage }}
       </p>
     }
   </section>

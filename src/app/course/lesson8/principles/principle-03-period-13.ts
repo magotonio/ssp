@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { SspCard, SUIT_BY_CODE } from '../../../ssp/ssp-stack';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { I18nService } from '../../../i18n/i18n.service';
+import { SspCard } from '../../../ssp/ssp-stack';
 import { CardChip } from './card-chip';
 import { PositionSlider } from './position-slider';
 import { advanceSuit, cardAtPosition } from './principle-helpers';
@@ -9,8 +10,7 @@ import { advanceSuit, cardAtPosition } from './principle-helpers';
   imports: [CardChip, PositionSlider],
   template: `
     <p class="text-sm leading-relaxed text-slate-700">
-      Trece cartas después reaparece <strong>el mismo índice</strong> y el palo avanza un paso en el
-      orden canónico (Picas → Corazones → Tréboles → Diamantes).
+      {{ i18n.t().lesson8.demos.p03.introBefore }}<strong>{{ i18n.t().lesson8.demos.p03.introStrong }}</strong>{{ i18n.t().lesson8.demos.p03.introAfter }}
     </p>
 
     <app-position-slider [(position)]="position" />
@@ -26,9 +26,9 @@ import { advanceSuit, cardAtPosition } from './principle-helpers';
         <app-card-chip [card]="later()" [showPosition]="true" />
       </div>
       <p class="text-[13px] text-slate-600">
-        Mismo índice ({{ card().rank }}) y palo {{ suitName(card()) }} → {{ suitName(later()) }}
+        {{ detailText() }}
         @if (later().suit === expectedSuit()) {
-          (avanza 1 palo).
+          {{ i18n.t().lesson8.demos.p03.advancesOneSuit }}
         }
       </p>
     </div>
@@ -37,13 +37,17 @@ import { advanceSuit, cardAtPosition } from './principle-helpers';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Principle03Period13 {
+  protected readonly i18n = inject(I18nService);
   protected readonly position = signal<number>(1);
 
   protected readonly card = computed<SspCard>(() => cardAtPosition(this.position()));
   protected readonly later = computed<SspCard>(() => cardAtPosition(this.position() + 13));
   protected readonly expectedSuit = computed(() => advanceSuit(this.card().suit, 1));
-
-  protected suitName(card: SspCard): string {
-    return SUIT_BY_CODE[card.suit].pluralName;
-  }
+  protected readonly detailText = computed<string>(() =>
+    this.i18n.format(this.i18n.t().lesson8.demos.p03.detailTemplate, {
+      rank: this.card().rank,
+      fromSuit: this.i18n.suitName(this.card().suit),
+      toSuit: this.i18n.suitName(this.later().suit),
+    }),
+  );
 }

@@ -1,0 +1,121 @@
+{
+  "nav": {
+    "skipToContent": "Skip to content",
+    "backToHomeAria": "Back to StackSSP home",
+    "home": "Home",
+    "course": "Course",
+    "tools": "Tools",
+    "footerAria": "Footer navigation",
+    "rightsReserved": "All rights reserved."
+  },
+  "language": {
+    "switcherAria": "Language selector",
+    "esLabel": "Español",
+    "enLabel": "English",
+    "esShort": "ES",
+    "enShort": "EN"
+  },
+  "status": {
+    "inProgress": "In progress",
+    "completedSuffix": "Completed",
+    "cookiesDisabled": "Cookies are disabled in your browser. You can still use this module normally, though your progress will not be saved after closing the tab."
+  },
+  "titles": {
+    "home": "StackSSP",
+    "introduction": "Introduction · SSP Stack | StackSSP",
+    "lesson1": "Lesson 1 · Setting Up the Deck | StackSSP",
+    "lesson2": "Lesson 2 · Calculating the Next Value | StackSSP",
+    "lesson3": "Lesson 3 · Suit Order | StackSSP",
+    "lesson4": "Lesson 4 · Combining Value and Suit | StackSSP",
+    "lesson5": "Lesson 5 · The Four Kingdoms of the Deck | StackSSP",
+    "lesson6": "Lesson 6 · Internal Position in Each Kingdom | StackSSP",
+    "lesson7": "Lesson 7 · Integration & Tactile Estimation | StackSSP",
+    "lesson8": "Lesson 8 · The 13 Principles of the SSP Stack | StackSSP",
+    "tools": "Tools | StackSSP",
+    "shuffledDeck": "Shuffled Deck · Tools | StackSSP"
+  },
+  "lessons": {
+    "introduccion": {
+      "label": "Introduction",
+      "title": "Visual construction of the SSP stack"
+    },
+    "leccion-1": {
+      "label": "Lesson 1",
+      "title": "Setting up the deck in your hands"
+    },
+    "leccion-2": {
+      "label": "Lesson 2",
+      "title": "Calculating the next value"
+    },
+    "leccion-3": {
+      "label": "Lesson 3",
+      "title": "The suit order"
+    },
+    "leccion-4": {
+      "label": "Lesson 4",
+      "title": "Combining value and suit"
+    },
+    "leccion-5": {
+      "label": "Lesson 5",
+      "title": "The four kingdoms of the deck"
+    },
+    "leccion-6": {
+      "label": "Lesson 6",
+      "title": "Internal position in each kingdom"
+    },
+    "leccion-7": {
+      "label": "Lesson 7",
+      "title": "Integration and tactile estimation"
+    },
+    "leccion-8": {
+      "label": "Lesson 8",
+      "title": "The 13 principles of the SSP stack"
+    }
+  },
+  "ssp": {
+    "cardFullNameTemplate": "{value} of {suit}",
+    "suits": {
+      "P": {
+        "code": "S",
+        "plural": "Spades",
+        "singular": "Spade",
+        "color": "Black"
+      },
+      "C": {
+        "code": "H",
+        "plural": "Hearts",
+        "singular": "Heart",
+        "color": "Red"
+      },
+      "T": {
+        "code": "C",
+        "plural": "Clubs",
+        "singular": "Club",
+        "color": "Green"
+      },
+      "D": {
+        "code": "D",
+        "plural": "Diamonds",
+        "singular": "Diamond",
+        "color": "Blue"
+      }
+    },
+    "ranks": {
+      "1": "Ace",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "10",
+      "11": "Jack",
+      "12": "Queen",
+      "13": "King"
+    },
+    "deckColorBlack": "Black",
+    "deckColorRed": "Red"
+  }
+}

@@ -1,7 +1,18 @@
+.home-topbar {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 18px 24px 0;
+}
+
+.home-topbar-inner {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .landing {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 48px 24px 64px;
+  padding: 20px 24px 64px;
   display: flex;
   flex-direction: column;
   gap: 28px;

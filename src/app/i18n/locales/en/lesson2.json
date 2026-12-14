@@ -1,0 +1,150 @@
+{
+  "header": {
+    "completed": "Lesson 2 completed"
+  },
+  "intro": {
+    "eyebrow": "LESSON 2 · VALUE CALCULATION",
+    "badge": "Fast mental math",
+    "title": "How to calculate the next value",
+    "leadBefore": "When you cut the deck at any point and glimpse the bottom card, you need to know instantly which card is on top. In this lesson we focus exclusively on the ",
+    "leadStrong": "13 card values",
+    "leadMiddle": " (",
+    "leadAfter": "), leaving the suits for Lesson 3.",
+    "goToTrainer": "Go to trainer ↓",
+    "equivalencesTitle": "Numeric value of each rank (from 1 to 13)",
+    "equivalencesAria": "Numeric equivalences of card values",
+    "equivalences": {
+      "A": {
+        "name": "Ace",
+        "numericText": "1",
+        "note": "First numeric value"
+      },
+      "2-10": {
+        "name": "Numbers",
+        "numericText": "2 to 10",
+        "note": "Their direct face value"
+      },
+      "J": {
+        "name": "Jack",
+        "numericText": "11",
+        "note": "First court card"
+      },
+      "Q": {
+        "name": "Queen",
+        "numericText": "12",
+        "note": "Second court card"
+      },
+      "K": {
+        "name": "King",
+        "numericText": "13 (or 0)",
+        "note": "Closes and restarts the cycle"
+      }
+    }
+  },
+  "rules": {
+    "sectionAria": "Rule for calculating the next value",
+    "subtractFour": {
+      "badge": "Values from 5 to K (value ≥ 5)",
+      "title": "General rule: subtract 4",
+      "descBefore": "The core SSP rule is to ",
+      "descStrong1": "subtract 4 from the current value",
+      "descMiddle": ". Whenever you are on a ",
+      "descStrong2": "5, 6, 7, 8, 9, 10, J, Q, or K",
+      "descAfter": ", subtracting gives a positive number between 1 and 9: that is directly the next value.",
+      "tipBefore": "Notice the court cards: ",
+      "tipAnd": " and ",
+      "tipAfter": "."
+    },
+    "addNine": {
+      "badge": "Low values: A, 2, 3, and 4 (value ≤ 4)",
+      "title": "Low values: add 9",
+      "descBefore": "When you are on ",
+      "descStrong1": "A (1), 2, 3, or 4",
+      "descMid1": ", subtracting 4 would give 0 or a negative number. In these ",
+      "descStrong2": "four cases only",
+      "descMid2": ", instead of subtracting 4 you must ",
+      "descStrong3": "add 9",
+      "descAfter": " (equivalent to stepping back four positions wrapping through the high cards K, Q, J, 10):",
+      "tipBefore": "Mental shortcut for ",
+      "tipAnd": " and the ",
+      "tipKing": "King (K)",
+      "tipMid1": ": if you think of ",
+      "tipMid2": ", the ",
+      "tipKingZero": "King acts as 0",
+      "tipMid3": " (or 13), and from there ",
+      "tipAfter": " restarts the cycle."
+    }
+  },
+  "cycle": {
+    "eyebrow": "FULL 13-VALUE WHEEL",
+    "title": "The value sequence and how to check any step",
+    "descBefore": "Starting from ",
+    "descMid": " and applying the rule repeatedly takes you through all 13 values without repeating any until closing on the ",
+    "descKing": "King (K)",
+    "descAfter": ". Click any value to inspect its transition:",
+    "badge": "13-step cycle",
+    "groupAria": "Sequence of 13 SSP values",
+    "inspectAria": "Inspect {name} ({rank})",
+    "returnsToNine": "→ (back to 9)",
+    "ifYouSee": "If you see a",
+    "youApply": "you apply",
+    "andYouGet": "and you get",
+    "ruleReasonHigh": "Since {rank} has value ≥ 5, subtract 4 directly.",
+    "ruleReasonLow": "Since {rank} is a low value (≤ 4), subtracting 4 would not be positive, so add 9.",
+    "memoryNoteBefore": "With repetition you will eventually remember the pairs by heart (",
+    "memoryNoteAfter": "…), but you will always have mental calculation as a safety net whenever you hesitate."
+  },
+  "trainerSection": {
+    "eyebrow": "INTERACTIVE PRACTICE · SPEED AND ACCURACY",
+    "title": "Next value trainer",
+    "descBefore": "Put the calculation to the test: a random value will appear and you must click the one that follows it. Practice until you answer without hesitation and use ",
+    "descStrong": "Reset counter",
+    "descAfter": " whenever you want to start a clean round.",
+    "badge": "Random trainer",
+    "physicalTipTitle": "Extra practice with your own cards:",
+    "physicalTipBody": "take the 13 cards of a single suit from your physical deck, shuffle them, and deal them one by one while saying the next value aloud before turning the next card."
+  },
+  "closing": {
+    "eyebrow": "WRAP-UP · PREVIEW OF LESSON 3",
+    "title": "You now master the numeric engine; next come the suits",
+    "descBefore": "Knowing how to move from any value to the next is half the secret of the SSP stack. In ",
+    "descStrong1": "Lesson 3",
+    "descMid": " you will learn how the ",
+    "descStrong2": "suits",
+    "descAfter": " cycle works so you can deduce the full card in seconds.",
+    "completeBtn": "Complete Lesson 2",
+    "completedBtn": "Lesson 2 completed",
+    "nextLesson": "Go to Lesson 3",
+    "reviewPrev": "Review Lesson 1",
+    "backHome": "Back to home",
+    "completedStatus": "Great job! Your progress in Lesson 2 has been saved in this browser. Continue to Lesson 3 to learn the suit order."
+  },
+  "trainer": {
+    "scoreboardAria": "Trainer scoreboard",
+    "hits": "Hits",
+    "misses": "Misses",
+    "accuracy": "Accuracy",
+    "resetCounter": "Reset counter",
+    "currentPromptLabel": "Random current value",
+    "currentPromptAria": "Current value: {name} ({rank})",
+    "numericSubtitle": "Numeric value {rank}",
+    "questionBefore": "What is the next value after ",
+    "questionAfter": "?",
+    "instruction": "Click the value that follows it in the SSP stack:",
+    "choicesAria": "Available values to answer",
+    "chooseAriaSimple": "Choose {name}",
+    "chooseAriaWithRank": "Choose {name} ({rank})",
+    "hitHeading": "Correct! After {from} comes {to}.",
+    "hitDetail": "Calculation: {formula}.",
+    "missHeading": "Wrong! {selected} does not follow {from}. Try again.",
+    "missHintHigh": "Hint: {rank} is ≥ 5, so subtract 4.",
+    "missHintLow": "Hint: {rank} is a low value (A, 2, 3, or 4), so add 9.",
+    "idleHintBefore": "Apply ",
+    "idleHintMid1": " if the value is between ",
+    "idleHintRange": "5 and K",
+    "idleHintMid2": ", or ",
+    "idleHintMid3": " if it is ",
+    "idleHintLow": "A, 2, 3, or 4",
+    "idleHintAfter": "."
+  }
+}

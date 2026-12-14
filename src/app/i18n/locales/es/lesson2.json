@@ -1,0 +1,150 @@
+{
+  "header": {
+    "completed": "Lección 2 completada"
+  },
+  "intro": {
+    "eyebrow": "LECCIÓN 2 · CÁLCULO DE ÍNDICES",
+    "badge": "Cálculo mental rápido",
+    "title": "Cómo calcular el siguiente índice",
+    "leadBefore": "Al cortar la baraja por cualquier punto y ver la carta inferior, necesitas saber al instante qué carta está arriba. En esta lección nos centramos exclusivamente en los ",
+    "leadStrong": "13 índices o valores",
+    "leadMiddle": " (",
+    "leadAfter": "), dejando los palos para la Lección 3.",
+    "goToTrainer": "Ir al entrenador ↓",
+    "equivalencesTitle": "Valor numérico de cada índice (del 1 al 13)",
+    "equivalencesAria": "Equivalencias numéricas de los índices",
+    "equivalences": {
+      "A": {
+        "name": "As",
+        "numericText": "1",
+        "note": "Primer valor numérico"
+      },
+      "2-10": {
+        "name": "Números",
+        "numericText": "2 al 10",
+        "note": "Su valor nominal directo"
+      },
+      "J": {
+        "name": "Jota (Sota)",
+        "numericText": "11",
+        "note": "Primera figura"
+      },
+      "Q": {
+        "name": "Reina",
+        "numericText": "12",
+        "note": "Segunda figura"
+      },
+      "K": {
+        "name": "Rey",
+        "numericText": "13 (o 0)",
+        "note": "Cierra y reinicia el ciclo"
+      }
+    }
+  },
+  "rules": {
+    "sectionAria": "Regla de cálculo del siguiente índice",
+    "subtractFour": {
+      "badge": "Índices del 5 al K (valor ≥ 5)",
+      "title": "Regla general: resta 4",
+      "descBefore": "La regla base de la SSP consiste en ",
+      "descStrong1": "restar 4 al valor actual",
+      "descMiddle": ". Siempre que estés en un ",
+      "descStrong2": "5, 6, 7, 8, 9, 10, J, Q o K",
+      "descAfter": ", la resta da un número positivo entre 1 y 9: ese es directamente el siguiente índice.",
+      "tipBefore": "Fíjate en las figuras: ",
+      "tipAnd": " y ",
+      "tipAfter": "."
+    },
+    "addNine": {
+      "badge": "Índices bajos: A, 2, 3 y 4 (valor ≤ 4)",
+      "title": "Valores bajos: suma 9",
+      "descBefore": "Cuando estás en ",
+      "descStrong1": "A (1), 2, 3 o 4",
+      "descMid1": ", al restar 4 obtendrías 0 o un número negativo. En estos ",
+      "descStrong2": "cuatro únicos casos",
+      "descMid2": ", en lugar de restar 4 debes ",
+      "descStrong3": "sumar 9",
+      "descAfter": " (equivalente a retroceder cuatro posiciones dando la vuelta por las cartas altas K, Q, J, 10):",
+      "tipBefore": "Atajo mental para el ",
+      "tipAnd": " y el ",
+      "tipKing": "Rey (K)",
+      "tipMid1": ": si piensas en ",
+      "tipMid2": ", el ",
+      "tipKingZero": "Rey actúa como 0",
+      "tipMid3": " (o 13), y desde él ",
+      "tipAfter": " reinicia el ciclo."
+    }
+  },
+  "cycle": {
+    "eyebrow": "RUEDA COMPLETA DE 13 VALORES",
+    "title": "La secuencia de índices y cómo comprobar cualquier paso",
+    "descBefore": "Partiendo del ",
+    "descMid": " y aplicando la regla una y otra vez se recorren los 13 índices sin repetir ninguno hasta cerrar en el ",
+    "descKing": "Rey (K)",
+    "descAfter": ". Pulsa cualquier índice para ver su transición:",
+    "badge": "Ciclo de 13 pasos",
+    "groupAria": "Secuencia de 13 índices SSP",
+    "inspectAria": "Inspeccionar {name} ({rank})",
+    "returnsToNine": "→ (vuelve al 9)",
+    "ifYouSee": "Si ves un",
+    "youApply": "aplicas",
+    "andYouGet": "y obtienes",
+    "ruleReasonHigh": "Como {rank} tiene valor ≥ 5, se resta 4 directamente.",
+    "ruleReasonLow": "Como {rank} es un valor bajo (≤ 4), restar 4 no sería positivo y se suma 9.",
+    "memoryNoteBefore": "Con la repetición terminarás recordando las parejas de memoria (",
+    "memoryNoteAfter": "…), pero siempre tendrás el cálculo mental como red de seguridad si en algún momento dudas."
+  },
+  "trainerSection": {
+    "eyebrow": "PRÁCTICA INTERACTIVA · VELOCIDAD Y PRECISIÓN",
+    "title": "Entrenador del siguiente índice",
+    "descBefore": "Pon a prueba el cálculo: se mostrará un índice al azar y debes pulsar cuál le sigue. Practica hasta responder sin titubear y usa ",
+    "descStrong": "Resetear contador",
+    "descAfter": " cuando quieras iniciar una nueva tanda limpia.",
+    "badge": "Entrenador aleatorio",
+    "physicalTipTitle": "Práctica complementaria con tus cartas:",
+    "physicalTipBody": "toma las 13 cartas de un solo palo de tu baraja física, mézclalas y ve sacándolas una a una diciendo en voz alta el índice que sigue antes de pasar a la siguiente."
+  },
+  "closing": {
+    "eyebrow": "CIERRE · ADELANTO DE LA LECCIÓN 3",
+    "title": "Ya dominas el motor numérico; faltan los palos",
+    "descBefore": "Saber pasar de cualquier índice al siguiente es la mitad del secreto de la SSP. En la ",
+    "descStrong1": "Lección 3",
+    "descMid": " aprenderás el funcionamiento y la secuencia cíclica de los ",
+    "descStrong2": "palos",
+    "descAfter": " para deducir la carta completa en cuestión de segundos.",
+    "completeBtn": "Completar Lección 2",
+    "completedBtn": "Lección 2 completada",
+    "nextLesson": "Ir a la Lección 3",
+    "reviewPrev": "Repasar Lección 1",
+    "backHome": "Volver a la portada",
+    "completedStatus": "¡Excelente trabajo! Tu progreso en la Lección 2 ha quedado guardado en este navegador. Continúa con la Lección 3 para aprender el orden de los palos."
+  },
+  "trainer": {
+    "scoreboardAria": "Marcador del entrenador",
+    "hits": "Aciertos",
+    "misses": "Fallos",
+    "accuracy": "Precisión",
+    "resetCounter": "Resetear contador",
+    "currentPromptLabel": "Índice actual al azar",
+    "currentPromptAria": "Índice actual: {name} ({rank})",
+    "numericSubtitle": "Índice numérico {rank}",
+    "questionBefore": "¿Cuál es el siguiente índice después de ",
+    "questionAfter": "?",
+    "instruction": "Pulsa el índice que le sigue en la ordenación SSP:",
+    "choicesAria": "Índices disponibles para responder",
+    "chooseAriaSimple": "Elegir {name}",
+    "chooseAriaWithRank": "Elegir {name} ({rank})",
+    "hitHeading": "¡Acierto! Después de {from} sigue {to}.",
+    "hitDetail": "Cálculo: {formula}.",
+    "missHeading": "¡Fallo! {selected} no sigue a {from}. Prueba otra vez.",
+    "missHintHigh": "Pista: {rank} es ≥ 5, así que debes restar 4.",
+    "missHintLow": "Pista: {rank} es un índice bajo (A, 2, 3 o 4), así que debes sumar 9.",
+    "idleHintBefore": "Aplica ",
+    "idleHintMid1": " si el índice está entre ",
+    "idleHintRange": "5 y K",
+    "idleHintMid2": ", o ",
+    "idleHintMid3": " si es ",
+    "idleHintLow": "A, 2, 3 o 4",
+    "idleHintAfter": "."
+  }
+}

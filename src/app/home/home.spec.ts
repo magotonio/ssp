@@ -17,6 +17,7 @@ function clearCourseCookies(doc: Document): void {
 
 describe('Home de la aplicación SSP', () => {
   beforeEach(() => {
+    document.cookie = 'ssp_lang=es; path=/';
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     clearCourseCookies(TestBed.inject(DOCUMENT));
   });
@@ -98,5 +99,21 @@ describe('Home de la aplicación SSP', () => {
       'Continuar curso',
     ]);
     expect(page?.querySelector('.resume-hint')?.textContent).toContain('Introducción');
+  });
+
+  it('permite cambiar entre español e inglés desde el selector de la cabecera', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/', Home);
+    const page = harness.routeNativeElement;
+
+    const enButton = page?.querySelector<HTMLButtonElement>('button[aria-label="English"]');
+    expect(enButton).toBeTruthy();
+    enButton?.click();
+    harness.detectChanges();
+
+    expect(page?.querySelector('.hero-subtitle')?.textContent).toBe(
+      'Training for the SSP card stack.',
+    );
+    expect(page?.querySelector('.cta-message')?.textContent).toContain('9 of Spades');
   });
 });

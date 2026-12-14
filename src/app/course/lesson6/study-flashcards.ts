@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Icon } from '../../icon';
+import { I18nService } from '../../i18n/i18n.service';
 import { CardValue } from '../../ssp/ssp-stack';
 import {
   INTERNAL_CYCLE_SIZE,
@@ -21,6 +22,7 @@ const ORDERED_VALUES: readonly CardValue[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StudyFlashcards {
+  protected readonly i18n = inject(I18nService);
   protected readonly totalCards = INTERNAL_CYCLE_SIZE;
 
   readonly cardOrder = signal<readonly CardValue[]>(ORDERED_VALUES);
@@ -35,6 +37,10 @@ export class StudyFlashcards {
 
   protected readonly currentRule = computed<InternalPositionRuleMeta>(
     () => this.orderedRules()[this.currentIndex()] ?? INTERNAL_POSITION_RULES[0],
+  );
+
+  protected readonly currentRuleCopy = computed(
+    () => this.i18n.t().lesson6.rules[`${this.currentRule().value}`],
   );
 
   protected readonly stepLabel = computed<string>(

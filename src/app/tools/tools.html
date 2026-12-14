@@ -1,4 +1,4 @@
-<a href="#contenido-herramientas" class="skip-link">Saltar al contenido</a>
+<a href="#contenido-herramientas" class="skip-link">{{ i18n.t().common.nav.skipToContent }}</a>
 
 <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
   <div class="max-w-[1080px] mx-auto h-14 sm:h-16 px-4 sm:px-6 flex items-center justify-between gap-3">
@@ -6,22 +6,23 @@
       <a
         routerLink="/"
         class="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 shrink-0"
-        aria-label="Volver a la portada de StackSSP"
+        [attr.aria-label]="i18n.t().common.nav.backToHomeAria"
       >
         <span class="brand-mark brand-mark-sm" aria-hidden="true"><app-icon name="cards" /></span>
         <span>Stack<span class="brand-light">SSP</span></span>
       </a>
       <span class="text-slate-300 font-medium" aria-hidden="true">/</span>
-      <span class="text-[13px] font-semibold text-slate-600 truncate">Herramientas</span>
+      <span class="text-[13px] font-semibold text-slate-600 truncate">{{ i18n.t().tools.title }}</span>
     </div>
 
     <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <app-language-switcher />
       <a [routerLink]="courseRoute()" class="back-link">
         <app-icon name="book" />
-        <span class="hidden sm:inline">Curso</span>
+        <span class="hidden sm:inline">{{ i18n.t().common.nav.course }}</span>
       </a>
       <a routerLink="/" class="back-link">
-        <span>Inicio</span>
+        <span>{{ i18n.t().common.nav.home }}</span>
       </a>
     </div>
   </div>
@@ -33,17 +34,17 @@
   tabindex="-1"
 >
   <section class="card p-5 sm:p-8 flex flex-col gap-3" aria-labelledby="tools-title">
-    <p class="eyebrow">HERRAMIENTAS DE PRÁCTICA</p>
+    <p class="eyebrow">{{ i18n.t().tools.eyebrow }}</p>
     <h1 id="tools-title" class="text-[24px] sm:text-[30px] font-bold tracking-tight text-slate-900 leading-tight">
-      Herramientas
+      {{ i18n.t().tools.title }}
     </h1>
     <p class="text-[14px] sm:text-[15px] text-slate-600 max-w-[680px]">
-      Utilidades rápidas para practicar la ordenación SSP a tu ritmo, sin distracciones y listas para usar en cualquier momento.
+      {{ i18n.t().tools.description }}
     </p>
   </section>
 
-  <section aria-label="Listado de herramientas" class="tools-grid">
-    @for (tool of tools; track tool.id) {
+  <section [attr.aria-label]="i18n.t().tools.listAria" class="tools-grid">
+    @for (tool of tools(); track tool.id) {
       <a [routerLink]="tool.route" class="card tool-card">
         <div class="tool-card-top">
           <span class="stat-icon" [class]="tool.tone" aria-hidden="true">
@@ -54,7 +55,7 @@
         <h2 class="tool-card-title">{{ tool.title }}</h2>
         <p class="tool-card-description">{{ tool.description }}</p>
         <span class="tool-card-action">
-          <span>Abrir herramienta</span>
+          <span>{{ i18n.t().tools.openTool }}</span>
           <app-icon name="arrow" />
         </span>
       </a>

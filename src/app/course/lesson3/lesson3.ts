@@ -1,8 +1,10 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { I18nService } from '../../i18n/i18n.service';
+import { LanguageSwitcher } from '../../i18n/language-switcher';
 import { Icon } from '../../icon';
-import { SuitCode } from '../../ssp/ssp-stack';
+import { SUIT_CYCLE, SuitCode } from '../../ssp/ssp-stack';
 import { SuitIcon } from '../../ssp/suit-icon';
 import { CourseProgressService } from '../course-progress.service';
 import { SuitOrderTrainer } from './suit-order-trainer';
@@ -12,10 +14,9 @@ interface CanonicalSuitStep {
   readonly order: 1 | 2 | 3 | 4;
   readonly code: SuitCode;
   readonly name: string;
-  readonly altName?: string;
-  readonly deckColor: 'negro' | 'rojo';
+  readonly altName: string;
+  readonly metaLine: string;
   readonly inkHex: string;
-  readonly pointsSummary: string;
 }
 
 interface MnemonicPart {
@@ -25,70 +26,76 @@ interface MnemonicPart {
   readonly inkHex: string;
 }
 
-const CANONICAL_SUIT_STEPS: readonly CanonicalSuitStep[] = [
-  {
-    order: 1,
-    code: 'P',
-    name: 'Picas',
-    deckColor: 'negro',
-    inkHex: '#18181b',
-    pointsSummary: '1 punta',
-  },
-  {
-    order: 2,
-    code: 'C',
-    name: 'Corazones',
-    deckColor: 'rojo',
-    inkHex: '#e11d48',
-    pointsSummary: '2 sobresalientes',
-  },
-  {
-    order: 3,
-    code: 'T',
-    name: 'Tréboles',
-    deckColor: 'negro',
-    inkHex: '#18181b',
-    pointsSummary: '3 sobresalientes',
-  },
-  {
-    order: 4,
-    code: 'D',
-    name: 'Diamantes',
-    altName: 'Rombos',
-    deckColor: 'rojo',
-    inkHex: '#e11d48',
-    pointsSummary: '4 puntas',
-  },
+const SUIT_VISUALS: readonly {
+  readonly order: 1 | 2 | 3 | 4;
+  readonly code: SuitCode;
+  readonly isBlack: boolean;
+  readonly inkHex: string;
+}[] = [
+  { order: 1, code: 'P', isBlack: true, inkHex: '#18181b' },
+  { order: 2, code: 'C', isBlack: false, inkHex: '#e11d48' },
+  { order: 3, code: 'T', isBlack: true, inkHex: '#18181b' },
+  { order: 4, code: 'D', isBlack: false, inkHex: '#e11d48' },
 ] as const;
 
-const PICOTRIDIA_PARTS: readonly MnemonicPart[] = [
-  { fragment: 'PI', suitLabel: 'Picas', suit: 'P', inkHex: '#18181b' },
-  { fragment: 'CO', suitLabel: 'Corazones', suit: 'C', inkHex: '#e11d48' },
-  { fragment: 'TRI', suitLabel: 'Tréboles', suit: 'T', inkHex: '#18181b' },
-  { fragment: 'DIA', suitLabel: 'Diamantes', suit: 'D', inkHex: '#e11d48' },
-] as const;
-
-const ENGLISH_ACRONYM_PARTS: readonly MnemonicPart[] = [
-  { fragment: 'S', suitLabel: 'Spades (Picas)', suit: 'P', inkHex: '#18181b' },
-  { fragment: 'H', suitLabel: 'Hearts (Corazones)', suit: 'C', inkHex: '#e11d48' },
-  { fragment: 'C', suitLabel: 'Clubs (Tréboles)', suit: 'T', inkHex: '#18181b' },
-  { fragment: 'D', suitLabel: 'Diamonds (Rombos)', suit: 'D', inkHex: '#e11d48' },
-] as const;
+const SUIT_INK_BY_CODE: Readonly<Record<SuitCode, string>> = {
+  P: '#18181b',
+  C: '#e11d48',
+  T: '#18181b',
+  D: '#e11d48',
+};
 
 @Component({
   selector: 'app-lesson3',
-  imports: [RouterLink, Icon, SuitIcon, SuitPointsDiagram, SuitOrderTrainer],
+  imports: [RouterLink, Icon, LanguageSwitcher, SuitIcon, SuitPointsDiagram, SuitOrderTrainer],
   templateUrl: './lesson3.html',
   styleUrl: './lesson3.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Lesson3 {
+  protected readonly i18n = inject(I18nService);
   protected readonly progress = inject(CourseProgressService);
   private readonly document = inject(DOCUMENT);
 
-  protected readonly canonicalSteps = CANONICAL_SUIT_STEPS;
-  protected readonly picotridiaParts = PICOTRIDIA_PARTS;
-  protected readonly englishParts = ENGLISH_ACRONYM_PARTS;
+  protected readonly canonicalSteps = computed<readonly CanonicalSuitStep[]>(() => {
+    const introT = this.i18n.t().lesson3.intro;
+    const sspT = this.i18n.t().common.ssp;
+    return SUIT_VISUALS.map((spec) => {
+      const suitT = introT.suits[spec.code];
+      const deckColor = spec.isBlack ? sspT.deckColorBlack : sspT.deckColorRed;
+      return {
+        order: spec.order,
+        code: spec.code,
+        name: this.i18n.suitName(spec.code),
+        altName: suitT.altName,
+        metaLine: this.i18n.format(introT.suitMetaLine, {
+          color: this.i18n.language() === 'es' ? deckColor.toLowerCase() : deckColor,
+          points: suitT.pointsSummary,
+        }),
+        inkHex: spec.inkHex,
+      };
+    });
+  });
+
+  protected readonly primaryMnemonicParts = computed<readonly MnemonicPart[]>(() => {
+    const parts = this.i18n.t().lesson3.mnemonics.verbal.primary.parts;
+    return SUIT_CYCLE.map((suit) => ({
+      fragment: parts[suit].fragment,
+      suitLabel: parts[suit].suitLabel,
+      suit,
+      inkHex: SUIT_INK_BY_CODE[suit],
+    }));
+  });
+
+  protected readonly secondaryMnemonicParts = computed<readonly MnemonicPart[]>(() => {
+    const parts = this.i18n.t().lesson3.mnemonics.verbal.secondary.parts;
+    return SUIT_CYCLE.map((suit) => ({
+      fragment: parts[suit].fragment,
+      suitLabel: parts[suit].suitLabel,
+      suit,
+      inkHex: SUIT_INK_BY_CODE[suit],
+    }));
+  });
 
   protected readonly isLessonCompleted = computed<boolean>(() =>
     this.progress.isLessonCompleted('leccion-3'),

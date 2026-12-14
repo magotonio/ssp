@@ -1,6 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { SSP_STACK, SspCard } from '../../../ssp/ssp-stack';
-import { getCardCharacter, getCardKingdom, KINGDOMS, KingdomMeta } from '../../lesson5/kingdom-trainer';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { I18nService } from '../../../i18n/i18n.service';
+import { SSP_STACK, SspCard, SuitCode } from '../../../ssp/ssp-stack';
+import {
+  getCardCharacterId,
+  getCardKingdom,
+  KINGDOMS,
+  KingdomMeta,
+} from '../../lesson5/kingdom-trainer';
 import { getCardDeckInkHex } from '../../lesson4/next-card-trainer';
 import { CardChip } from './card-chip';
 
@@ -14,18 +20,20 @@ interface KingdomRow {
   imports: [CardChip],
   template: `
     <p class="text-sm leading-relaxed text-slate-700">
-      Las 52 cartas se reparten en <strong>4 reinos de 13</strong>. El reino de una carta depende de
-      su palo y de su valor (Nobles, Políticos o Científicos). Pulsa cualquier carta para ver el
-      suyo.
+      {{ i18n.t().lesson8.demos.p06.introBefore }}<strong>{{ i18n.t().lesson8.demos.p06.introStrong }}</strong>{{ i18n.t().lesson8.demos.p06.introAfter }}
     </p>
 
     <div class="flex flex-col gap-2">
       @for (row of rows; track row.kingdom.order) {
         <div class="flex flex-col gap-1">
           <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">
-            {{ row.kingdom.name }} · {{ row.kingdom.rangeLabel }}
+            {{ kingdomName(row.kingdom.suit) }} · {{ kingdomRange(row.kingdom.suit) }}
           </span>
-          <div class="grid grid-cols-7 sm:grid-cols-13 gap-1" role="group" [attr.aria-label]="row.kingdom.name">
+          <div
+            class="grid grid-cols-7 sm:grid-cols-13 gap-1"
+            role="group"
+            [attr.aria-label]="kingdomName(row.kingdom.suit)"
+          >
             @for (card of row.cards; track card.position) {
               <button
                 type="button"
@@ -37,7 +45,7 @@ interface KingdomRow {
                 [class.bg-white]="selected().position !== card.position"
                 [style.color]="selected().position === card.position ? null : ink(card)"
                 [attr.aria-pressed]="selected().position === card.position"
-                [attr.aria-label]="'Posición ' + card.position + ': ' + card.fullName"
+                [attr.aria-label]="cardAriaLabel(card)"
                 (click)="selected.set(card)"
               >
                 {{ card.position }}
@@ -54,7 +62,7 @@ interface KingdomRow {
       aria-live="polite"
     >
       <app-card-chip [card]="selected()" [showPosition]="true" />
-      <span>→ {{ kingdom().name }}</span>
+      <span>→ {{ kingdomName(kingdom().suit) }}</span>
       <span class="text-slate-500">({{ character() }})</span>
     </div>
   `,
@@ -62,6 +70,8 @@ interface KingdomRow {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Principle06Kingdoms {
+  protected readonly i18n = inject(I18nService);
+
   protected readonly rows: readonly KingdomRow[] = KINGDOMS.map((kingdom) => ({
     kingdom,
     cards: SSP_STACK.slice(kingdom.startPosition - 1, kingdom.endPosition),
@@ -71,8 +81,23 @@ export class Principle06Kingdoms {
 
   protected readonly kingdom = computed<KingdomMeta>(() => getCardKingdom(this.selected()));
   protected readonly character = computed<string>(
-    () => getCardCharacter(this.selected().value).singularName,
+    () => this.i18n.t().lesson8.demos.p06.characters[getCardCharacterId(this.selected().value)],
   );
+
+  protected kingdomName(suit: SuitCode): string {
+    return this.i18n.t().lesson8.demos.p06.kingdoms[suit].name;
+  }
+
+  protected kingdomRange(suit: SuitCode): string {
+    return this.i18n.t().lesson8.demos.p06.kingdoms[suit].range;
+  }
+
+  protected cardAriaLabel(card: SspCard): string {
+    return this.i18n.format(this.i18n.t().lesson8.demos.p06.cardAriaTemplate, {
+      position: card.position,
+      card: this.i18n.cardFullName(card),
+    });
+  }
 
   protected ink(card: SspCard): string {
     return getCardDeckInkHex(card.suit);

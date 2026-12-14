@@ -1,9 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { I18nService } from '../../../i18n/i18n.service';
 import { CardValue, SSP_STACK, SspCard } from '../../../ssp/ssp-stack';
 import { suitColor } from './principle-helpers';
 
+export type TetradId = '10-k' | 'j-a' | 'q-2' | 'k-3' | 'a-4';
+
 export interface TetradOption {
-  readonly id: string;
+  readonly id: TetradId;
   readonly label: string;
   readonly values: readonly CardValue[];
   readonly description: string;
@@ -46,13 +49,15 @@ export const WORKING_TETRADS: readonly TetradOption[] = [
   selector: 'app-principle-12-colors',
   template: `
     <p class="text-sm leading-relaxed text-slate-700">
-      Al retirar <strong>4 índices específicos</strong> con sus respectivos palos (16 cartas en total), las
-      <strong>36 cartas</strong> restantes adquieren una alternancia perfecta de color rojo y negro.
-      Existen 5 grupos válidos (que comienzan entre el 10 y el As): pulsa cualquiera de ellos para retirarlo y comprobar la alternancia.
+      {{ i18n.t().lesson8.demos.p12.introPart1 }}<strong>{{ i18n.t().lesson8.demos.p12.introStrong1 }}</strong>{{ i18n.t().lesson8.demos.p12.introPart2 }}<strong>{{ i18n.t().lesson8.demos.p12.introStrong2 }}</strong>{{ i18n.t().lesson8.demos.p12.introPart3 }}
     </p>
 
     <div class="flex flex-col gap-2">
-      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Grupos de 4 índices para retirar">
+      <div
+        class="flex flex-wrap items-center gap-1.5"
+        role="group"
+        [attr.aria-label]="i18n.t().lesson8.demos.p12.groupAria"
+      >
         @for (tetrad of tetradOptions; track tetrad.id) {
           <button
             type="button"
@@ -66,7 +71,7 @@ export const WORKING_TETRADS: readonly TetradOption[] = [
             [attr.aria-pressed]="selectedTetrad()?.id === tetrad.id"
             (click)="selectTetrad(tetrad)"
           >
-            Retirar {{ tetrad.label }}
+            {{ removeButtonLabel(tetrad) }}
           </button>
         }
         @if (selectedTetrad() !== null) {
@@ -75,7 +80,7 @@ export const WORKING_TETRADS: readonly TetradOption[] = [
             class="min-h-9 px-3 rounded-md border border-slate-300 bg-white text-[13px] font-semibold text-slate-600 cursor-pointer hover:bg-slate-50"
             (click)="reset()"
           >
-            Restaurar todas
+            {{ i18n.t().lesson8.demos.p12.restoreAll }}
           </button>
         }
       </div>
@@ -83,7 +88,7 @@ export const WORKING_TETRADS: readonly TetradOption[] = [
 
     <ol
       class="grid grid-cols-8 sm:grid-cols-13 gap-1"
-      [attr.aria-label]="'Secuencia de ' + remaining().length + ' cartas'"
+      [attr.aria-label]="sequenceAriaLabel()"
     >
       @for (card of cards; track card.position) {
         <li
@@ -103,18 +108,17 @@ export const WORKING_TETRADS: readonly TetradOption[] = [
       role="status"
       aria-live="polite"
     >
-      @if (selectedTetrad() === null) {
-        Con las 52 cartas completas hay cartas seguidas del mismo color. Elige uno de los 5 grupos de 4 índices para retirarlos.
-      } @else {
+      @if (selectedTetrad(); as selected) {
         <p>
-          Retirados los índices <strong>{{ selectedTetrad()?.label }}</strong> (16 cartas) · Quedan <strong>{{ remaining().length }}</strong> cartas.
+          {{ i18n.t().lesson8.demos.p12.removedSummaryPart1 }}<strong>{{ tetradLabel(selected) }}</strong>{{ i18n.t().lesson8.demos.p12.removedSummaryPart2 }}<strong>{{ remaining().length }}</strong>{{ i18n.t().lesson8.demos.p12.removedSummaryPart3 }}
         </p>
         <p>
           @if (alternates()) {
-            <strong class="text-[#397153]">El color alterna perfectamente rojo y negro</strong>
-            en bucle cerrado continuo, sin ninguna excepción.
+            <strong class="text-[#397153]">{{ i18n.t().lesson8.demos.p12.alternatesStrong }}</strong>{{ i18n.t().lesson8.demos.p12.alternatesRest }}
           }
         </p>
+      } @else {
+        {{ i18n.t().lesson8.demos.p12.allCardsStatus }}
       }
     </div>
   `,
@@ -122,6 +126,7 @@ export const WORKING_TETRADS: readonly TetradOption[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Principle12Colors {
+  protected readonly i18n = inject(I18nService);
   protected readonly tetradOptions = WORKING_TETRADS;
   protected readonly cards: readonly SspCard[] = SSP_STACK;
   protected readonly selectedTetrad = signal<TetradOption | null>(WORKING_TETRADS[4]); // A, 2, 3, 4 por defecto
@@ -142,6 +147,22 @@ export class Principle12Colors {
       kept.every((card, i) => suitColor(card.suit) !== suitColor(kept[(i + 1) % kept.length].suit))
     );
   });
+
+  protected readonly sequenceAriaLabel = computed<string>(() =>
+    this.i18n.format(this.i18n.t().lesson8.demos.p12.sequenceAriaTemplate, {
+      count: this.remaining().length,
+    }),
+  );
+
+  protected tetradLabel(tetrad: TetradOption): string {
+    return this.i18n.t().lesson8.demos.p12.tetrads[tetrad.id];
+  }
+
+  protected removeButtonLabel(tetrad: TetradOption): string {
+    return this.i18n.format(this.i18n.t().lesson8.demos.p12.removeTemplate, {
+      label: this.tetradLabel(tetrad),
+    });
+  }
 
   protected isRemoved(value: CardValue): boolean {
     return this.removedValues().has(value);

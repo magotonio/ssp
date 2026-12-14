@@ -1,4 +1,4 @@
-<a href="#contenido-leccion-5" class="skip-link">Saltar al contenido</a>
+<a href="#contenido-leccion-5" class="skip-link">{{ i18n.t().common.nav.skipToContent }}</a>
 
 <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
   <div class="max-w-[1080px] mx-auto h-14 sm:h-16 px-4 sm:px-6 flex items-center justify-between gap-3">
@@ -6,32 +6,33 @@
       <a
         routerLink="/"
         class="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 shrink-0"
-        aria-label="Volver a la portada de StackSSP"
+        [attr.aria-label]="i18n.t().common.nav.backToHomeAria"
       >
         <span class="brand-mark brand-mark-sm" aria-hidden="true"><app-icon name="cards" /></span>
         <span>Stack<span class="brand-light">SSP</span></span>
       </a>
       <span class="text-slate-300 font-medium" aria-hidden="true">/</span>
-      <span class="text-[13px] font-semibold text-slate-600 truncate">Lección 5</span>
+      <span class="text-[13px] font-semibold text-slate-600 truncate">{{ i18n.lessonLabel('leccion-5') }}</span>
     </div>
 
     <div class="flex items-center gap-2 sm:gap-3 shrink-0">
       @if (isLessonCompleted()) {
         <span class="status-pill status-completed">
           <app-icon name="check" />
-          <span class="hidden sm:inline">Lección 5 completada</span>
+          <span class="hidden sm:inline">{{ i18n.t().lesson5.header.completedPill }}</span>
         </span>
       } @else {
         <span class="status-pill status-active hidden sm:inline-flex">
-          En progreso
+          {{ i18n.t().common.status.inProgress }}
         </span>
       }
+      <app-language-switcher />
       <a routerLink="/curso/leccion-4" class="back-link hidden md:inline-flex">
         <app-icon name="arrowLeft" />
-        <span>Lección 4</span>
+        <span>{{ i18n.lessonLabel('leccion-4') }}</span>
       </a>
       <a routerLink="/" class="back-link">
-        <span>Inicio</span>
+        <span>{{ i18n.t().common.nav.home }}</span>
       </a>
     </div>
   </div>
@@ -49,7 +50,7 @@
     >
       <app-icon name="info" />
       <p class="text-[13px] text-orange-800">
-        Las cookies están desactivadas en tu navegador. Podrás estudiar y usar el entrenador con normalidad, aunque el progreso no se recordará al cerrar la pestaña.
+        {{ i18n.t().common.status.cookiesDisabled }}
       </p>
     </div>
   }
@@ -59,16 +60,16 @@
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
       <div class="flex flex-col gap-3 max-w-[780px]">
         <div class="flex flex-wrap items-center gap-2">
-          <p class="eyebrow">LECCIÓN 5 · SEGUNDA PARTE DEL CURSO · LOS CUATRO REINOS</p>
+          <p class="eyebrow">{{ i18n.t().lesson5.hero.eyebrow }}</p>
           <span class="px-2 py-0.5 rounded bg-[#fdf0e5] text-[#9c4c1f] text-[11px] font-bold">
-            Localización por bloques
+            {{ i18n.t().lesson5.hero.badge }}
           </span>
         </div>
         <h1 id="lesson5-title" class="lesson-h1">
-          Localización aproximada: divide la baraja en cuatro reinos
+          {{ i18n.t().lesson5.hero.title }}
         </h1>
         <p class="text-[15px] leading-relaxed">
-          Comienza la <strong>segunda parte del curso</strong>, enfocada en localizar cualquier carta dentro de la ordenación estándar de referencia (la que arranca con el <strong>9 de Picas</strong> en la posición 1). El primer paso consiste en dividir las 52 cartas en <strong>cuatro bloques de 13 cartas</strong> llamados <strong>«reinos»</strong>.
+          {{ i18n.t().lesson5.hero.leadBeforePart2 }}<strong>{{ i18n.t().lesson5.hero.leadPart2 }}</strong>{{ i18n.t().lesson5.hero.leadMid1 }}<strong>{{ i18n.t().lesson5.hero.leadNineSpades }}</strong>{{ i18n.t().lesson5.hero.leadMid2 }}<strong>{{ i18n.t().lesson5.hero.leadFourBlocks }}</strong>{{ i18n.t().lesson5.hero.leadMid3 }}<strong>{{ i18n.t().lesson5.hero.leadKingdoms }}</strong>{{ i18n.t().lesson5.hero.leadAfter }}
         </p>
       </div>
 
@@ -77,7 +78,7 @@
         class="chip-action chip-action-accent self-start shrink-0"
         (click)="scrollToSection('entrenador-reinos')"
       >
-        Ir al entrenador ↓
+        {{ i18n.t().lesson5.hero.goToTrainer }}
       </button>
     </div>
   </section>
@@ -86,23 +87,23 @@
   <section class="card p-5 sm:px-8 sm:py-7 flex flex-col gap-5" aria-labelledby="kingdoms-structure-title">
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
       <div class="flex flex-col gap-1.5 max-w-[760px]">
-        <p class="eyebrow">1. ESTRUCTURA DE LA BARAJA · 4 BLOQUES DE 13 CARTAS</p>
+        <p class="eyebrow">{{ i18n.t().lesson5.structure.eyebrow }}</p>
         <h2 id="kingdoms-structure-title" class="text-[20px]">
-          Los cuatro reinos siguen el orden canónico de los palos
+          {{ i18n.t().lesson5.structure.title }}
         </h2>
         <p class="text-sm leading-relaxed">
-          Las 52 posiciones de la baraja se reparten en cuatro secciones iguales de 13 cartas siguiendo exactamente la rueda <strong>Picas → Corazones → Tréboles → Diamantes</strong>. Pulsa cada reino para explorar las 13 cartas que habitan en él:
+          {{ i18n.t().lesson5.structure.descBefore }}<strong>{{ i18n.t().lesson5.structure.descOrder }}</strong>{{ i18n.t().lesson5.structure.descAfter }}
         </p>
       </div>
       <span class="self-start shrink-0 px-2.5 py-1.5 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">
-        4 × 13 = 52 cartas
+        {{ i18n.t().lesson5.structure.badge }}
       </span>
     </div>
 
     <div
       class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
       role="group"
-      aria-label="Seleccionar reino para ver sus 13 cartas"
+      [attr.aria-label]="i18n.t().lesson5.structure.selectGroupAria"
     >
       @for (kingdom of kingdoms; track kingdom.suit) {
         <button
@@ -114,7 +115,7 @@
         >
           <div class="flex items-center justify-between gap-2">
             <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-bold text-slate-700">
-              {{ kingdom.ordinalLabel }}
+              {{ i18n.t().lesson5.kingdoms[kingdom.suit].ordinalLabel }}
             </span>
             <span class="kingdom-block-suit inline-flex" [style.color]="kingdom.inkHex">
               <app-suit-icon [suit]="kingdom.suit" />
@@ -122,8 +123,8 @@
           </div>
 
           <div class="flex flex-col gap-0.5">
-            <strong class="text-[15.5px] text-slate-900">{{ kingdom.name }}</strong>
-            <span class="text-xs font-semibold text-slate-600">{{ kingdom.rangeLabel }}</span>
+            <strong class="text-[15.5px] text-slate-900">{{ i18n.t().lesson5.kingdoms[kingdom.suit].name }}</strong>
+            <span class="text-xs font-semibold text-slate-600">{{ i18n.t().lesson5.kingdoms[kingdom.suit].rangeLabel }}</span>
           </div>
         </button>
       }
@@ -140,11 +141,11 @@
             <app-suit-icon [suit]="selectedKingdomBlock().suit" />
           </span>
           <strong class="text-sm text-slate-900">
-            {{ selectedKingdomBlock().ordinalLabel }}: {{ selectedKingdomBlock().name }} ({{ selectedKingdomBlock().rangeLabel.toLowerCase() }})
+            {{ i18n.t().lesson5.kingdoms[selectedKingdomBlock().suit].ordinalLabel }}: {{ i18n.t().lesson5.kingdoms[selectedKingdomBlock().suit].name }} ({{ i18n.t().lesson5.kingdoms[selectedKingdomBlock().suit].rangeLower }})
           </strong>
         </div>
         <span class="text-xs text-slate-500">
-          5 Nobles · 4 Científicos · 4 Políticos
+          {{ i18n.t().lesson5.structure.compositionSummary }}
         </span>
       </div>
 
@@ -154,7 +155,11 @@
             type="button"
             class="block-mini-card"
             [attr.aria-label]="
-              'Posición ' + item.card.position + ': ' + item.card.fullName + ' (' + item.character.singularName + ')'
+              i18n.format(i18n.t().lesson5.structure.cardPositionAria, {
+                position: item.card.position,
+                card: i18n.cardFullName(item.card),
+                character: item.characterSingular
+              })
             "
             (click)="inspectCard(item.card)"
           >
@@ -170,7 +175,7 @@
               [style.background-color]="item.character.badgeBg"
               [style.color]="item.character.badgeText"
             >
-              {{ item.character.singularName }}
+              {{ item.characterSingular }}
             </span>
           </button>
         }
@@ -179,32 +184,32 @@
   </section>
 
   <!-- 3. Clasificación de las cartas por categorías o personajes -->
-  <section class="grid grid-cols-1 lg:grid-cols-3 gap-4.5 sm:gap-6" aria-label="Clasificación de cartas por personajes">
+  <section class="grid grid-cols-1 lg:grid-cols-3 gap-4.5 sm:gap-6" [attr.aria-label]="i18n.t().lesson5.characterCards.sectionAria">
     <!-- Los Nobles (9 al K) -->
     <article class="card p-5 sm:p-6 flex flex-col justify-between gap-4">
       <div class="flex flex-col gap-3">
         <div class="flex items-center justify-between gap-2">
           <span class="stat-icon sage"><app-icon name="star" /></span>
           <span class="px-2.5 py-1 rounded-md bg-[#edf2eb] text-[#397153] text-xs font-bold">
-            Altas: 9, 10, J, Q y K
+            {{ i18n.t().lesson5.characterCards.noble.badge }}
           </span>
         </div>
 
-        <h2 class="text-[18.5px]">Los Nobles: «Dicen la verdad»</h2>
+        <h2 class="text-[18.5px]">{{ i18n.t().lesson5.characterCards.noble.title }}</h2>
         <p class="text-sm leading-relaxed">
-          Las cartas altas (del <strong>9 al Rey</strong>) son sinceras: se ubican directamente en el <strong>reino que coincide con su propio palo</strong>.
+          {{ i18n.t().lesson5.characterCards.noble.descBefore }}<strong>{{ i18n.t().lesson5.characterCards.noble.descRange }}</strong>{{ i18n.t().lesson5.characterCards.noble.descMid }}<strong>{{ i18n.t().lesson5.characterCards.noble.descRule }}</strong>{{ i18n.t().lesson5.characterCards.noble.descAfter }}
         </p>
 
         <div class="p-3 rounded-[9px] bg-slate-50 border border-slate-200 flex flex-col gap-1">
-          <span class="text-xs font-bold text-[#397153]">Regla directa</span>
-          <span class="text-[13px] text-slate-700">Mismo palo de la carta (sin cambios).</span>
+          <span class="text-xs font-bold text-[#397153]">{{ i18n.t().lesson5.characterCards.noble.ruleTitle }}</span>
+          <span class="text-[13px] text-slate-700">{{ i18n.t().lesson5.characterCards.noble.ruleText }}</span>
         </div>
       </div>
 
       <div class="flex flex-wrap gap-1.5 pt-1">
-        <span class="code-pill">10<span class="suit-red">♥</span> → Corazones (2.º)</span>
-        <span class="code-pill">K♣ → Tréboles (3.º)</span>
-        <span class="code-pill">K♠ → Picas (1.º)</span>
+        <span class="code-pill">10<span class="suit-red">♥</span> → {{ i18n.t().lesson5.characterCards.noble.ex1Suit }}</span>
+        <span class="code-pill">K♣ → {{ i18n.t().lesson5.characterCards.noble.ex2Suit }}</span>
+        <span class="code-pill">K♠ → {{ i18n.t().lesson5.characterCards.noble.ex3Suit }}</span>
       </div>
     </article>
 
@@ -214,24 +219,24 @@
         <div class="flex items-center justify-between gap-2">
           <span class="stat-icon peach"><app-icon name="cycle" /></span>
           <span class="px-2.5 py-1 rounded-md bg-[#fdf0e5] text-[#9c4c1f] text-xs font-bold">
-            Bajas: As, 2, 3 y 4
+            {{ i18n.t().lesson5.characterCards.politician.badge }}
           </span>
         </div>
 
-        <h2 class="text-[18.5px]">Los Políticos: «Mienten en el palo»</h2>
+        <h2 class="text-[18.5px]">{{ i18n.t().lesson5.characterCards.politician.title }}</h2>
         <p class="text-sm leading-relaxed">
-          Las cartas bajas (<strong>As, 2, 3 y 4</strong>) mienten sobre su palo exacto y solo dicen la verdad sobre el <strong>color</strong>: están en el reino del <strong>otro palo de su mismo color</strong>.
+          {{ i18n.t().lesson5.characterCards.politician.descBefore }}<strong>{{ i18n.t().lesson5.characterCards.politician.descRange }}</strong>{{ i18n.t().lesson5.characterCards.politician.descMid1 }}<strong>{{ i18n.t().lesson5.characterCards.politician.descColor }}</strong>{{ i18n.t().lesson5.characterCards.politician.descMid2 }}<strong>{{ i18n.t().lesson5.characterCards.politician.descOtherSuit }}</strong>{{ i18n.t().lesson5.characterCards.politician.descAfter }}
         </p>
 
         <div class="p-3 rounded-[9px] bg-slate-50 border border-slate-200 flex flex-col gap-1">
-          <span class="text-xs font-bold text-[#9c4c1f]">Palo homólogo (+2)</span>
-          <span class="text-[13px] text-slate-700">Picas ↔ Tréboles · Corazones ↔ Diamantes.</span>
+          <span class="text-xs font-bold text-[#9c4c1f]">{{ i18n.t().lesson5.characterCards.politician.ruleTitle }}</span>
+          <span class="text-[13px] text-slate-700">{{ i18n.t().lesson5.characterCards.politician.ruleText }}</span>
         </div>
       </div>
 
       <div class="flex flex-wrap gap-1.5 pt-1">
-        <span class="code-pill">3<span class="suit-red">♥</span> → Diamantes (rojos)</span>
-        <span class="code-pill">2♣ → Picas (negros)</span>
+        <span class="code-pill">3<span class="suit-red">♥</span> → {{ i18n.t().lesson5.characterCards.politician.ex1Suit }}</span>
+        <span class="code-pill">2♣ → {{ i18n.t().lesson5.characterCards.politician.ex2Suit }}</span>
       </div>
     </article>
 
@@ -241,25 +246,25 @@
         <div class="flex items-center justify-between gap-2">
           <span class="stat-icon lavender"><app-icon name="clock" /></span>
           <span class="px-2.5 py-1 rounded-md bg-[#f0eef9] text-[#5b4b8a] text-xs font-bold">
-            Intermedias: 5, 6, 7 y 8
+            {{ i18n.t().lesson5.characterCards.scientist.badge }}
           </span>
         </div>
 
-        <h2 class="text-[18.5px]">Los Científicos: «Adelantados»</h2>
+        <h2 class="text-[18.5px]">{{ i18n.t().lesson5.characterCards.scientist.title }}</h2>
         <p class="text-sm leading-relaxed">
-          Las cartas intermedias (<strong>5, 6, 7 y 8</strong>) van adelantadas a su época: se sitúan en el <strong>reino que antecede a su palo</strong> en el ciclo canónico.
+          {{ i18n.t().lesson5.characterCards.scientist.descBefore }}<strong>{{ i18n.t().lesson5.characterCards.scientist.descRange }}</strong>{{ i18n.t().lesson5.characterCards.scientist.descMid }}<strong>{{ i18n.t().lesson5.characterCards.scientist.descPrev }}</strong>{{ i18n.t().lesson5.characterCards.scientist.descAfter }}
         </p>
 
         <div class="p-3 rounded-[9px] bg-slate-50 border border-slate-200 flex flex-col gap-1">
-          <span class="text-xs font-bold text-[#5b4b8a]">Reino anterior (−1 en P→C→T→D)</span>
-          <span class="text-[13px] text-slate-700"><span class="suit-red">♥</span>→Picas · ♣→Corazones · <span class="suit-red">♦</span>→Tréboles · ♠→Diamantes.</span>
+          <span class="text-xs font-bold text-[#5b4b8a]">{{ i18n.t().lesson5.characterCards.scientist.ruleTitle }}</span>
+          <span class="text-[13px] text-slate-700"><span class="suit-red">♥</span>→{{ i18n.suitName('P') }} · ♣→{{ i18n.suitName('C') }} · <span class="suit-red">♦</span>→{{ i18n.suitName('T') }} · ♠→{{ i18n.suitName('D') }}.</span>
         </div>
       </div>
 
       <div class="flex flex-wrap gap-1.5 pt-1">
-        <span class="code-pill">8<span class="suit-red">♥</span> → Picas</span>
-        <span class="code-pill">5♣ → Corazones</span>
-        <span class="code-pill">7<span class="suit-red">♦</span> → Tréboles</span>
+        <span class="code-pill">8<span class="suit-red">♥</span> → {{ i18n.suitName('P') }}</span>
+        <span class="code-pill">5♣ → {{ i18n.suitName('C') }}</span>
+        <span class="code-pill">7<span class="suit-red">♦</span> → {{ i18n.suitName('T') }}</span>
       </div>
     </article>
   </section>
@@ -268,22 +273,22 @@
   <section class="card p-5 sm:px-8 sm:py-7 flex flex-col gap-5" aria-labelledby="kingdom-inspector-title">
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
       <div class="flex flex-col gap-1.5 max-w-[760px]">
-        <p class="eyebrow">2. APLICACIÓN PRÁCTICA · EJEMPLOS Y COMPROBADOR</p>
+        <p class="eyebrow">{{ i18n.t().lesson5.inspector.eyebrow }}</p>
         <h2 id="kingdom-inspector-title" class="text-[20px]">
-          Comprueba el personaje y el reino de cualquier carta
+          {{ i18n.t().lesson5.inspector.title }}
         </h2>
         <p class="text-sm leading-relaxed">
-          Pulsa cualquiera de los ejemplos de referencia o elige un índice y palo debajo para ver qué metáfora se aplica y en qué bloque de 13 cartas cae exactamente:
+          {{ i18n.t().lesson5.inspector.desc }}
         </p>
       </div>
       <span class="self-start shrink-0 px-2.5 py-1.5 rounded-md bg-[#f0eef9] text-[#5b4b8a] text-xs font-semibold">
-        3 personajes · 52 cartas
+        {{ i18n.t().lesson5.inspector.badge }}
       </span>
     </div>
 
     <!-- Ejemplos rápidos -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" role="list" aria-label="Ejemplos de clasificación por reinos">
-      @for (example of examples; track example.card.code) {
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" role="list" [attr.aria-label]="i18n.t().lesson5.inspector.examplesAria">
+      @for (example of examples(); track example.card.code) {
         <button
           type="button"
           class="example-step-card text-left"
@@ -295,7 +300,7 @@
             <span class="inline-flex items-center gap-1 font-extrabold text-[15px]" [style.color]="cardInkHex(example.card.suit)">
               <span>{{ example.card.rank }}</span>
               <app-suit-icon [suit]="example.card.suit" />
-              <span class="text-xs font-semibold text-slate-500">({{ example.card.fullName }})</span>
+              <span class="text-xs font-semibold text-slate-500">({{ i18n.cardFullName(example.card) }})</span>
             </span>
           </div>
           <p class="text-xs text-slate-600 leading-snug">{{ example.summary }}</p>
@@ -307,9 +312,9 @@
     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-3.5">
       <div class="flex flex-col gap-2">
         <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
-          Inspecciona cualquier carta de la baraja
+          {{ i18n.t().lesson5.inspector.heading }}
         </span>
-        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Índice a consultar">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" [attr.aria-label]="i18n.t().lesson5.inspector.rankGroupAria">
           @for (r of ranks; track r.value) {
             <button
               type="button"
@@ -322,7 +327,7 @@
             </button>
           }
         </div>
-        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Palo a consultar">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" [attr.aria-label]="i18n.t().lesson5.inspector.suitGroupAria">
           @for (s of suitOptions; track s.code) {
             <button
               type="button"
@@ -332,7 +337,7 @@
               (click)="selectInspectorSuit(s.code)"
             >
               <span class="inline-flex" [style.color]="s.inkHex"><app-suit-icon [suit]="s.code" /></span>
-              <span>{{ s.meta.pluralName }}</span>
+              <span>{{ i18n.suitName(s.code) }}</span>
             </button>
           }
         </div>
@@ -346,36 +351,36 @@
       >
         <div class="flex flex-col gap-1">
           <div class="flex flex-wrap items-center gap-2 text-sm text-slate-800">
-            <span>El</span>
+            <span>{{ i18n.t().lesson5.inspector.cardPrefix }}</span>
             <strong
               class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-50 border border-slate-300 font-bold"
               [style.color]="cardInkHex(inspectedCard().suit)"
             >
               <span>{{ inspectedCard().rank }}</span>
               <app-suit-icon [suit]="inspectedCard().suit" />
-              <span class="text-slate-900">({{ inspectedCard().fullName }})</span>
+              <span class="text-slate-900">({{ i18n.cardFullName(inspectedCard()) }})</span>
             </strong>
-            <span>habita en el</span>
+            <span>{{ i18n.t().lesson5.inspector.livesIn }}</span>
             <strong
               class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-slate-900 text-white font-bold"
             >
-              <span>{{ inspectedDetail().kingdom.name }}</span>
+              <span>{{ inspectedDetail().kingdomName }}</span>
               <span class="text-xs font-normal text-slate-300">
-                ({{ inspectedDetail().kingdom.rangeLabel.toLowerCase() }})
+                ({{ inspectedDetail().kingdomRangeLower }})
               </span>
             </strong>
           </div>
           <p class="text-[12.5px] text-slate-600">
-            {{ inspectedDetail().explanation }} (Posición exacta de verificación: <strong>#{{ inspectedCard().position }}</strong>).
+            {{ inspectedDetail().explanation }} {{ i18n.t().lesson5.inspector.verificationPositionBefore }}<strong>#{{ inspectedCard().position }}</strong>{{ i18n.t().lesson5.inspector.verificationPositionAfter }}
           </p>
         </div>
 
         <span
           class="self-start md:self-center shrink-0 px-2.5 py-1 rounded-md text-xs font-bold"
-          [style.background-color]="inspectedDetail().character.badgeBg"
-          [style.color]="inspectedDetail().character.badgeText"
+          [style.background-color]="inspectedDetail().badgeBg"
+          [style.color]="inspectedDetail().badgeText"
         >
-          {{ inspectedDetail().character.singularName }} · {{ inspectedDetail().character.motto }}
+          {{ inspectedDetail().characterSingular }} · {{ inspectedDetail().characterMotto }}
         </span>
       </div>
     </div>
@@ -390,16 +395,16 @@
   >
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
       <div class="flex flex-col gap-1.5 max-w-[760px]">
-        <p class="eyebrow">PRÁCTICA CRONOMETRADA · BARAJA COMPLETA SIN REPETICIONES</p>
+        <p class="eyebrow">{{ i18n.t().lesson5.trainerSection.eyebrow }}</p>
         <h2 id="kingdom-trainer-title" class="text-[20px]">
-          Entrenador de los cuatro reinos (ciclo de 52 cartas)
+          {{ i18n.t().lesson5.trainerSection.title }}
         </h2>
         <p class="text-sm leading-relaxed">
-          Las <strong>52 cartas se mezclan internamente</strong> y aparecen una a una para que indiques a qué <strong>reino</strong> pertenecen. Practicas el mazo completo sin repeticiones, con cronómetro, marcador de aciertos y errores, pistas por personaje si fallas y opción de resetear el ciclo en cualquier momento.
+          {{ i18n.t().lesson5.trainerSection.descBefore }}<strong>{{ i18n.t().lesson5.trainerSection.descShuffled }}</strong>{{ i18n.t().lesson5.trainerSection.descMid1 }}<strong>{{ i18n.t().lesson5.trainerSection.descKingdom }}</strong>{{ i18n.t().lesson5.trainerSection.descAfter }}
         </p>
       </div>
       <span class="self-start shrink-0 px-2.5 py-1.5 rounded-md bg-[#fdf0e5] text-[#9c4c1f] text-xs font-semibold">
-        52 cartas · 4 reinos
+        {{ i18n.t().lesson5.trainerSection.badge }}
       </span>
     </div>
 
@@ -408,7 +413,7 @@
     <div class="px-4 py-3 rounded-[10px] bg-slate-50 border border-slate-200 flex items-start gap-2.5">
       <span class="text-slate-600 mt-0.5"><app-icon name="cards" /></span>
       <p class="text-[13px] text-slate-600">
-        <strong>Consejo de entrenamiento:</strong> mira primero el <strong>valor</strong> para reconocer al personaje al instante (<strong>9–K</strong> Noble, <strong>A–4</strong> Político, <strong>5–8</strong> Científico) y aplica después su transformación de palo. En pocas rondas ubicarás cualquier carta en menos de dos segundos.
+        <strong>{{ i18n.t().lesson5.trainerSection.tipLabel }}</strong>{{ i18n.t().lesson5.trainerSection.tipBeforeValue }}<strong>{{ i18n.t().lesson5.trainerSection.tipValue }}</strong>{{ i18n.t().lesson5.trainerSection.tipMid1 }}<strong>{{ i18n.t().lesson5.trainerSection.tipNobleRange }}</strong>{{ i18n.t().lesson5.trainerSection.tipNobleWord }}<strong>{{ i18n.t().lesson5.trainerSection.tipPoliticianRange }}</strong>{{ i18n.t().lesson5.trainerSection.tipPoliticianWord }}<strong>{{ i18n.t().lesson5.trainerSection.tipScientistRange }}</strong>{{ i18n.t().lesson5.trainerSection.tipScientistWord }}
       </p>
     </div>
   </section>
@@ -416,12 +421,12 @@
   <!-- 6. Cierre de la Lección 5 -->
   <section class="card p-5 sm:p-8 flex flex-col gap-5" aria-labelledby="closing-lesson5-title">
     <div class="flex flex-col gap-2.5 max-w-[780px]">
-      <p class="eyebrow">CIERRE · PRIMERA FASE DE LOCALIZACIÓN DOMINADA</p>
+      <p class="eyebrow">{{ i18n.t().lesson5.closing.eyebrow }}</p>
       <h2 id="closing-lesson5-title" class="text-xl">
-        De 52 cartas a un único bloque de 13 posiciones
+        {{ i18n.t().lesson5.closing.title }}
       </h2>
       <p>
-        Dominar los cuatro reinos reduce de un vistazo toda la baraja a un único cuarto de <strong>13 cartas</strong>: ya sabes si cualquier carta nombrada por un espectador está al principio (<strong>1–13</strong>), en el segundo cuarto (<strong>14–26</strong>), en el tercero (<strong>27–39</strong>) o al final (<strong>40–52</strong>). En la <strong>Lección 6</strong> aprenderás a calcular la posición interna exacta del <strong>1 al 13</strong> dentro de cada reino.
+        {{ i18n.t().lesson5.closing.descBefore }}<strong>{{ i18n.t().lesson5.closing.desc13Cards }}</strong>{{ i18n.t().lesson5.closing.descMid1 }}<strong>1–13</strong>{{ i18n.t().lesson5.closing.descMid2 }}<strong>14–26</strong>{{ i18n.t().lesson5.closing.descMid3 }}<strong>27–39</strong>{{ i18n.t().lesson5.closing.descMid4 }}<strong>40–52</strong>{{ i18n.t().lesson5.closing.descMid5 }}<strong>{{ i18n.t().lesson5.closing.descLesson6 }}</strong>{{ i18n.t().lesson5.closing.descMid6 }}<strong>{{ i18n.t().lesson5.closing.descRange1to13 }}</strong>{{ i18n.t().lesson5.closing.descAfter }}
       </p>
     </div>
 
@@ -434,7 +439,7 @@
         (click)="completeLesson()"
       >
         <app-icon name="check" />
-        <span>{{ isLessonCompleted() ? 'Lección 5 completada' : 'Completar Lección 5' }}</span>
+        <span>{{ isLessonCompleted() ? i18n.t().lesson5.closing.completedBtn : i18n.t().lesson5.closing.completeBtn }}</span>
       </button>
 
       <a
@@ -443,25 +448,24 @@
         [class.button-accent]="isLessonCompleted()"
         [class.button-secondary]="!isLessonCompleted()"
       >
-        <span>Ir a la Lección 6</span>
+        <span>{{ i18n.t().lesson5.closing.nextLessonBtn }}</span>
         <app-icon name="arrow" />
       </a>
 
       <a routerLink="/curso/leccion-4" class="button button-secondary w-full sm:w-auto">
         <app-icon name="arrowLeft" />
-        <span>Repasar Lección 4</span>
+        <span>{{ i18n.t().lesson5.closing.prevLessonBtn }}</span>
       </a>
 
       <a routerLink="/" class="button button-secondary w-full sm:w-auto">
-        <span>Volver a la portada</span>
+        <span>{{ i18n.t().lesson5.closing.homeBtn }}</span>
       </a>
     </div>
 
     @if (isLessonCompleted()) {
       <p class="text-[13px] font-medium text-[#397153]" role="status">
-        ¡Excelente trabajo! Tu progreso en la Lección 5 ha quedado guardado en este navegador.
+        {{ i18n.t().lesson5.closing.completedNotice }}
       </p>
     }
   </section>
 </main>
-

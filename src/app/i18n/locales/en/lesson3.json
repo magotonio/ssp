@@ -1,0 +1,288 @@
+{
+  "header": {
+    "completed": "Lesson 3 completed"
+  },
+  "intro": {
+    "eyebrow": "LESSON 3 · THE SUIT ORDER",
+    "badge": "Visual memory & cycle",
+    "title": "The canonical suit sequence",
+    "leadBefore": "You already know how to calculate which value follows any other; now we complete the other half of the system: effortlessly memorizing the ",
+    "leadStrong1": "cyclic order of the four suits",
+    "leadMid": " used in the SSP stack: ",
+    "leadStrong2": "Spades, Hearts, Clubs, and Diamonds",
+    "leadAfter": ".",
+    "goToTrainer": "Go to trainer ↓",
+    "cycleTitle": "Continuous cycle from 1 to 4 (Black · Red · Black · Red)",
+    "cycleAria": "Standard sequence of the four suits",
+    "suitMetaLine": "{color} suit · {points}",
+    "cycleClosedBefore": "The cycle is closed and continuous: after ",
+    "cycleClosedStrong1": "Diamonds (4)",
+    "cycleClosedMid": " it always wraps back around to ",
+    "cycleClosedStrong2": "Spades (1)",
+    "cycleClosedAfter": ".",
+    "suits": {
+      "P": {
+        "altName": "",
+        "pointsSummary": "1 point"
+      },
+      "C": {
+        "altName": "",
+        "pointsSummary": "2 lobes"
+      },
+      "T": {
+        "altName": "",
+        "pointsSummary": "3 leaves"
+      },
+      "D": {
+        "altName": "",
+        "pointsSummary": "4 points"
+      }
+    }
+  },
+  "anatomySection": {
+    "eyebrow": "VISUAL LOGIC · FROM 1 TO 4 POINTS OR LOBES",
+    "title": "Each suit's shape tells you its own number (1, 2, 3, and 4)",
+    "descBefore": "You don't need to memorize the order blindly: simply notice how many ",
+    "descStrong1": "points or protruding lobes",
+    "descMid1": " each suit symbol has. That makes it obvious at a glance why ",
+    "descStrong2": "Spades is 1",
+    "descMid2": ", ",
+    "descStrong3": "Hearts is 2",
+    "descMid3": ", ",
+    "descStrong4": "Clubs is 3",
+    "descMid4": ", and ",
+    "descStrong5": "Diamonds is 4",
+    "descAfter": ":",
+    "badge": "1–2–3–4 visual rule"
+  },
+  "mnemonics": {
+    "sectionAria": "Mnemonic devices and standardization",
+    "verbal": {
+      "badge": "Acronym & phrase",
+      "title": "Verbal mnemonics to recite the cycle",
+      "desc": "Alongside the visual points on each pip, you can lock in the suit sequence verbally with a simple acronym or phrase:",
+      "primary": {
+        "title": "«S · H · C · D» (Some Hearts Can Dance)",
+        "badge": "4 initials = 4 suits",
+        "parts": {
+          "P": {
+            "fragment": "S",
+            "suitLabel": "Spades"
+          },
+          "C": {
+            "fragment": "H",
+            "suitLabel": "Hearts"
+          },
+          "T": {
+            "fragment": "C",
+            "suitLabel": "Clubs"
+          },
+          "D": {
+            "fragment": "D",
+            "suitLabel": "Diamonds"
+          }
+        },
+        "footnoteBefore": "Easy phrase to remember: ",
+        "footnoteStrong": "Some Hearts Can Dance",
+        "footnoteAfter": " (Spades · Hearts · Clubs · Diamonds)."
+      },
+      "secondary": {
+        "title": "Classic CHaSeD order (starting on Spades)",
+        "parts": {
+          "P": {
+            "fragment": "S",
+            "suitLabel": "Spades (1 point)"
+          },
+          "C": {
+            "fragment": "H",
+            "suitLabel": "Hearts (2 lobes)"
+          },
+          "T": {
+            "fragment": "C",
+            "suitLabel": "Clubs (3 leaves)"
+          },
+          "D": {
+            "fragment": "D",
+            "suitLabel": "Diamonds (4 points)"
+          }
+        },
+        "footnote": "It matches the classic CHaSeD suit order starting from Spades — and in Spanish it is memorized with the word \"PICOTRIDIA\"."
+      }
+    },
+    "standard": {
+      "badge": "Official SSP standard",
+      "title": "Why we standardize Spades → Hearts → Clubs → Diamonds",
+      "descBefore": "From a purely mathematical point of view, any magician could adopt a different personal suit order while preserving the same structure. However, using ",
+      "descStrong1": "Spades → Hearts → Clubs → Diamonds",
+      "descMid": " as the ",
+      "descStrong2": "single standard across SSP videos and apps",
+      "descAfter": " gives you key advantages:",
+      "point1Title": "1. Shared language and direct training",
+      "point1Before": "All quick references (such as starting on the ",
+      "point1Strong1": "9 of Spades",
+      "point1Mid": " at position 1 and ending on the ",
+      "point1Strong2": "King of Diamonds",
+      "point1After": " at position 52) match the trainers on this platform exactly.",
+      "point2Title": "2. Natural Black / Red alternation and twin suits",
+      "point2Before": "Odd suits (",
+      "point2Odd1": "1 Spades",
+      "point2And1": " and ",
+      "point2Odd2": "3 Clubs",
+      "point2Mid1": ") are ",
+      "point2Black": "black",
+      "point2Mid2": ", and even suits (",
+      "point2Even1": "2 Hearts",
+      "point2And2": " and ",
+      "point2Even2": "4 Diamonds",
+      "point2Mid3": ") are ",
+      "point2Red": "red",
+      "point2Mid4": ". Thus, advancing ",
+      "point2Step1": "+1 suit",
+      "point2Mid5": " always switches color, and advancing ",
+      "point2Step2": "+2 suits",
+      "point2Mid6": " jumps straight to the same-color twin suit (",
+      "point2And3": " and ",
+      "point2After": ").",
+      "tipBefore": "Mastering both the ",
+      "tipStrong1": "next suit (+1)",
+      "tipMid": " step and the ",
+      "tipStrong2": "twin suit (+2)",
+      "tipAfter": " jump will make you fly through Lesson 4."
+    }
+  },
+  "trainerSection": {
+    "eyebrow": "INTERACTIVE PRACTICE · AUTOMATE THE WHEEL",
+    "title": "Suit order trainer",
+    "descBefore": "Drill the cycle until your answer is instant. You can switch between naming the ",
+    "descStrong1": "next suit (+1)",
+    "descMid1": ", identifying each suit by its ",
+    "descStrong2": "point count (1–4)",
+    "descMid2": ", or mixing ",
+    "descStrong3": "+1 and +2 suit jumps",
+    "descAfter": ".",
+    "badge": "3 practice modes",
+    "physicalTipTitle": "Quick drill with real cards:",
+    "physicalTipBody": "take the 4 Aces from your deck, shuffle them face down, and turn them over one by one while immediately calling out how many points the suit has (1–4) and which suit follows it on the wheel."
+  },
+  "closing": {
+    "eyebrow": "WRAP-UP · READY FOR FULL INTEGRATION",
+    "title": "Ready to combine values and suits",
+    "descBefore": "You now have both core pieces separately: the numeric rule for ",
+    "descStrong1": "values",
+    "descMid1": " (Lesson 2) and the cyclic sequence of ",
+    "descStrong2": "suits",
+    "descMid2": " (Lesson 3). In the ",
+    "descStrong3": "next lesson",
+    "descAfter": " we will unify both rules to calculate the full next card anywhere in the 52-card deck.",
+    "completeBtn": "Complete Lesson 3",
+    "completedBtn": "Lesson 3 completed",
+    "nextLesson": "Go to Lesson 4",
+    "reviewPrev": "Review Lesson 2",
+    "backHome": "Back to home",
+    "completedStatus": "Awesome! Your progress in Lesson 3 has been saved in this browser."
+  },
+  "diagram": {
+    "introBefore": "Each numbered marker highlights the ",
+    "introStrong": "points or lobes",
+    "introAfter": " that give the suit its position. Click any suit to inspect it:",
+    "hideMarkers": "Hide markers (try clean view)",
+    "showMarkers": "Show numbered markers",
+    "gridAria": "Visual diagram of points and lobes per suit",
+    "cardAria": "{order}. {name}: {count}",
+    "suitOrderBadge": "Suit {order}",
+    "svgAria": "Visual diagram of {name} showing {count}",
+    "stemNote": "stem / base (not counted)",
+    "deckColorInfo": "Deck color: {color} ({parity})",
+    "parityOdd": "Odd",
+    "parityEven": "Even",
+    "nextSuitLabel": "Next suit (+1)",
+    "twinSuitLabel": "Twin suit (+2, same color)",
+    "suits": {
+      "P": {
+        "displayName": "Spades",
+        "shortHint": "1 sharp point on top",
+        "countBadge": "1 point",
+        "featureKindLabel": "1 top point",
+        "explanation": "The spade rises to a single sharp point at the top. Its small lower foot acts only as a stem or base, so it represents the number 1."
+      },
+      "C": {
+        "displayName": "Hearts",
+        "shortHint": "2 rounded top lobes",
+        "countBadge": "2 lobes",
+        "featureKindLabel": "2 rounded top lobes",
+        "explanation": "At the top of the heart, two rounded lobes stand out side by side, giving Hearts the value 2."
+      },
+      "T": {
+        "displayName": "Clubs",
+        "shortHint": "3 rounded leaves",
+        "countBadge": "3 leaves",
+        "featureKindLabel": "3 protruding leaves",
+        "explanation": "The club unfolds into three distinct leaves (one on top and two on the sides). Just like the spade, the bottom stem is only the base and is not counted: value 3."
+      },
+      "D": {
+        "displayName": "Diamonds",
+        "shortHint": "4 sharp corners",
+        "countBadge": "4 points",
+        "featureKindLabel": "4 sharp points",
+        "explanation": "The diamond is a geometric shape with four sharp vertices (top, right, bottom, and left), immediately linking it to the number 4."
+      }
+    }
+  },
+  "trainer": {
+    "modeGroupAria": "Suit practice mode",
+    "modeNext": "Next suit (+1)",
+    "modePoints": "By point count (1–4)",
+    "modeSteps": "+1 or +2 suit jump",
+    "scoreboardAria": "Suit trainer scoreboard",
+    "hits": "Hits",
+    "misses": "Misses",
+    "accuracy": "Accuracy",
+    "resetCounter": "Reset counter",
+    "pointsLabel": "Position / points",
+    "pointsAria": "Suit number {order}: {description}",
+    "currentSuitLabel": "Current suit",
+    "currentSuitAria": "Current suit: {name}",
+    "stepBadgeOne": "Advance +1 suit",
+    "stepBadgeTwo": "Advance +2 suits (twin)",
+    "questionPointsBefore": "Which suit is in position ",
+    "questionPointsAfter": " ({description})?",
+    "instructionPointsOne": "Choose the suit whose shape has exactly 1 point:",
+    "instructionPointsMany": "Choose the suit whose shape has exactly {order} points or lobes:",
+    "questionStepsTwoBefore": "If you advance ",
+    "questionStepsTwoStrong": "+2 suits",
+    "questionStepsTwoMid": " from ",
+    "questionStepsTwoAfter": ", which one do you reach?",
+    "instructionStepsTwo": "Remember: a 2-step jump always lands on the twin suit of the same color.",
+    "questionNextBefore": "Which suit comes immediately after ",
+    "questionNextAfter": "?",
+    "instructionNext": "Click the next suit on the canonical SSP wheel:",
+    "choicesAria": "Available suits to answer",
+    "chooseAria": "Choose {name}",
+    "idleHintBefore": "Use the point count (",
+    "idleHintMid": ") or the acronym ",
+    "idleHintKeyword": "S·H·C·D",
+    "idleHintAfter": ".",
+    "suitLabels": {
+      "P": "Spades",
+      "C": "Hearts",
+      "T": "Clubs",
+      "D": "Diamonds"
+    },
+    "pointDescriptions": {
+      "1": "1 sharp point",
+      "2": "2 rounded lobes",
+      "3": "3 rounded leaves",
+      "4": "4 sharp points"
+    },
+    "hitPointsHeading": "Correct! Suit #{order} is {suit}.",
+    "hitPointsDetail": "It has {description} in the S·H·C·D sequence.",
+    "hitStepTwoHeading": "Correct! Advancing 2 suits from {from} brings you to {to}.",
+    "hitStepTwoDetail": "Advancing 2 positions jumps straight to the same-color twin suit.",
+    "hitNextHeading": "Correct! After {from} comes {to}.",
+    "hitNextDetail": "Cycle: Spades (1) → Hearts (2) → Clubs (3) → Diamonds (4) → Spades.",
+    "missHeading": "Wrong! {selected} is not the right answer. Try again.",
+    "missHintPoints": "Hint: look for the suit with {description} (S·H·C·D).",
+    "missHintStepTwo": "Hint: adding +2 from {from} takes you to the other suit of the same color.",
+    "missHintNext": "Hint: {from} is suit {order}; the next one is suit {nextOrder} in S·H·C·D."
+  }
+}

@@ -7,6 +7,7 @@ import { Tools } from './tools';
 
 describe('Sección Herramientas', () => {
   beforeEach(() => {
+    document.cookie = 'ssp_lang=es; path=/';
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
   });
 

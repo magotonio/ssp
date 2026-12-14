@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { SspCard, SUIT_BY_CODE } from '../../../ssp/ssp-stack';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { I18nService } from '../../../i18n/i18n.service';
+import { SspCard } from '../../../ssp/ssp-stack';
 import { CardChip } from './card-chip';
 import { PositionSlider } from './position-slider';
 import { advanceSuit, cardAtPosition } from './principle-helpers';
@@ -9,8 +10,7 @@ import { advanceSuit, cardAtPosition } from './principle-helpers';
   imports: [CardChip, PositionSlider],
   template: `
     <p class="text-sm leading-relaxed text-slate-700">
-      A media baraja (26 cartas) está la <strong>carta homónima</strong>: mismo índice y mismo
-      color. Los palos gemelos son Picas ↔ Tréboles (negros) y Corazones ↔ Diamantes (rojos).
+      {{ i18n.t().lesson8.demos.p04.introBefore }}<strong>{{ i18n.t().lesson8.demos.p04.introStrong }}</strong>{{ i18n.t().lesson8.demos.p04.introAfter }}
     </p>
 
     <app-position-slider [(position)]="position" />
@@ -26,9 +26,9 @@ import { advanceSuit, cardAtPosition } from './principle-helpers';
         <app-card-chip [card]="twin()" [showPosition]="true" />
       </div>
       <p class="text-[13px] text-slate-600">
-        Gemelas: {{ suitName(card()) }} ↔ {{ suitName(twin()) }}
+        {{ twinsText() }}
         @if (twin().suit === expectedSuit()) {
-          (dos palos de distancia, mismo color).
+          {{ i18n.t().lesson8.demos.p04.twoSuitsSameColor }}
         }
       </p>
     </div>
@@ -37,13 +37,16 @@ import { advanceSuit, cardAtPosition } from './principle-helpers';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Principle04Period26 {
+  protected readonly i18n = inject(I18nService);
   protected readonly position = signal<number>(1);
 
   protected readonly card = computed<SspCard>(() => cardAtPosition(this.position()));
   protected readonly twin = computed<SspCard>(() => cardAtPosition(this.position() + 26));
   protected readonly expectedSuit = computed(() => advanceSuit(this.card().suit, 2));
-
-  protected suitName(card: SspCard): string {
-    return SUIT_BY_CODE[card.suit].pluralName;
-  }
+  protected readonly twinsText = computed<string>(() =>
+    this.i18n.format(this.i18n.t().lesson8.demos.p04.twinsTemplate, {
+      fromSuit: this.i18n.suitName(this.card().suit),
+      toSuit: this.i18n.suitName(this.twin().suit),
+    }),
+  );
 }

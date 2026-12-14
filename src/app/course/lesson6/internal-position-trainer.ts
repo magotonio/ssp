@@ -7,6 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { Icon } from '../../icon';
+import { I18nService } from '../../i18n/i18n.service';
 import {
   CARD_RANK_BY_VALUE,
   CARD_RANKS,
@@ -355,10 +356,21 @@ export function shuffleCardValues(
   return copy;
 }
 
-const averageSecondsFormatter = new Intl.NumberFormat('es-ES', {
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-});
+const averageSecondsFormatters: Readonly<Record<'es' | 'en', Intl.NumberFormat>> = {
+  es: new Intl.NumberFormat('es-ES', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }),
+  en: new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }),
+};
+
+type InternalFeedbackEvent =
+  | { readonly kind: 'cycle-done'; readonly value: CardValue }
+  | { readonly kind: 'hit'; readonly value: CardValue }
+  | { readonly kind: 'miss'; readonly value: CardValue; readonly chosenPosition: InternalPositionNumber };
 
 @Component({
   selector: 'app-internal-position-trainer',
@@ -369,6 +381,7 @@ const averageSecondsFormatter = new Intl.NumberFormat('es-ES', {
 })
 export class InternalPositionTrainer {
   private readonly destroyRef = inject(DestroyRef);
+  protected readonly i18n = inject(I18nService);
 
   protected readonly cycleSize = INTERNAL_CYCLE_SIZE;
   protected readonly positions = INTERNAL_POSITIONS;
@@ -379,7 +392,7 @@ export class InternalPositionTrainer {
   readonly hits = signal<number>(0);
   readonly misses = signal<number>(0);
   readonly failedPositions = signal<readonly InternalPositionNumber[]>([]);
-  readonly feedback = signal<InternalPositionTrainerFeedback | null>(null);
+  private readonly feedbackEvent = signal<InternalFeedbackEvent | null>(null);
   readonly elapsedMs = signal<number>(0);
   readonly isTimerRunning = signal<boolean>(false);
 
@@ -399,6 +412,55 @@ export class InternalPositionTrainer {
     () => INTERNAL_RULE_BY_VALUE[this.currentValue()],
   );
 
+  protected readonly currentRuleCopy = computed(() => this.ruleCopy(this.currentValue()));
+
+  readonly feedback = computed<InternalPositionTrainerFeedback | null>(() => {
+    const ev = this.feedbackEvent();
+    if (!ev) {
+      return null;
+    }
+    const tr = this.i18n.t().lesson6.trainer;
+    const rule = INTERNAL_RULE_BY_VALUE[ev.value];
+    const copy = this.ruleCopy(ev.value);
+    const ordinal = this.i18n.ordinal(rule.internalPosition);
+
+    if (ev.kind === 'miss') {
+      return {
+        kind: 'miss',
+        heading: this.i18n.format(tr.feedbackMissHeading, {
+          name: copy.displayName,
+          ordinal: this.i18n.ordinal(ev.chosenPosition),
+        }),
+        detail: copy.hintOnMiss,
+      };
+    }
+
+    const detail = this.i18n.format(tr.feedbackHitDetail, {
+      rule: copy.mnemonicRule,
+      formula: rule.mathFormulaText,
+    });
+
+    if (ev.kind === 'cycle-done') {
+      return {
+        kind: 'hit',
+        heading: this.i18n.format(tr.feedbackCycleDoneHeading, {
+          name: copy.displayName,
+          ordinal,
+        }),
+        detail,
+      };
+    }
+
+    return {
+      kind: 'hit',
+      heading: this.i18n.format(tr.feedbackHitHeading, {
+        name: copy.displayName,
+        ordinal,
+      }),
+      detail,
+    };
+  });
+
   protected readonly stepNumber = computed<number>(() =>
     this.isCycleCompleted() ? INTERNAL_CYCLE_SIZE : this.currentIndex() + 1,
   );
@@ -413,7 +475,7 @@ export class InternalPositionTrainer {
 
   protected readonly averageSecondsPerIndex = computed<string>(() => {
     const seconds = this.elapsedMs() / 1000 / INTERNAL_CYCLE_SIZE;
-    return averageSecondsFormatter.format(seconds);
+    return averageSecondsFormatters[this.i18n.language()].format(seconds);
   });
 
   protected readonly totalAttempts = computed<number>(() => this.hits() + this.misses());
@@ -477,22 +539,18 @@ export class InternalPositionTrainer {
       this.hits.update((count) => count + 1);
       this.failedPositions.set([]);
 
-      const confirmationDetail = `${rule.mnemonicRule} (Fórmula: ${rule.mathFormulaText}).`;
-
       if (this.currentIndex() >= this.sequence().length - 1) {
         this.pauseTimer();
         this.isCycleCompleted.set(true);
-        this.feedback.set({
-          kind: 'hit',
-          heading: `¡Ciclo de 13 índices superado! Último acierto: ${rule.displayName} → ${rule.ordinalLabel} posición.`,
-          detail: confirmationDetail,
+        this.feedbackEvent.set({
+          kind: 'cycle-done',
+          value: rule.value,
         });
       } else {
         this.currentIndex.update((idx) => idx + 1);
-        this.feedback.set({
+        this.feedbackEvent.set({
           kind: 'hit',
-          heading: `¡Acierto! El índice ${rule.displayName} ocupa la ${rule.ordinalLabel} posición de su reino.`,
-          detail: confirmationDetail,
+          value: rule.value,
         });
       }
       return;
@@ -502,10 +560,10 @@ export class InternalPositionTrainer {
     this.failedPositions.update((prev) =>
       prev.includes(chosenPosition) ? prev : [...prev, chosenPosition],
     );
-    this.feedback.set({
+    this.feedbackEvent.set({
       kind: 'miss',
-      heading: `¡Fallo! El índice ${rule.displayName} no ocupa la ${chosenPosition}.ª posición. Inténtalo de nuevo.`,
-      detail: rule.hintOnMiss,
+      value: rule.value,
+      chosenPosition,
     });
   }
 
@@ -521,7 +579,7 @@ export class InternalPositionTrainer {
     this.hits.set(0);
     this.misses.set(0);
     this.failedPositions.set([]);
-    this.feedback.set(null);
+    this.feedbackEvent.set(null);
   }
 
   setSequenceForTesting(values: readonly CardValue[], initialElapsedMs = 0): void {
@@ -536,11 +594,20 @@ export class InternalPositionTrainer {
     this.hits.set(0);
     this.misses.set(0);
     this.failedPositions.set([]);
-    this.feedback.set(null);
+    this.feedbackEvent.set(null);
   }
 
   protected isFailedPosition(pos: InternalPositionNumber): boolean {
     return this.failedPositions().includes(pos);
+  }
+
+  protected positionSuffix(pos: InternalPositionNumber): string {
+    const suffix = this.i18n.ordinal(pos).slice(String(pos).length);
+    return `${suffix} ${this.i18n.t().lesson6.trainer.posWordShort}`;
+  }
+
+  private ruleCopy(value: CardValue) {
+    return this.i18n.t().lesson6.rules[`${value}`];
   }
 
   private clearTimerInterval(): void {

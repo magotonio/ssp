@@ -85,6 +85,7 @@ describe('Lección 5 · Los cuatro reinos y entrenador de clasificación de 52 c
 
   describe('Pantalla interactiva Lesson5 (/curso/leccion-5)', () => {
     beforeEach(() => {
+      document.cookie = 'ssp_lang=es; path=/';
       TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
       clearCourseCookies(TestBed.inject(DOCUMENT));
     });
