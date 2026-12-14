@@ -1,6 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { I18nService } from '../../i18n/i18n.service';
+import { LanguageSwitcher } from '../../i18n/language-switcher';
 import { Icon } from '../../icon';
 import {
   CARD_RANKS,
@@ -9,7 +11,6 @@ import {
   getSspCardByValueAndSuit,
   SSP_STACK,
   SspCard,
-  SUIT_BY_CODE,
   SuitCode,
 } from '../../ssp/ssp-stack';
 import { SuitIcon } from '../../ssp/suit-icon';
@@ -25,45 +26,18 @@ interface SequenceExampleStep {
   readonly summary: string;
 }
 
-const OPENING_SEQUENCE_STEPS: readonly SequenceExampleStep[] = [
-  {
-    from: SSP_STACK[0], // 9P
-    to: SSP_STACK[1], // 5C
-    isSuitJump: false,
-    summary: 'Resta 4 (9 → 5) y avanza +1 palo a Corazones',
-  },
-  {
-    from: SSP_STACK[1], // 5C
-    to: SSP_STACK[2], // AT
-    isSuitJump: false,
-    summary: 'Resta 4 (5 → As) y avanza +1 palo a Tréboles',
-  },
-  {
-    from: SSP_STACK[2], // AT
-    to: SSP_STACK[3], // 10P
-    isSuitJump: true,
-    summary: 'Suma 9 (As → 10) y salto de palo (+2) al otro negro: Picas',
-  },
-  {
-    from: SSP_STACK[3], // 10P
-    to: SSP_STACK[4], // 6C
-    isSuitJump: false,
-    summary: 'Resta 4 (10 → 6) y avanza +1 palo a Corazones',
-  },
-] as const;
-
 @Component({
   selector: 'app-lesson4',
-  imports: [RouterLink, Icon, SuitIcon, NextCardTrainer],
+  imports: [RouterLink, Icon, SuitIcon, NextCardTrainer, LanguageSwitcher],
   templateUrl: './lesson4.html',
   styleUrl: './lesson4.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Lesson4 {
   protected readonly progress = inject(CourseProgressService);
+  protected readonly i18n = inject(I18nService);
   private readonly document = inject(DOCUMENT);
 
-  protected readonly openingSteps = OPENING_SEQUENCE_STEPS;
   protected readonly ranks = CARD_RANKS;
   protected readonly suitOptions = SUIT_CHOICE_OPTIONS;
 
@@ -73,6 +47,36 @@ export class Lesson4 {
   protected readonly isLessonCompleted = computed<boolean>(() =>
     this.progress.isLessonCompleted('leccion-4'),
   );
+
+  protected readonly openingSteps = computed<readonly SequenceExampleStep[]>(() => {
+    const steps = this.i18n.t().lesson4.sequence.steps;
+    return [
+      {
+        from: SSP_STACK[0], // 9P
+        to: SSP_STACK[1], // 5C
+        isSuitJump: false,
+        summary: steps.step1,
+      },
+      {
+        from: SSP_STACK[1], // 5C
+        to: SSP_STACK[2], // AT
+        isSuitJump: false,
+        summary: steps.step2,
+      },
+      {
+        from: SSP_STACK[2], // AT
+        to: SSP_STACK[3], // 10P
+        isSuitJump: true,
+        summary: steps.step3,
+      },
+      {
+        from: SSP_STACK[3], // 10P
+        to: SSP_STACK[4], // 6C
+        isSuitJump: false,
+        summary: steps.step4,
+      },
+    ];
+  });
 
   protected readonly inspectedFromCard = computed<SspCard>(() =>
     getSspCardByValueAndSuit(this.inspectedValue(), this.inspectedSuit()),
@@ -93,14 +97,23 @@ export class Lesson4 {
   protected readonly inspectedSuitDetail = computed<string>(() => {
     const fromCard = this.inspectedFromCard();
     const toCard = this.inspectedToCard();
-    const fromSuitName = SUIT_BY_CODE[fromCard.suit].pluralName;
-    const toSuitName = SUIT_BY_CODE[toCard.suit].pluralName;
+    const fromSuitName = this.i18n.suitName(fromCard.suit);
+    const toSuitName = this.i18n.suitName(toCard.suit);
+    const t = this.i18n.t().lesson4.inspector;
 
     if (fromCard.value <= 4) {
-      const colorWord = fromCard.suit === 'P' || fromCard.suit === 'T' ? 'negro' : 'rojo';
-      return `Salto de +2 palos (${fromSuitName} → ${toSuitName}, se mantiene el color ${colorWord})`;
+      const colorWord =
+        fromCard.suit === 'P' || fromCard.suit === 'T' ? t.colorBlack : t.colorRed;
+      return this.i18n.format(t.suitDetailJump, {
+        from: fromSuitName,
+        to: toSuitName,
+        color: colorWord,
+      });
     }
-    return `Avanza +1 palo en la rueda (${fromSuitName} → ${toSuitName}, cambia el color)`;
+    return this.i18n.format(t.suitDetailGeneral, {
+      from: fromSuitName,
+      to: toSuitName,
+    });
   });
 
   constructor() {
@@ -136,4 +149,3 @@ export class Lesson4 {
     this.progress.markLessonCompleted('leccion-4');
   }
 }
-

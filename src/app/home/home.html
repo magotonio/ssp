@@ -1,35 +1,42 @@
+<header class="home-topbar">
+  <div class="home-topbar-inner">
+    <app-language-switcher />
+  </div>
+</header>
+
 <main id="contenido" class="landing">
   <section class="card hero" aria-labelledby="home-title">
     <div class="hero-brand">
       <span class="brand-mark" aria-hidden="true"><app-icon name="cards" /></span>
       <h1 id="home-title">Stack<span class="brand-light">SSP</span></h1>
     </div>
-    <p class="hero-subtitle">Entrenamiento para la ordenación SSP.</p>
+    <p class="hero-subtitle">{{ i18n.t().home.subtitle }}</p>
     <p class="hero-description">
-      Aprende la ordenación SSP de manera fácil y a tu propio ritmo. Diseñada para magos, la SSP va un paso más allá de la Si Stebbins estándar: te permite localizar cualquier carta rápidamente y tener el control absoluto de la baraja sin tener que memorizar las 52 posiciones. Prepárate para realizar juegos de magia verdaderamente potentes.
+      {{ i18n.t().home.description }}
     </p>
     <div class="hero-actions">
       <a [routerLink]="courseRoute()" class="button button-accent">
-        <span>{{ hasSavedCourse() ? 'Continuar curso' : 'Iniciar el Curso' }}</span>
+        <span>{{ hasSavedCourse() ? i18n.t().home.continueCourse : i18n.t().home.startCourse }}</span>
         <app-icon name="arrow" />
       </a>
       <a routerLink="/herramientas" class="button button-secondary">
         <app-icon name="cards" />
-        <span>Herramientas</span>
+        <span>{{ i18n.t().common.nav.tools }}</span>
       </a>
     </div>
     @if (savedLesson(); as lesson) {
       <p class="resume-hint" role="status">
-        Progreso guardado: <strong>{{ lesson.label }} · {{ lesson.title }}</strong>
+        {{ i18n.t().home.savedProgress }}
+        <strong>{{ i18n.lessonLabel(lesson.id) }} · {{ i18n.lessonTitle(lesson.id) }}</strong>
         @if (savedLessonCompleted()) {
-          <span class="resume-completed">· Completada</span>
+          <span class="resume-completed">· {{ i18n.t().common.status.completedSuffix }}</span>
         }
       </p>
     }
   </section>
 
-  <section class="benefits-grid" aria-label="Por qué aprender la SSP">
-    @for (benefit of benefits; track benefit.title) {
+  <section class="benefits-grid" [attr.aria-label]="i18n.t().home.benefitsAria">
+    @for (benefit of benefits(); track benefit.id) {
       <article class="card benefit-card">
         <span class="stat-icon" [class]="benefit.tone"><app-icon [name]="benefit.icon" /></span>
         <h2>{{ benefit.title }}</h2>
@@ -41,17 +48,17 @@
   <section class="card practice-section" aria-labelledby="practice-title">
     <span class="stat-icon sage"><app-icon name="book" /></span>
     <div class="practice-copy">
-      <h2 id="practice-title">Entrenamiento paso a paso</h2>
+      <h2 id="practice-title">{{ i18n.t().home.practiceTitle }}</h2>
       <p>
-        La plataforma está diseñada para que no te abrumes. Practica por bloques: primero los saltos de valor, luego el ciclo de palos, y finalmente une ambos conceptos. Con simuladores interactivos, irás ganando velocidad y confianza sin darte cuenta.
+        {{ i18n.t().home.practiceDescription }}
       </p>
     </div>
   </section>
 
-  <section class="cta-banner" aria-label="Llamado a la acción final">
-    <p class="cta-message">Coge tu baraja, pon el 9 de Picas arriba y descubre de lo que eres capaz.</p>
+  <section class="cta-banner" [attr.aria-label]="i18n.t().home.ctaAria">
+    <p class="cta-message">{{ i18n.t().home.ctaMessage }}</p>
     <a [routerLink]="courseRoute()" class="button button-accent">
-      <span>{{ hasSavedCourse() ? 'Continuar curso' : 'Empezar el Curso' }}</span>
+      <span>{{ hasSavedCourse() ? i18n.t().home.continueCourse : i18n.t().home.beginCourse }}</span>
       <app-icon name="arrow" />
     </a>
   </section>

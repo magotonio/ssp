@@ -1,4 +1,4 @@
-<a href="#contenido-baraja" class="skip-link">Saltar al contenido</a>
+<a href="#contenido-baraja" class="skip-link">{{ i18n.t().common.nav.skipToContent }}</a>
 
 <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
   <div class="max-w-[1080px] mx-auto h-14 sm:h-16 px-4 sm:px-6 flex items-center justify-between gap-3">
@@ -6,7 +6,7 @@
       <a
         routerLink="/"
         class="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 shrink-0"
-        aria-label="Volver a la portada de StackSSP"
+        [attr.aria-label]="i18n.t().common.nav.backToHomeAria"
       >
         <span class="brand-mark brand-mark-sm" aria-hidden="true"><app-icon name="cards" /></span>
         <span>Stack<span class="brand-light">SSP</span></span>
@@ -16,19 +16,20 @@
         routerLink="/herramientas"
         class="text-[13px] font-semibold text-slate-500 hover:text-slate-900 hidden sm:inline shrink-0"
       >
-        Herramientas
+        {{ i18n.t().tools.title }}
       </a>
       <span class="text-slate-300 font-medium" aria-hidden="true">/</span>
-      <span class="text-[13px] font-semibold text-slate-700 truncate">Baraja mezclada</span>
+      <span class="text-[13px] font-semibold text-slate-700 truncate">{{ i18n.t().tools.shuffledDeck.title }}</span>
     </div>
 
     <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <app-language-switcher />
       <a routerLink="/herramientas" class="back-link">
         <app-icon name="arrowLeft" />
-        <span class="hidden sm:inline">Herramientas</span>
+        <span class="hidden sm:inline">{{ i18n.t().tools.title }}</span>
       </a>
       <a routerLink="/" class="back-link">
-        <span>Inicio</span>
+        <span>{{ i18n.t().common.nav.home }}</span>
       </a>
     </div>
   </div>
@@ -43,13 +44,13 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-col gap-0.5">
         <h1 id="deck-tool-title" class="text-[20px] sm:text-[24px] font-bold tracking-tight text-slate-900">
-          Baraja mezclada
+          {{ i18n.t().tools.shuffledDeck.title }}
         </h1>
         <p class="text-[13px] text-slate-500" aria-live="polite">
           @if (isCompleted()) {
-            <span>{{ deckSize }} / {{ deckSize }} · Baraja completada</span>
+            <span>{{ completedStatusText() }}</span>
           } @else {
-            <span>Carta <strong>{{ shownCount() }} / {{ deckSize }}</strong></span>
+            <span>{{ i18n.t().tools.shuffledDeck.cardCounterPrefix }} <strong>{{ shownCount() }} / {{ deckSize }}</strong></span>
           }
         </p>
       </div>
@@ -59,11 +60,11 @@
           type="button"
           class="button button-secondary toolbar-btn previous-btn"
           [disabled]="!canGoPrevious()"
-          aria-label="Volver a la carta anterior"
+          [attr.aria-label]="i18n.t().tools.shuffledDeck.previousAria"
           (click)="previousCard()"
         >
           <app-icon name="arrowLeft" />
-          <span>Anterior</span>
+          <span>{{ i18n.t().tools.shuffledDeck.previous }}</span>
         </button>
 
         <button
@@ -72,7 +73,7 @@
           (click)="shuffle()"
         >
           <app-icon name="cycle" />
-          <span>Mezclar</span>
+          <span>{{ i18n.t().tools.shuffledDeck.shuffle }}</span>
         </button>
       </div>
     </div>
@@ -80,7 +81,7 @@
     <div
       class="progress-track"
       role="progressbar"
-      aria-label="Progreso de la baraja"
+      [attr.aria-label]="i18n.t().tools.shuffledDeck.progressAria"
       aria-valuemin="0"
       [attr.aria-valuemax]="deckSize"
       [attr.aria-valuenow]="currentIndex()"
@@ -89,7 +90,7 @@
     </div>
   </section>
 
-  <section class="stage" aria-label="Visor de carta">
+  <section class="stage" [attr.aria-label]="i18n.t().tools.shuffledDeck.viewerAria">
     @if (currentCard(); as card) {
       <button
         type="button"
@@ -114,19 +115,19 @@
         </span>
       </button>
 
-      <p class="stage-hint">Haz clic sobre la carta para pasar a la siguiente</p>
+      <p class="stage-hint">{{ i18n.t().tools.shuffledDeck.stageHint }}</p>
     } @else {
       <div class="card completion-card" role="status" aria-live="polite">
         <span class="completion-icon" aria-hidden="true">
           <app-icon name="check" />
         </span>
-        <h2 class="completion-title">{{ deckSize }} / {{ deckSize }} · Baraja completada</h2>
+        <h2 class="completion-title">{{ completedStatusText() }}</h2>
         <p class="completion-text">
-          Has recorrido las {{ deckSize }} cartas de la baraja. Mezcla de nuevo cuando quieras empezar otra ronda.
+          {{ completionDescriptionText() }}
         </p>
         <button type="button" class="button button-accent" (click)="shuffle()">
           <app-icon name="cycle" />
-          <span>Volver a mezclar</span>
+          <span>{{ i18n.t().tools.shuffledDeck.shuffleAgain }}</span>
         </button>
       </div>
     }

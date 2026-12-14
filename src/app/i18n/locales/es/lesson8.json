@@ -1,0 +1,248 @@
+{
+  "header": {
+    "completedLabel": "Lección 8 completada"
+  },
+  "cookiesDisabled": "Las cookies están desactivadas en tu navegador. Podrás recorrer todos los principios con normalidad, aunque el progreso no se recordará al cerrar la pestaña.",
+  "hero": {
+    "eyebrow": "LECCIÓN 8 · LOS 13 PRINCIPIOS",
+    "badge": "Entender por qué funciona",
+    "title": "Los 13 principios de la ordenación SSP",
+    "description": "La ordenación no es una lista arbitraria: está regida por propiedades que se pueden comprobar y aprovechar. Recorre los principios de uno en uno, de mayor a menor importancia, y prueba cada demostración.",
+    "navAria": "Principios de la ordenación SSP",
+    "stepAriaTemplate": "Principio {number}: {title}"
+  },
+  "viewer": {
+    "eyebrowTemplate": "PRINCIPIO {number} DE {total}",
+    "previous": "Anterior",
+    "next": "Siguiente"
+  },
+  "closing": {
+    "eyebrow": "CIERRE · COMPRENDER LA SSP",
+    "title": "De saber usarla a saber por qué funciona",
+    "description": "Ya conoces los trece principios que sostienen la ordenación SSP. Vuelve a ellos siempre que quieras: cada uno es un atajo para comprobar, deducir o reconstruir cualquier carta de la baraja.",
+    "completedButton": "Lección 8 completada",
+    "completeButton": "Completar Lección 8",
+    "reviewPrevious": "Repasar Lección 7",
+    "backToHome": "Volver a la portada",
+    "completedMessage": "¡Enhorabuena! Has completado la Lección 8 y tu progreso ha quedado guardado en este navegador."
+  },
+  "slider": {
+    "defaultLabel": "Posición de la carta"
+  },
+  "principles": {
+    "p01": {
+      "title": "Naturaleza cíclica",
+      "statement": "La baraja es un bucle cerrado de 52 cartas que permite cortes libres sin alterar las relaciones de vecindad."
+    },
+    "p02": {
+      "title": "Regla de la carta siguiente",
+      "statement": "Se resta 4 al índice (o se suma 9 si es 4 o menos) y se avanza 1 palo (o 2 palos si el índice es 4 o menos)."
+    },
+    "p03": {
+      "title": "Periodicidad de 13 cartas",
+      "statement": "A 13 cartas de distancia reaparece el mismo índice y el palo avanza en el orden canónico."
+    },
+    "p04": {
+      "title": "Periodicidad de 26 cartas: la carta homónima",
+      "statement": "A 26 cartas de distancia, a media baraja, está la carta homónima: mismo índice y mismo color."
+    },
+    "p05": {
+      "title": "Punto de partida canónico",
+      "statement": "El 9♠ ocupa la posición 1 y el K♦ cierra la ordenación en la posición 52."
+    },
+    "p06": {
+      "title": "Distribución por reinos",
+      "statement": "Las 52 cartas se dividen en 4 bloques de 13 (Picas, Corazones, Tréboles y Diamantes) según su palo y su valor."
+    },
+    "p07": {
+      "title": "Posiciones internas: la fórmula del ×3",
+      "statement": "La posición (1–13) de cada carta dentro de su reino es su valor nominal por 3, en módulo 13."
+    },
+    "p08": {
+      "title": "Separación regular de palos",
+      "statement": "Las cartas de un mismo palo aparecen a una distancia fija de 3 posiciones, en orden ascendente de As a Rey."
+    },
+    "p09": {
+      "title": "Alternancia de paridad de la suma",
+      "statement": "La suma índice + palo (P=1, C=2, T=3, D=4) alterna entre par e impar en cada carta sucesiva."
+    },
+    "p10": {
+      "title": "No repetición de palos en tríos",
+      "statement": "En tres cartas consecutivas intervienen siempre tres palos diferentes."
+    },
+    "p11": {
+      "title": "Teorema de la suma de 3 cartas",
+      "statement": "La suma de los valores de tres cartas consecutivas menos 14 es la posición interna de la primera carta."
+    },
+    "p12": {
+      "title": "Alternancia de colores al retirar 4 índices",
+      "statement": "Al retirar 4 índices con sus respectivos palos (16 cartas), las 36 restantes adquieren una alternancia perfecta de color rojo y negro."
+    },
+    "p13": {
+      "title": "Construcción rápida en 17 montones",
+      "statement": "Repartir la baraja organizada por palos de Rey a As en 17 montones y recogerlos en orden genera la ordenación SSP."
+    }
+  },
+  "demos": {
+    "p01": {
+      "introBefore": "La baraja es un ",
+      "introStrong": "bucle cerrado",
+      "introAfter": ": tras la carta 52 vuelve la carta 1. Por eso puedes cortar donde quieras: las parejas de vecinas no cambian, solo cambia dónde está el «principio».",
+      "sliderLabel": "Corto y queda arriba la carta de la posición",
+      "bottomPrefix": "Abajo queda",
+      "nextConnector": "→ su carta siguiente es",
+      "topSuffix": ", justo la que ahora está arriba.",
+      "firstCardsLabel": "Primeras 6 cartas de la baraja cortada"
+    },
+    "p02": {
+      "introPart1": "Para la carta siguiente restas ",
+      "introStrong1": "4",
+      "introPart2": " al índice y avanzas ",
+      "introStrong2": "1 palo",
+      "introPart3": ". Si el índice es ",
+      "introStrong3": "4 o menos",
+      "introPart4": ", sumas ",
+      "introStrong4": "9",
+      "introPart5": " y avanzas ",
+      "introStrong5": "2 palos",
+      "introPart6": ".",
+      "indexLabel": "Índice:",
+      "suitLabel": "Palo:"
+    },
+    "p03": {
+      "introBefore": "Trece cartas después reaparece ",
+      "introStrong": "el mismo índice",
+      "introAfter": " y el palo avanza un paso en el orden canónico (Picas → Corazones → Tréboles → Diamantes).",
+      "detailTemplate": "Mismo índice ({rank}) y palo {fromSuit} → {toSuit}",
+      "advancesOneSuit": "(avanza 1 palo)."
+    },
+    "p04": {
+      "introBefore": "A media baraja (26 cartas) está la ",
+      "introStrong": "carta homónima",
+      "introAfter": ": mismo índice y mismo color. Los palos gemelos son Picas ↔ Tréboles (negros) y Corazones ↔ Diamantes (rojos).",
+      "twinsTemplate": "Gemelas: {fromSuit} ↔ {toSuit}",
+      "twoSuitsSameColor": "(dos palos de distancia, mismo color)."
+    },
+    "p05": {
+      "introPart1": "La ordenación estándar de referencia coloca el ",
+      "introPart2": " en la posición 1 y termina con el ",
+      "introPart3": " en la 52. Esas dos cartas fijan el marco de coordenadas absolutas.",
+      "position1": "Posición 1",
+      "position52": "Posición 52",
+      "after52": "Tras la 52 (cierre del ciclo)",
+      "closingNote": "Al aplicar la regla de la carta siguiente al K♦ se obtiene de nuevo el 9♠: el ciclo se cierra con un periodo de 52 cartas."
+    },
+    "p06": {
+      "introBefore": "Las 52 cartas se reparten en ",
+      "introStrong": "4 reinos de 13",
+      "introAfter": ". El reino de una carta depende de su palo y de su valor (Nobles, Políticos o Científicos). Pulsa cualquier carta para ver el suyo.",
+      "cardAriaTemplate": "Posición {position}: {card}",
+      "kingdoms": {
+        "P": {
+          "name": "Reino de Picas",
+          "range": "Cartas 1 a 13"
+        },
+        "C": {
+          "name": "Reino de Corazones",
+          "range": "Cartas 14 a 26"
+        },
+        "T": {
+          "name": "Reino de Tréboles",
+          "range": "Cartas 27 a 39"
+        },
+        "D": {
+          "name": "Reino de Diamantes",
+          "range": "Cartas 40 a 52"
+        }
+      },
+      "characters": {
+        "noble": "Noble",
+        "politician": "Político",
+        "scientist": "Científico"
+      }
+    },
+    "p07": {
+      "introBefore": "La posición (1–13) que ocupa una carta dentro de su reino es su ",
+      "introStrong": "valor × 3",
+      "introAfter": " en módulo 13 (si el resultado es 0, es la posición 13).",
+      "groupAria": "Índice a consultar",
+      "resultBefore": "El {rank} ocupa la posición interna ",
+      "resultAfter": " de su reino."
+    },
+    "p08": {
+      "introBefore": "Las cartas de un mismo palo se suceden de As a Rey a una distancia fija de ",
+      "introStrong": "3 posiciones",
+      "introAfter": ". La única ruptura es el salto del Rey al As, que cae en otro tramo de la baraja.",
+      "nextSameSuit": "→ siguiente índice del mismo palo:",
+      "kingToAce": "→ tras el Rey vuelve el As del mismo palo:",
+      "distanceLabel": "Distancia:",
+      "positionsWord": "posiciones",
+      "alwaysThree": "(siempre 3).",
+      "onlyException": "(único salto distinto)."
+    },
+    "p09": {
+      "introPart1": "Si das valor a los palos (Picas 1, Corazones 2, Tréboles 3, Diamantes 4) y sumas ",
+      "introStrong1": "índice + palo",
+      "introPart2": ", el resultado alterna entre ",
+      "introStrong2": "par",
+      "introPart3": " e ",
+      "introStrong3": "impar",
+      "introPart4": " en cada carta sucesiva.",
+      "sliderLabel": "Empezar en la posición",
+      "even": "par",
+      "odd": "impar"
+    },
+    "p10": {
+      "introPart1": "En ",
+      "introStrong": "cualquier trío de cartas consecutivas",
+      "introPart2": " aparecen siempre tres palos distintos. Nunca se repite un palo dentro de un trío.",
+      "sliderLabel": "Primera carta del trío",
+      "suitsPrefix": "Palos: {suits} →",
+      "distinctSuitsTemplate": "{count} palos distintos"
+    },
+    "p11": {
+      "introPart1": "Suma los valores de ",
+      "introStrong1": "tres cartas consecutivas",
+      "introPart2": " y réstale ",
+      "introStrong2": "14",
+      "introPart3": ": obtienes la posición interna (1–13) de la primera carta del trío.",
+      "sliderLabel": "Primera carta del trío",
+      "expectedBefore": "La posición interna de {rank} es ",
+      "matches": "· coincide."
+    },
+    "p12": {
+      "introPart1": "Al retirar ",
+      "introStrong1": "4 índices específicos",
+      "introPart2": " con sus respectivos palos (16 cartas en total), las ",
+      "introStrong2": "36 cartas",
+      "introPart3": " restantes adquieren una alternancia perfecta de color rojo y negro. Existen 5 grupos válidos (que comienzan entre el 10 y el As): pulsa cualquiera de ellos para retirarlo y comprobar la alternancia.",
+      "groupAria": "Grupos de 4 índices para retirar",
+      "removeTemplate": "Retirar {label}",
+      "restoreAll": "Restaurar todas",
+      "sequenceAriaTemplate": "Secuencia de {count} cartas",
+      "allCardsStatus": "Con las 52 cartas completas hay cartas seguidas del mismo color. Elige uno de los 5 grupos de 4 índices para retirarlos.",
+      "removedSummaryPart1": "Retirados los índices ",
+      "removedSummaryPart2": " (16 cartas) · Quedan ",
+      "removedSummaryPart3": " cartas.",
+      "alternatesStrong": "El color alterna perfectamente rojo y negro",
+      "alternatesRest": " en bucle cerrado continuo, sin ninguna excepción.",
+      "tetrads": {
+        "10-k": "10, J, Q, K",
+        "j-a": "J, Q, K, As",
+        "q-2": "Q, K, As, 2",
+        "k-3": "K, As, 2, 3",
+        "a-4": "As, 2, 3, 4"
+      }
+    },
+    "p13": {
+      "introBefore": "Con la baraja organizada por palos (Picas, Corazones, Tréboles y Diamantes, cada uno de Rey a As), repártela de una en una en ",
+      "introStrong": "17 montones",
+      "introAfter": " correlativos y recógelos en orden: la ordenación SSP completa aparece sin calcular nada.",
+      "showPilesButton": "Volver a ver los montones",
+      "gatherPilesButton": "Recoger los montones",
+      "resultHeading": "Resultado (de arriba abajo): montones 17 → 1",
+      "resultNoteTemplate": "Es la ordenación SSP completa, cortada por el {card} (#13).",
+      "pileLabelTemplate": "Montón {number}"
+    }
+  }
+}

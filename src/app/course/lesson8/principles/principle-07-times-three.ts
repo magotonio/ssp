@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { I18nService } from '../../../i18n/i18n.service';
 import { CARD_RANKS, CardValue } from '../../../ssp/ssp-stack';
 
 import { internalPositionByTimesThree } from './principle-helpers';
@@ -7,11 +8,14 @@ import { internalPositionByTimesThree } from './principle-helpers';
   selector: 'app-principle-07-times-three',
   template: `
     <p class="text-sm leading-relaxed text-slate-700">
-      La posición (1–13) que ocupa una carta dentro de su reino es su <strong>valor × 3</strong> en
-      módulo 13 (si el resultado es 0, es la posición 13).
+      {{ i18n.t().lesson8.demos.p07.introBefore }}<strong>{{ i18n.t().lesson8.demos.p07.introStrong }}</strong>{{ i18n.t().lesson8.demos.p07.introAfter }}
     </p>
 
-    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Índice a consultar">
+    <div
+      class="flex flex-wrap items-center gap-1.5"
+      role="group"
+      [attr.aria-label]="i18n.t().lesson8.demos.p07.groupAria"
+    >
       @for (r of ranks; track r.value) {
         <button
           type="button"
@@ -42,7 +46,7 @@ import { internalPositionByTimesThree } from './principle-helpers';
         }
       </code>
       <p>
-        El {{ rank() }} ocupa la posición interna <strong>{{ internal() }}.ª</strong> de su reino.
+        {{ resultBefore() }}<strong>{{ i18n.ordinal(internal()) }}</strong>{{ i18n.t().lesson8.demos.p07.resultAfter }}
       </p>
     </div>
   `,
@@ -50,6 +54,7 @@ import { internalPositionByTimesThree } from './principle-helpers';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Principle07TimesThree {
+  protected readonly i18n = inject(I18nService);
   protected readonly ranks = CARD_RANKS;
   protected readonly value = signal<CardValue>(9);
 
@@ -57,5 +62,8 @@ export class Principle07TimesThree {
   protected readonly internal = computed<number>(() => internalPositionByTimesThree(this.value()));
   protected readonly rank = computed<string>(
     () => CARD_RANKS.find((r) => r.value === this.value())?.rank ?? '',
+  );
+  protected readonly resultBefore = computed<string>(() =>
+    this.i18n.format(this.i18n.t().lesson8.demos.p07.resultBefore, { rank: this.rank() }),
   );
 }

@@ -7,12 +7,12 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { I18nService } from '../../i18n/i18n.service';
 import { Icon } from '../../icon';
 import { DECK_SIZE, SspCard, SUIT_BY_CODE, SuitMeta } from '../../ssp/ssp-stack';
 import { SuitIcon } from '../../ssp/suit-icon';
 import {
   AssemblyPile,
-  BeatWord,
   PICKUP_STEPS,
   PickupBeat,
   PickupStep,
@@ -38,17 +38,17 @@ interface PileLiveState {
 
 interface SequenceChip {
   readonly stepNumber: number;
-  readonly beatWord: BeatWord;
+  readonly pickupBeat: PickupBeat;
   readonly card: SspCard;
   readonly suitMeta: SuitMeta;
   readonly isLatest: boolean;
 }
 
-const CADENCE_OPTIONS: readonly CadenceOption[] = [
-  { id: 'comfortable', label: 'Manos (2,2 s)', intervalMs: 2200 },
-  { id: 'fluid', label: 'Fluida (1,3 s)', intervalMs: 1300 },
-  { id: 'demo', label: 'Vista rápida', intervalMs: 380 },
-] as const;
+const CADENCE_INTERVALS: Readonly<Record<CadenceSpeed, number>> = {
+  comfortable: 2200,
+  fluid: 1300,
+  demo: 380,
+};
 
 @Component({
   selector: 'app-pickup-trainer',
@@ -59,17 +59,26 @@ const CADENCE_OPTIONS: readonly CadenceOption[] = [
 })
 export class PickupTrainer {
   private readonly destroyRef = inject(DestroyRef);
+  protected readonly i18n = inject(I18nService);
   private timerId: ReturnType<typeof setInterval> | null = null;
 
   readonly completedDeck = output<void>();
 
   protected readonly deckSize = DECK_SIZE;
-  protected readonly cadenceOptions = CADENCE_OPTIONS;
   protected readonly suitByCode = SUIT_BY_CODE;
 
   readonly currentStep = signal<number>(0);
   readonly isPlaying = signal<boolean>(false);
   readonly cadence = signal<CadenceSpeed>('comfortable');
+
+  protected readonly cadenceOptions = computed<readonly CadenceOption[]>(() => {
+    const cadences = this.i18n.t().lesson1.trainer.controls.cadences;
+    return [
+      { id: 'comfortable', label: cadences.comfortable, intervalMs: CADENCE_INTERVALS.comfortable },
+      { id: 'fluid', label: cadences.fluid, intervalMs: CADENCE_INTERVALS.fluid },
+      { id: 'demo', label: cadences.demo, intervalMs: CADENCE_INTERVALS.demo },
+    ];
+  });
 
   protected readonly latestPickedStep = computed<PickupStep | null>(() => {
     const step = this.currentStep();
@@ -132,7 +141,7 @@ export class PickupTrainer {
       const step = PICKUP_STEPS[i];
       items.push({
         stepNumber: step.stepNumber,
-        beatWord: step.beatWord,
+        pickupBeat: step.pickupBeat,
         card: step.card,
         suitMeta: SUIT_BY_CODE[step.card.suit],
         isLatest: i === count - 1,
@@ -147,42 +156,57 @@ export class PickupTrainer {
     readonly detail: string;
     readonly isDone: boolean;
   }>(() => {
+    const prompts = this.i18n.t().lesson1.trainer.prompts;
     const count = this.currentStep();
     const latest = this.latestPickedStep();
     const next = this.nextPickupStep();
 
     if (count === 0 && next) {
       return {
-        badge: 'LISTO PARA RECOGER · 0/52',
-        title: `Empieza diciendo «UNO»: toma el ${next.card.fullName} (izquierda)`,
-        detail:
-          'Sujétalo cara arriba en tu mano receptora. Cada carta siguiente irá cara arriba encima de la anterior.',
+        badge: prompts.readyBadge,
+        title: this.i18n.format(prompts.readyTitle, {
+          beat: this.beatWord(next.pickupBeat),
+          card: this.i18n.cardFullName(next.card),
+          position: this.positionLower(next.pickupBeat),
+        }),
+        detail: prompts.readyDetail,
         isDone: false,
       };
     }
 
     if (count >= DECK_SIZE && latest) {
       return {
-        badge: '¡52 CARTAS RECOGIDAS!',
-        title: `Última carta colocada: ${latest.card.fullName} arriba en tu mano`,
-        detail:
-          'Cuadra el paquete de 52 cartas y voltéalo completo dorso arriba: tu baraja física ya está en ordenación SSP.',
+        badge: prompts.doneBadge,
+        title: this.i18n.format(prompts.doneTitle, {
+          card: this.i18n.cardFullName(latest.card),
+        }),
+        detail: prompts.doneDetail,
         isDone: true,
       };
     }
 
     if (latest && next) {
       return {
-        badge: `«${latest.beatWord}» · RONDA ${latest.roundNumber}/18 · CARTA ${count}/52`,
-        title: `En tu mano (cara arriba): ${latest.card.fullName}`,
-        detail: `Siguiente tiempo «${next.beatWord}» (${next.tablePositionShort.toLowerCase()}): toma el ${next.card.fullName} y ponlo cara arriba encima.`,
+        badge: this.i18n.format(prompts.activeBadge, {
+          beat: this.beatWord(latest.pickupBeat),
+          round: latest.roundNumber,
+          count,
+        }),
+        title: this.i18n.format(prompts.activeTitle, {
+          card: this.i18n.cardFullName(latest.card),
+        }),
+        detail: this.i18n.format(prompts.activeDetail, {
+          beat: this.beatWord(next.pickupBeat),
+          position: this.positionLower(next.pickupBeat),
+          card: this.i18n.cardFullName(next.card),
+        }),
         isDone: false,
       };
     }
 
     return {
-      badge: 'RECOGIDA',
-      title: 'Recogida alternada',
+      badge: prompts.fallbackBadge,
+      title: prompts.fallbackTitle,
       detail: '',
       isDone: false,
     };
@@ -190,6 +214,18 @@ export class PickupTrainer {
 
   constructor() {
     this.destroyRef.onDestroy(() => this.stopPlayback());
+  }
+
+  protected beatWord(beat: PickupBeat): string {
+    return this.i18n.t().lesson1.beats[String(beat) as '1' | '2' | '3'];
+  }
+
+  protected positionLabel(beat: PickupBeat): string {
+    return this.i18n.t().lesson1.positions[String(beat) as '1' | '2' | '3'];
+  }
+
+  protected positionLower(beat: PickupBeat): string {
+    return this.i18n.t().lesson1.positionsLower[String(beat) as '1' | '2' | '3'];
   }
 
   togglePlayback(): void {
@@ -255,8 +291,7 @@ export class PickupTrainer {
 
   private startPlayback(): void {
     this.isPlaying.set(true);
-    const intervalMs =
-      CADENCE_OPTIONS.find((opt) => opt.id === this.cadence())?.intervalMs ?? 2200;
+    const intervalMs = CADENCE_INTERVALS[this.cadence()] ?? 2200;
 
     if (this.currentStep() === 0) {
       this.advanceTo(1);

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { I18nService } from '../../../i18n/i18n.service';
 import { SspCard } from '../../../ssp/ssp-stack';
 import { SuitIcon } from '../../../ssp/suit-icon';
 import { getCardDeckInkHex } from '../../lesson4/next-card-trainer';
@@ -12,7 +13,7 @@ import { getCardDeckInkHex } from '../../lesson4/next-card-trainer';
       class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-slate-300 font-bold text-sm tabular-nums"
       [style.color]="ink()"
     >
-      <span class="sr-only">{{ card().fullName }}</span>
+      <span class="sr-only">{{ i18n.cardFullName(card()) }}</span>
       <span aria-hidden="true">{{ card().rank }}</span>
       <app-suit-icon aria-hidden="true" [suit]="card().suit" />
       @if (showPosition()) {
@@ -25,6 +26,8 @@ import { getCardDeckInkHex } from '../../lesson4/next-card-trainer';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardChip {
+  protected readonly i18n = inject(I18nService);
+
   readonly card = input.required<SspCard>();
   readonly showPosition = input<boolean>(false);
 

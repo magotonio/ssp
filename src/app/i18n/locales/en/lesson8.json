@@ -1,0 +1,248 @@
+{
+  "header": {
+    "completedLabel": "Lesson 8 completed"
+  },
+  "cookiesDisabled": "Cookies are disabled in your browser. You can explore all the principles normally, though your progress will not be saved when you close the tab.",
+  "hero": {
+    "eyebrow": "LESSON 8 · THE 13 PRINCIPLES",
+    "badge": "Understand why it works",
+    "title": "The 13 principles of the SSP stack",
+    "description": "The stack is not an arbitrary list: it is governed by properties you can verify and put to use. Walk through the principles one by one, from most to least important, and try each interactive demo.",
+    "navAria": "Principles of the SSP stack",
+    "stepAriaTemplate": "Principle {number}: {title}"
+  },
+  "viewer": {
+    "eyebrowTemplate": "PRINCIPLE {number} OF {total}",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "closing": {
+    "eyebrow": "WRAP-UP · UNDERSTANDING THE SSP",
+    "title": "From knowing how to use it to knowing why it works",
+    "description": "You now know the thirteen principles behind the SSP stack. Come back to them whenever you like: each one is a shortcut to verify, deduce, or rebuild any card in the deck.",
+    "completedButton": "Lesson 8 completed",
+    "completeButton": "Complete Lesson 8",
+    "reviewPrevious": "Review Lesson 7",
+    "backToHome": "Back to home",
+    "completedMessage": "Congratulations! You have completed Lesson 8 and your progress has been saved in this browser."
+  },
+  "slider": {
+    "defaultLabel": "Card position"
+  },
+  "principles": {
+    "p01": {
+      "title": "Cyclic nature",
+      "statement": "The deck is a closed loop of 52 cards that allows free cuts without altering neighbor relationships."
+    },
+    "p02": {
+      "title": "Next-card rule",
+      "statement": "Subtract 4 from the value (or add 9 if it is 4 or less) and advance 1 suit (or 2 suits if the value is 4 or less)."
+    },
+    "p03": {
+      "title": "13-card periodicity",
+      "statement": "13 cards away, the same value reappears and the suit advances in the canonical order."
+    },
+    "p04": {
+      "title": "26-card periodicity: the mate card",
+      "statement": "26 cards away, half a deck apart, lies the mate card: same value and same color."
+    },
+    "p05": {
+      "title": "Canonical starting point",
+      "statement": "The 9♠ sits at position 1 and the K♦ closes the stack at position 52."
+    },
+    "p06": {
+      "title": "Kingdom distribution",
+      "statement": "The 52 cards are divided into 4 blocks of 13 (Spades, Hearts, Clubs, and Diamonds) according to their suit and value."
+    },
+    "p07": {
+      "title": "Internal positions: the ×3 formula",
+      "statement": "Each card's position (1–13) within its kingdom is its face value times 3, modulo 13."
+    },
+    "p08": {
+      "title": "Regular suit spacing",
+      "statement": "Cards of the same suit appear at a fixed distance of 3 positions, in ascending order from Ace to King."
+    },
+    "p09": {
+      "title": "Alternating sum parity",
+      "statement": "The sum value + suit (S=1, H=2, C=3, D=4) alternates between even and odd on every consecutive card."
+    },
+    "p10": {
+      "title": "No repeated suits in trios",
+      "statement": "Any three consecutive cards always feature three different suits."
+    },
+    "p11": {
+      "title": "Three-card sum theorem",
+      "statement": "The sum of the values of three consecutive cards minus 14 equals the internal position of the first card."
+    },
+    "p12": {
+      "title": "Color alternation when removing 4 values",
+      "statement": "Removing 4 values across all four suits (16 cards) leaves the remaining 36 cards in a perfect red-and-black alternation."
+    },
+    "p13": {
+      "title": "Fast 17-pile construction",
+      "statement": "Dealing a suit-sorted deck from King to Ace into 17 piles and gathering them in order produces the SSP stack."
+    }
+  },
+  "demos": {
+    "p01": {
+      "introBefore": "The deck is a ",
+      "introStrong": "closed loop",
+      "introAfter": ": after card 52 comes card 1 again. That is why you can cut anywhere you like: neighboring pairs never change, only where the \"beginning\" sits.",
+      "sliderLabel": "Cut so the top card is from position",
+      "bottomPrefix": "On the bottom is",
+      "nextConnector": "→ its next card is",
+      "topSuffix": ", the exact card now on top.",
+      "firstCardsLabel": "First 6 cards of the cut deck"
+    },
+    "p02": {
+      "introPart1": "For the next card, subtract ",
+      "introStrong1": "4",
+      "introPart2": " from the value and advance ",
+      "introStrong2": "1 suit",
+      "introPart3": ". If the value is ",
+      "introStrong3": "4 or less",
+      "introPart4": ", add ",
+      "introStrong4": "9",
+      "introPart5": " and advance ",
+      "introStrong5": "2 suits",
+      "introPart6": ".",
+      "indexLabel": "Value:",
+      "suitLabel": "Suit:"
+    },
+    "p03": {
+      "introBefore": "Thirteen cards later, ",
+      "introStrong": "the same value",
+      "introAfter": " reappears and the suit advances one step in the canonical order (Spades → Hearts → Clubs → Diamonds).",
+      "detailTemplate": "Same value ({rank}) and suit {fromSuit} → {toSuit}",
+      "advancesOneSuit": "(advances 1 suit)."
+    },
+    "p04": {
+      "introBefore": "Half a deck away (26 cards) is the ",
+      "introStrong": "mate card",
+      "introAfter": ": same value and same color. The twin suits are Spades ↔ Clubs (black) and Hearts ↔ Diamonds (red).",
+      "twinsTemplate": "Mates: {fromSuit} ↔ {toSuit}",
+      "twoSuitsSameColor": "(two suits apart, same color)."
+    },
+    "p05": {
+      "introPart1": "The standard reference stack places the ",
+      "introPart2": " at position 1 and ends with the ",
+      "introPart3": " at position 52. Those two cards fix the absolute coordinate frame.",
+      "position1": "Position 1",
+      "position52": "Position 52",
+      "after52": "After 52 (closing the loop)",
+      "closingNote": "Applying the next-card rule to K♦ yields 9♠ again: the loop closes with a period of 52 cards."
+    },
+    "p06": {
+      "introBefore": "The 52 cards are divided into ",
+      "introStrong": "4 kingdoms of 13",
+      "introAfter": ". A card's kingdom depends on its suit and value (Nobles, Politicians, or Scientists). Click any card to see its kingdom.",
+      "cardAriaTemplate": "Position {position}: {card}",
+      "kingdoms": {
+        "P": {
+          "name": "Kingdom of Spades",
+          "range": "Cards 1 to 13"
+        },
+        "C": {
+          "name": "Kingdom of Hearts",
+          "range": "Cards 14 to 26"
+        },
+        "T": {
+          "name": "Kingdom of Clubs",
+          "range": "Cards 27 to 39"
+        },
+        "D": {
+          "name": "Kingdom of Diamonds",
+          "range": "Cards 40 to 52"
+        }
+      },
+      "characters": {
+        "noble": "Noble",
+        "politician": "Politician",
+        "scientist": "Scientist"
+      }
+    },
+    "p07": {
+      "introBefore": "The position (1–13) a card occupies within its kingdom is its ",
+      "introStrong": "value × 3",
+      "introAfter": " modulo 13 (if the result is 0, it is position 13).",
+      "groupAria": "Value to check",
+      "resultBefore": "The {rank} occupies the ",
+      "resultAfter": " internal position in its kingdom."
+    },
+    "p08": {
+      "introBefore": "Cards of the same suit follow each other from Ace to King at a fixed distance of ",
+      "introStrong": "3 positions",
+      "introAfter": ". The only break is the jump from King to Ace, which lands in another section of the deck.",
+      "nextSameSuit": "→ next value of the same suit:",
+      "kingToAce": "→ after the King comes the Ace of the same suit:",
+      "distanceLabel": "Distance:",
+      "positionsWord": "positions",
+      "alwaysThree": "(always 3).",
+      "onlyException": "(only different jump)."
+    },
+    "p09": {
+      "introPart1": "If you assign values to the suits (Spades 1, Hearts 2, Clubs 3, Diamonds 4) and add ",
+      "introStrong1": "value + suit",
+      "introPart2": ", the result alternates between ",
+      "introStrong2": "even",
+      "introPart3": " and ",
+      "introStrong3": "odd",
+      "introPart4": " on every consecutive card.",
+      "sliderLabel": "Start at position",
+      "even": "even",
+      "odd": "odd"
+    },
+    "p10": {
+      "introPart1": "In ",
+      "introStrong": "any trio of consecutive cards",
+      "introPart2": ", three different suits always appear. A suit never repeats within a trio.",
+      "sliderLabel": "First card of the trio",
+      "suitsPrefix": "Suits: {suits} →",
+      "distinctSuitsTemplate": "{count} different suits"
+    },
+    "p11": {
+      "introPart1": "Add the values of ",
+      "introStrong1": "three consecutive cards",
+      "introPart2": " and subtract ",
+      "introStrong2": "14",
+      "introPart3": ": you get the internal position (1–13) of the first card in the trio.",
+      "sliderLabel": "First card of the trio",
+      "expectedBefore": "The internal position of {rank} is ",
+      "matches": "· matches."
+    },
+    "p12": {
+      "introPart1": "When you remove ",
+      "introStrong1": "4 specific values",
+      "introPart2": " across all four suits (16 cards in total), the remaining ",
+      "introStrong2": "36 cards",
+      "introPart3": " achieve a perfect alternating red-and-black color pattern. There are 5 valid groups (starting between 10 and Ace): click any of them to remove it and verify the alternation.",
+      "groupAria": "Groups of 4 values to remove",
+      "removeTemplate": "Remove {label}",
+      "restoreAll": "Restore all",
+      "sequenceAriaTemplate": "Sequence of {count} cards",
+      "allCardsStatus": "With all 52 cards present, adjacent cards share the same color. Choose one of the 5 groups of 4 values to remove them.",
+      "removedSummaryPart1": "Removed values ",
+      "removedSummaryPart2": " (16 cards) · ",
+      "removedSummaryPart3": " cards remain.",
+      "alternatesStrong": "The color alternates perfectly red and black",
+      "alternatesRest": " in a continuous closed loop, with no exceptions.",
+      "tetrads": {
+        "10-k": "10, J, Q, K",
+        "j-a": "J, Q, K, Ace",
+        "q-2": "Q, K, Ace, 2",
+        "k-3": "K, Ace, 2, 3",
+        "a-4": "Ace, 2, 3, 4"
+      }
+    },
+    "p13": {
+      "introBefore": "With the deck arranged by suits (Spades, Hearts, Clubs, and Diamonds, each from King to Ace), deal it one card at a time into ",
+      "introStrong": "17 piles",
+      "introAfter": " in sequence and gather them in order: the full SSP stack emerges with zero calculation.",
+      "showPilesButton": "View piles again",
+      "gatherPilesButton": "Gather the piles",
+      "resultHeading": "Result (top to bottom): piles 17 → 1",
+      "resultNoteTemplate": "This is the complete SSP stack, cut at the {card} (#13).",
+      "pileLabelTemplate": "Pile {number}"
+    }
+  }
+}

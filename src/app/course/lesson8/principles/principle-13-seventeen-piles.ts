@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { I18nService } from '../../../i18n/i18n.service';
 import { CardChip } from './card-chip';
 import { buildSeventeenPiles, SeventeenPilesResult } from './principle-helpers';
 
@@ -7,9 +8,7 @@ import { buildSeventeenPiles, SeventeenPilesResult } from './principle-helpers';
   imports: [CardChip],
   template: `
     <p class="text-sm leading-relaxed text-slate-700">
-      Con la baraja organizada por palos (Picas, Corazones, Tréboles y Diamantes, cada uno de Rey a
-      As), repártela de una en una en <strong>17 montones</strong> correlativos y recógelos en
-      orden: la ordenación SSP completa aparece sin calcular nada.
+      {{ i18n.t().lesson8.demos.p13.introBefore }}<strong>{{ i18n.t().lesson8.demos.p13.introStrong }}</strong>{{ i18n.t().lesson8.demos.p13.introAfter }}
     </p>
 
     <button
@@ -18,13 +17,13 @@ import { buildSeventeenPiles, SeventeenPilesResult } from './principle-helpers';
       [attr.aria-pressed]="gathered()"
       (click)="gathered.set(!gathered())"
     >
-      {{ gathered() ? 'Volver a ver los montones' : 'Recoger los montones' }}
+      {{ gathered() ? i18n.t().lesson8.demos.p13.showPilesButton : i18n.t().lesson8.demos.p13.gatherPilesButton }}
     </button>
 
     @if (gathered()) {
       <div class="flex flex-col gap-2" role="status" aria-live="polite">
         <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
-          Resultado (de arriba abajo): montones 17 → 1
+          {{ i18n.t().lesson8.demos.p13.resultHeading }}
         </span>
         <ol class="flex flex-wrap gap-1.5">
           @for (card of result.gathered; track card.code) {
@@ -32,7 +31,7 @@ import { buildSeventeenPiles, SeventeenPilesResult } from './principle-helpers';
           }
         </ol>
         <p class="text-[13px] text-slate-600">
-          Es la ordenación SSP completa, cortada por el Rey de Picas (#13).
+          {{ resultNote() }}
         </p>
       </div>
     } @else {
@@ -40,7 +39,7 @@ import { buildSeventeenPiles, SeventeenPilesResult } from './principle-helpers';
         @for (pile of result.piles; track $index) {
           <li class="p-2.5 rounded-lg bg-white border border-slate-200 flex flex-col gap-1.5">
             <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">
-              Montón {{ $index + 1 }}
+              {{ pileLabel($index + 1) }}
             </span>
             <div class="flex flex-wrap gap-1">
               @for (card of pile; track card.code) {
@@ -56,6 +55,17 @@ import { buildSeventeenPiles, SeventeenPilesResult } from './principle-helpers';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Principle13SeventeenPiles {
+  protected readonly i18n = inject(I18nService);
   protected readonly result: SeventeenPilesResult = buildSeventeenPiles();
   protected readonly gathered = signal<boolean>(false);
+
+  protected readonly resultNote = computed<string>(() =>
+    this.i18n.format(this.i18n.t().lesson8.demos.p13.resultNoteTemplate, {
+      card: this.i18n.cardFullNameFrom(13, 'P'),
+    }),
+  );
+
+  protected pileLabel(number: number): string {
+    return this.i18n.format(this.i18n.t().lesson8.demos.p13.pileLabelTemplate, { number });
+  }
 }

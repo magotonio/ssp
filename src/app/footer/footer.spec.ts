@@ -16,6 +16,7 @@ function clearCourseCookies(doc: Document): void {
 
 describe('Pie de página común (Footer)', () => {
   beforeEach(() => {
+    document.cookie = 'ssp_lang=es; path=/';
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     clearCourseCookies(TestBed.inject(DOCUMENT));
   });

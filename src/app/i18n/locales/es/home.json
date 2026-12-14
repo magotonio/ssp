@@ -1,0 +1,27 @@
+{
+  "subtitle": "Entrenamiento para la ordenación SSP.",
+  "description": "Aprende la ordenación SSP de manera fácil y a tu propio ritmo. Diseñada para magos, la SSP va un paso más allá de la Si Stebbins estándar: te permite localizar cualquier carta rápidamente y tener el control absoluto de la baraja sin tener que memorizar las 52 posiciones. Prepárate para realizar juegos de magia verdaderamente potentes.",
+  "startCourse": "Iniciar el Curso",
+  "continueCourse": "Continuar curso",
+  "beginCourse": "Empezar el Curso",
+  "savedProgress": "Progreso guardado:",
+  "benefitsAria": "Por qué aprender la SSP",
+  "benefits": {
+    "simpleCalculation": {
+      "title": "Cálculo sencillo, no memoria bruta",
+      "description": "Olvídate de listas interminables. La SSP se basa en una regla de cálculo muy sencilla que interiorizarás rápidamente. Aquí entrenarás la mecánica hasta que deducir la siguiente carta sea un acto reflejo."
+    },
+    "instantLocation": {
+      "title": "Localización al instante",
+      "description": "Controla la baraja al milímetro. Aprenderás a saber exactamente en qué posición está cada carta o qué carta ocupa un número determinado, dándote una libertad total en tus rutinas."
+    },
+    "highImpactMagic": {
+      "title": "Magia de alto impacto",
+      "description": "Al dominar el ciclo y conocer los atajos de la ordenación, tendrás en tus manos una herramienta devastadora. Construye milagros imposibles y rutinas que parecen requerir años de memoria prodigiosa, usando solo un principio simple."
+    }
+  },
+  "practiceTitle": "Entrenamiento paso a paso",
+  "practiceDescription": "La plataforma está diseñada para que no te abrumes. Practica por bloques: primero los saltos de valor, luego el ciclo de palos, y finalmente une ambos conceptos. Con simuladores interactivos, irás ganando velocidad y confianza sin darte cuenta.",
+  "ctaAria": "Llamado a la acción final",
+  "ctaMessage": "Coge tu baraja, pon el 9 de Picas arriba y descubre de lo que eres capaz."
+}

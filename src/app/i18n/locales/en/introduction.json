@@ -1,0 +1,147 @@
+{
+  "header": {
+    "completedPill": "Introduction completed"
+  },
+  "hero": {
+    "eyebrow": "INTRODUCTION · FOUNDATIONS",
+    "title": "Introduction to the SSP Stack",
+    "paragraph1Before": "The ",
+    "paragraph1Strong": "SSP (Si Stebbins Poderosa)",
+    "paragraph1After": " stack is a mathematical, cyclical card stack designed for card magic. Built on a hidden arithmetic principle, it arranges all 52 cards without repetition into a continuous cycle: after the last card, it loops straight back to the first.",
+    "paragraph2Before": "Unlike classic stacks where the pattern is immediately obvious, the SSP ",
+    "paragraph2Strong1": "breaks both red/black color alternation and odd/even value alternation",
+    "paragraph2Middle": ", giving the natural appearance of a shuffled deck while letting you locate any card instantly starting from the ",
+    "paragraph2After": "."
+  },
+  "circleSection": {
+    "title": "Visual construction method: the 52 slots",
+    "descriptionBefore": "Each dot on the clock represents a card, color-coded by suit. Play the dealing sequence and ",
+    "descriptionStrong": "tap or click any dot",
+    "descriptionAfter": " to see which card occupies that slot.",
+    "badge": "Interactive · 4 colors",
+    "rulesHeading": "How the deck is distributed",
+    "rules": {
+      "P": {
+        "heading": "1. Spades · Starting point",
+        "description": "Place the Ace of Spades at the top (12 o'clock) and advance clockwise counting 3 slots at a time to place 2, 3, 4… all the way to the King of Spades."
+      },
+      "C": {
+        "heading": "2. Hearts · After the 5 of Spades",
+        "description": "Place the Ace of Hearts in the slot immediately after the 5 of Spades, then continue counting 3 slots at a time for the rest of the Hearts."
+      },
+      "T": {
+        "heading": "3. Clubs · After the 5 of Hearts",
+        "description": "Place the Ace of Clubs immediately after the 5 of Hearts, advancing 3 slots at a time again until the suit is complete."
+      },
+      "D": {
+        "heading": "4. Diamonds · After the 5 of Clubs",
+        "description": "Place the Ace of Diamonds right after the 5 of Clubs and keep stepping by 3 until all remaining empty slots are filled."
+      }
+    },
+    "result": {
+      "title": "Final reading of the SSP stack",
+      "textBefore": "All 52 cards fit cleanly without a single overlap. If we take the ",
+      "textMiddle1": " as the first card and read the circle clockwise (",
+      "sequenceSample": "9S → 5H → AC → 10S…",
+      "textMiddle2": "), the ",
+      "textAfter": " closes the sequence at position 52.",
+      "highlightStart": "Highlight 1st · 9 of Spades",
+      "highlightEnd": "Highlight 52nd · King of Diamonds"
+    }
+  },
+  "properties": {
+    "sectionAria": "Properties of the SSP stack",
+    "cyclic": {
+      "title": "Mathematical and cyclical nature",
+      "description": "It is a cyclical rosary-style stack: after the last card, the first card follows seamlessly, so the deck can take unlimited straight cuts without disturbing the internal cycle."
+    },
+    "mnemonicLook": {
+      "title": "Mnemonic-deck appearance",
+      "description": "Unlike traditional Si Stebbins, it shows no obvious red/black or odd/even alternation, looking genuinely shuffled and undetectable to spectators."
+    },
+    "directLookup": {
+      "title": "Direct card location (9S to KD)",
+      "description": "By anchoring the 9 of Spades at position 1 and the King of Diamonds at position 52, you can deduce any card's position with simple rules and minimal memorization."
+    }
+  },
+  "closing": {
+    "eyebrow": "NEXT STEP · PREPARING FOR LESSON 1",
+    "title": "From the clock diagram to your hands",
+    "textBefore": "This 52-slot circular layout is a visual way to understand where the SSP structure comes from—dealing it out on a close-up pad would require a huge table. In ",
+    "textStrong1": "Lesson 1",
+    "textMiddle": " you will learn a simple, direct technique to ",
+    "textStrong2": "assemble the stack right in your hands",
+    "textAfter": ".",
+    "completeButton": "Complete Introduction",
+    "completedButton": "Introduction completed",
+    "goToLesson1": "Go to Lesson 1",
+    "backToHome": "Back to home",
+    "completedNote": "Your progress has been saved in this browser. Continue to Lesson 1 to assemble your physical deck."
+  },
+  "circle": {
+    "legendAria": "Suit color legend and quick jump",
+    "legendPillAria": "Show deal up to {suit} ({color})",
+    "svgAria": "Interactive 52-slot circle of the SSP stack. Click or use arrow keys on a dot to see which card it holds.",
+    "landmarkStartSlot": "12 o'clock · Start (AS)",
+    "landmarkFirstSsp": "← 1st SSP · 9 of Spades",
+    "landmarkLastSsp": "52nd · KD (end)",
+    "slotAriaPlaced": "Clock slot {slot}: {card} ({code}), {color} dot, position {position} in the SSP stack",
+    "slotAriaEmpty": "Clock slot {slot}: empty",
+    "prevSlotAria": "Inspect previous slot (counterclockwise)",
+    "prevSlotTitle": "Previous slot",
+    "nextSlotAria": "Inspect next slot (clockwise)",
+    "nextSlotTitle": "Next clockwise",
+    "prevSlotShortAria": "Inspect previous slot",
+    "nextSlotShortAria": "Inspect next slot",
+    "positionLabel": "Position {position} in SSP",
+    "startTag": " · Start",
+    "endTag": " · End",
+    "emptyBadge": "Empty",
+    "emptySlotTitle": "Slot {slot} empty",
+    "emptySlotDetail": "No card has been dealt to this slot yet ({current}/{total}).",
+    "idleBadge": "0 / {total} cards",
+    "idleTitle": "52-dot clock",
+    "idleDetail": "Start the animation or tap any dot to explore it.",
+    "cardsProgress": "{current} / {total} cards",
+    "rules": {
+      "initialSlot": "Starting slot at the top (12 o'clock)",
+      "afterFive": "Immediately after the 5 of {suit}",
+      "stepThree": "Counting 3 slots from the {card}"
+    },
+    "stage": {
+      "manualPlacedTitle": "{card} ({code}) · Position {position} in SSP",
+      "manualPlacedDetail": "{rule}. {color} dot at clock slot {slot}.",
+      "manualEmptyTitle": "Clock slot {slot} · Empty",
+      "manualEmptyDetail": "{current} of {total} cards have been dealt so far. Advance the animation to complete the circle.",
+      "idleTitle": "52 slots arranged like a clock",
+      "idleDetail": "Press \"Play\" or \"+1 card\" to place the Ace of Spades at the top (12 o'clock) and watch all 4 suits fill in 3 slots at a time.",
+      "phaseTitle": "Phase {phase} · Dealing {suit} ({placed}/13)",
+      "phaseCardDetail": "{card}: {rule}.",
+      "phaseFallbackP": "Starts at 12 o'clock and advances 3 slots at a time.",
+      "phaseFallbackC": "The Ace of Hearts goes right after the 5 of Spades.",
+      "phaseFallbackT": "The Ace of Clubs goes right after the 5 of Hearts.",
+      "phaseFallbackD": "The Ace of Diamonds goes right after the 5 of Clubs.",
+      "completeTitle": "Circle complete! All 52 cards fit without overlap",
+      "completeDetail": "Setting the 9 of Spades as position 1 and reading clockwise walks through the entire SSP stack up to the King of Diamonds (position 52). Tap any dot to inspect its card."
+    },
+    "controls": {
+      "stepBackAria": "Step back one card",
+      "stepBack": "-1 card",
+      "pause": "Pause",
+      "replay": "Replay",
+      "resume": "Resume",
+      "play": "Play",
+      "stepForwardAria": "Step forward one card",
+      "stepForward": "+1 card",
+      "clear": "Clear",
+      "showAll": "Show all 52 cards",
+      "speedAria": "Animation speed",
+      "speedLabel": "Speed:",
+      "speeds": {
+        "slow": "Slow",
+        "normal": "Normal",
+        "fast": "Fast"
+      }
+    }
+  }
+}

@@ -1,6 +1,10 @@
 <div class="flex flex-col gap-4.5 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200">
   <!-- Selector de modo de práctica -->
-  <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Modo de práctica de palos">
+  <div
+    class="flex flex-wrap items-center gap-2"
+    role="group"
+    [attr.aria-label]="i18n.t().lesson3.trainer.modeGroupAria"
+  >
     <button
       type="button"
       class="mode-tab-btn"
@@ -9,7 +13,7 @@
       data-testid="mode-next"
       (click)="setMode('next')"
     >
-      Siguiente palo (+1)
+      {{ i18n.t().lesson3.trainer.modeNext }}
     </button>
     <button
       type="button"
@@ -19,7 +23,7 @@
       data-testid="mode-points"
       (click)="setMode('points')"
     >
-      Por nº de puntas (1–4)
+      {{ i18n.t().lesson3.trainer.modePoints }}
     </button>
     <button
       type="button"
@@ -29,26 +33,29 @@
       data-testid="mode-steps"
       (click)="setMode('steps')"
     >
-      Salto +1 o +2 palos
+      {{ i18n.t().lesson3.trainer.modeSteps }}
     </button>
   </div>
 
   <!-- Barra de contadores y botón de reseteo -->
   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3.5 border-b border-slate-200">
-    <div class="flex flex-wrap items-center gap-2.5" aria-label="Marcador del entrenador de palos">
+    <div
+      class="flex flex-wrap items-center gap-2.5"
+      [attr.aria-label]="i18n.t().lesson3.trainer.scoreboardAria"
+    >
       <div class="score-pill score-pill-hits" data-testid="suit-trainer-hits">
-        <span class="score-label">Aciertos</span>
+        <span class="score-label">{{ i18n.t().lesson3.trainer.hits }}</span>
         <strong class="score-value">{{ hits() }}</strong>
       </div>
 
       <div class="score-pill score-pill-misses" data-testid="suit-trainer-misses">
-        <span class="score-label">Fallos</span>
+        <span class="score-label">{{ i18n.t().lesson3.trainer.misses }}</span>
         <strong class="score-value">{{ misses() }}</strong>
       </div>
 
       @if (accuracyPercent() !== null) {
         <div class="score-pill score-pill-neutral">
-          <span class="score-label">Precisión</span>
+          <span class="score-label">{{ i18n.t().lesson3.trainer.accuracy }}</span>
           <strong class="score-value">{{ accuracyPercent() }}%</strong>
         </div>
       }
@@ -61,7 +68,7 @@
       (click)="resetCounters()"
     >
       <app-icon name="reset" />
-      <span>Resetear contador</span>
+      <span>{{ i18n.t().lesson3.trainer.resetCounter }}</span>
     </button>
   </div>
 
@@ -71,12 +78,12 @@
     <div class="flex flex-col items-center justify-center gap-2.5 p-4 sm:p-5 rounded-[11px] bg-white border border-slate-200">
       @if (mode() === 'points') {
         <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
-          Posición / puntas
+          {{ i18n.t().lesson3.trainer.pointsLabel }}
         </span>
         <div
           class="prompt-card"
           data-testid="suit-trainer-prompt"
-          [attr.aria-label]="'Palo número ' + prompt().targetOrder + ': ' + pointDescription()"
+          [attr.aria-label]="pointsPromptAria()"
         >
           <span class="prompt-number-main">{{ prompt().targetOrder }}</span>
         </div>
@@ -85,13 +92,13 @@
         </span>
       } @else {
         <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
-          Palo actual
+          {{ i18n.t().lesson3.trainer.currentSuitLabel }}
         </span>
         <div
           class="prompt-card"
           data-testid="suit-trainer-prompt"
           [style.color]="promptOption().inkHex"
-          [attr.aria-label]="'Palo actual: ' + promptOption().displayLabel"
+          [attr.aria-label]="currentSuitPromptAria()"
         >
           <span class="prompt-suit-corner prompt-suit-corner-top" aria-hidden="true">
             <app-suit-icon [suit]="promptOption().code" />
@@ -115,7 +122,7 @@
               [class.bg-[#fdf0e5]]="prompt().step === 2"
               [class.text-[#9c4c1f]]="prompt().step === 2"
             >
-              Avanza +{{ prompt().step }} {{ prompt().step === 1 ? 'palo' : 'palos (gemelo)' }}
+              {{ prompt().step === 1 ? i18n.t().lesson3.trainer.stepBadgeOne : i18n.t().lesson3.trainer.stepBadgeTwo }}
             </span>
           }
         </div>
@@ -127,24 +134,24 @@
       <div class="flex flex-col gap-1">
         @if (mode() === 'points') {
           <h3 class="text-[15.5px] text-slate-900">
-            ¿Qué palo ocupa el lugar <strong class="text-slate-950">{{ prompt().targetOrder }}</strong> ({{ pointDescription() }})?
+            {{ i18n.t().lesson3.trainer.questionPointsBefore }}<strong class="text-slate-950">{{ prompt().targetOrder }}</strong>{{ questionPointsAfter() }}
           </h3>
           <p class="text-[13px] text-slate-600">
-            Elige el palo cuya forma tiene exactamente {{ prompt().targetOrder }} {{ prompt().targetOrder === 1 ? 'punta' : 'puntas o sobresalientes' }}:
+            {{ instructionPoints() }}
           </p>
         } @else if (mode() === 'steps' && prompt().step === 2) {
           <h3 class="text-[15.5px] text-slate-900">
-            Si avanzas <strong class="text-[#9c4c1f]">+2 palos</strong> desde <strong class="text-slate-950">{{ promptOption().displayLabel }}</strong>, ¿a cuál llegas?
+            {{ i18n.t().lesson3.trainer.questionStepsTwoBefore }}<strong class="text-[#9c4c1f]">{{ i18n.t().lesson3.trainer.questionStepsTwoStrong }}</strong>{{ i18n.t().lesson3.trainer.questionStepsTwoMid }}<strong class="text-slate-950">{{ promptOption().displayLabel }}</strong>{{ i18n.t().lesson3.trainer.questionStepsTwoAfter }}
           </h3>
           <p class="text-[13px] text-slate-600">
-            Recuerda: un salto de 2 posiciones te lleva siempre al palo gemelo del mismo color.
+            {{ i18n.t().lesson3.trainer.instructionStepsTwo }}
           </p>
         } @else {
           <h3 class="text-[15.5px] text-slate-900">
-            ¿Qué palo sigue inmediatamente después de <strong class="text-slate-950">{{ promptOption().displayLabel }}</strong>?
+            {{ i18n.t().lesson3.trainer.questionNextBefore }}<strong class="text-slate-950">{{ promptOption().displayLabel }}</strong>{{ i18n.t().lesson3.trainer.questionNextAfter }}
           </h3>
           <p class="text-[13px] text-slate-600">
-            Pulsa el siguiente palo en la rueda canónica SSP:
+            {{ i18n.t().lesson3.trainer.instructionNext }}
           </p>
         }
       </div>
@@ -152,15 +159,15 @@
       <div
         class="suit-choices-grid"
         role="group"
-        aria-label="Palos disponibles para responder"
+        [attr.aria-label]="i18n.t().lesson3.trainer.choicesAria"
       >
-        @for (opt of options; track opt.code) {
+        @for (opt of options(); track opt.code) {
           <button
             type="button"
             class="suit-choice-btn"
             [class.suit-choice-btn-wrong]="isFailedOption(opt.code)"
             [attr.data-suit]="opt.code"
-            [attr.aria-label]="'Elegir ' + opt.displayLabel"
+            [attr.aria-label]="chooseAriaLabel(opt)"
             (click)="selectAnswer(opt.code)"
           >
             <span class="suit-choice-icon" [style.color]="opt.inkHex">
@@ -186,7 +193,7 @@
           </div>
         } @else {
           <p class="text-[13px] text-slate-600">
-            Apóyate en las puntas (<strong>1 → 2 → 3 → 4</strong>) o en la palabra clave <strong>PI-CO-TRI-DIA</strong>.
+            {{ i18n.t().lesson3.trainer.idleHintBefore }}<strong>1 → 2 → 3 → 4</strong>{{ i18n.t().lesson3.trainer.idleHintMid }}<strong>{{ i18n.t().lesson3.trainer.idleHintKeyword }}</strong>{{ i18n.t().lesson3.trainer.idleHintAfter }}
           </p>
         }
       </div>

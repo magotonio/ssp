@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { I18nService } from '../../i18n/i18n.service';
 import { Icon } from '../../icon';
 import { getNextSuit, SUIT_BY_CODE, SUIT_CYCLE, SuitCode, SuitMeta } from '../../ssp/ssp-stack';
 import { SuitIcon } from '../../ssp/suit-icon';
@@ -22,52 +23,41 @@ export interface SuitChoiceOption {
   readonly meta: SuitMeta;
   readonly displayLabel: string;
   readonly inkHex: string;
-  readonly pointsHint: string;
 }
 
-export const SUIT_CHOICE_OPTIONS: readonly SuitChoiceOption[] = [
-  {
-    code: 'P',
-    meta: SUIT_BY_CODE['P'],
-    displayLabel: 'Picas',
-    inkHex: '#18181b',
-    pointsHint: '1 punta',
-  },
-  {
-    code: 'C',
-    meta: SUIT_BY_CODE['C'],
-    displayLabel: 'Corazones',
-    inkHex: '#e11d48',
-    pointsHint: '2 sobresalientes',
-  },
-  {
-    code: 'T',
-    meta: SUIT_BY_CODE['T'],
-    displayLabel: 'Tréboles',
-    inkHex: '#18181b',
-    pointsHint: '3 sobresalientes',
-  },
-  {
-    code: 'D',
-    meta: SUIT_BY_CODE['D'],
-    displayLabel: 'Diamantes (Rombos)',
-    inkHex: '#e11d48',
-    pointsHint: '4 puntas',
-  },
-] as const;
+type SuitAttempt =
+  | {
+      readonly kind: 'hit';
+      readonly mode: SuitTrainerMode;
+      readonly prompt: SuitTrainerPrompt;
+      readonly expected: SuitCode;
+    }
+  | {
+      readonly kind: 'miss';
+      readonly mode: SuitTrainerMode;
+      readonly prompt: SuitTrainerPrompt;
+      readonly selected: SuitCode;
+    };
+
+const SUIT_INK_BY_CODE: Readonly<Record<SuitCode, string>> = {
+  P: '#18181b',
+  C: '#e11d48',
+  T: '#18181b',
+  D: '#e11d48',
+};
+
+export const SUIT_CHOICE_OPTIONS: readonly SuitChoiceOption[] = SUIT_CYCLE.map((code) => ({
+  code,
+  meta: SUIT_BY_CODE[code],
+  displayLabel: code === 'D' ? 'Diamantes / Rombos' : SUIT_BY_CODE[code].pluralName,
+  inkHex: SUIT_INK_BY_CODE[code],
+}));
 
 const SUIT_BY_POINT_COUNT: Readonly<Record<1 | 2 | 3 | 4, SuitCode>> = {
   1: 'P',
   2: 'C',
   3: 'T',
   4: 'D',
-};
-
-const POINT_COUNT_LABEL: Readonly<Record<1 | 2 | 3 | 4, string>> = {
-  1: '1 punta aguda',
-  2: '2 sobresalientes (curvas)',
-  3: '3 sobresalientes (hojas)',
-  4: '4 puntas (esquinas)',
 };
 
 function pickRandomPrompt(mode: SuitTrainerMode, previous?: SuitTrainerPrompt): SuitTrainerPrompt {
@@ -116,24 +106,62 @@ function pickRandomPrompt(mode: SuitTrainerMode, previous?: SuitTrainerPrompt): 
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SuitOrderTrainer {
-  protected readonly options = SUIT_CHOICE_OPTIONS;
+  protected readonly i18n = inject(I18nService);
 
   readonly mode = signal<SuitTrainerMode>('next');
   readonly prompt = signal<SuitTrainerPrompt>(pickRandomPrompt('next'));
   readonly hits = signal<number>(0);
   readonly misses = signal<number>(0);
   readonly failedSuits = signal<readonly SuitCode[]>([]);
-  readonly feedback = signal<SuitTrainerFeedback | null>(null);
+  private readonly lastAttempt = signal<SuitAttempt | null>(null);
 
-  protected readonly promptOption = computed<SuitChoiceOption>(
-    () =>
-      SUIT_CHOICE_OPTIONS.find((item) => item.code === this.prompt().suit) ??
-      SUIT_CHOICE_OPTIONS[0],
+  protected readonly options = computed<readonly SuitChoiceOption[]>(() => {
+    const labels = this.i18n.t().lesson3.trainer.suitLabels;
+    return SUIT_CYCLE.map((code) => ({
+      code,
+      meta: SUIT_BY_CODE[code],
+      displayLabel: labels[code],
+      inkHex: SUIT_INK_BY_CODE[code],
+    }));
+  });
+
+  protected readonly promptOption = computed<SuitChoiceOption>(() => {
+    const list = this.options();
+    return list.find((item) => item.code === this.prompt().suit) ?? list[0];
+  });
+
+  protected readonly pointDescription = computed<string>(() => {
+    const order = String(this.prompt().targetOrder) as '1' | '2' | '3' | '4';
+    return this.i18n.t().lesson3.trainer.pointDescriptions[order];
+  });
+
+  protected readonly pointsPromptAria = computed<string>(() =>
+    this.i18n.format(this.i18n.t().lesson3.trainer.pointsAria, {
+      order: this.prompt().targetOrder,
+      description: this.pointDescription(),
+    }),
   );
 
-  protected readonly pointDescription = computed<string>(
-    () => POINT_COUNT_LABEL[this.prompt().targetOrder],
+  protected readonly currentSuitPromptAria = computed<string>(() =>
+    this.i18n.format(this.i18n.t().lesson3.trainer.currentSuitAria, {
+      name: this.promptOption().displayLabel,
+    }),
   );
+
+  protected readonly questionPointsAfter = computed<string>(() =>
+    this.i18n.format(this.i18n.t().lesson3.trainer.questionPointsAfter, {
+      description: this.pointDescription(),
+    }),
+  );
+
+  protected readonly instructionPoints = computed<string>(() => {
+    const t = this.i18n.t().lesson3.trainer;
+    const order = this.prompt().targetOrder;
+    if (order === 1) {
+      return t.instructionPointsOne;
+    }
+    return this.i18n.format(t.instructionPointsMany, { order });
+  });
 
   protected readonly totalAttempts = computed<number>(() => this.hits() + this.misses());
 
@@ -153,13 +181,84 @@ export class SuitOrderTrainer {
     return getNextSuit(current.suit, current.step);
   });
 
+  readonly feedback = computed<SuitTrainerFeedback | null>(() => {
+    const attempt = this.lastAttempt();
+    if (!attempt) {
+      return null;
+    }
+
+    const t = this.i18n.t().lesson3.trainer;
+    const orderKey = String(attempt.prompt.targetOrder) as '1' | '2' | '3' | '4';
+    const description = t.pointDescriptions[orderKey];
+
+    if (attempt.kind === 'hit') {
+      const expectedName = this.i18n.suitName(attempt.expected);
+
+      if (attempt.mode === 'points') {
+        return {
+          kind: 'hit',
+          heading: this.i18n.format(t.hitPointsHeading, {
+            order: attempt.prompt.targetOrder,
+            suit: expectedName,
+          }),
+          detail: this.i18n.format(t.hitPointsDetail, { description }),
+        };
+      }
+
+      const fromName = this.i18n.suitName(attempt.prompt.suit);
+      if (attempt.prompt.step === 2) {
+        return {
+          kind: 'hit',
+          heading: this.i18n.format(t.hitStepTwoHeading, {
+            from: fromName,
+            to: expectedName,
+          }),
+          detail: t.hitStepTwoDetail,
+        };
+      }
+
+      return {
+        kind: 'hit',
+        heading: this.i18n.format(t.hitNextHeading, {
+          from: fromName,
+          to: expectedName,
+        }),
+        detail: t.hitNextDetail,
+      };
+    }
+
+    const selectedName = this.i18n.suitName(attempt.selected);
+    let detail: string;
+    if (attempt.mode === 'points') {
+      detail = this.i18n.format(t.missHintPoints, { description });
+    } else if (attempt.prompt.step === 2) {
+      detail = this.i18n.format(t.missHintStepTwo, {
+        from: this.i18n.suitName(attempt.prompt.suit),
+      });
+    } else {
+      const fromMeta = SUIT_BY_CODE[attempt.prompt.suit];
+      const nextOrder = (fromMeta.order % 4) + 1;
+      detail = this.i18n.format(t.missHintNext, {
+        from: this.i18n.suitName(attempt.prompt.suit),
+        order: fromMeta.order,
+        nextOrder,
+      });
+    }
+
+    return {
+      kind: 'miss',
+      heading: this.i18n.format(t.missHeading, { selected: selectedName }),
+      detail,
+    };
+  });
+
   setMode(newMode: SuitTrainerMode): void {
     if (this.mode() === newMode) {
       return;
     }
     this.mode.set(newMode);
     this.failedSuits.set([]);
-    this.feedback.set(null);
+    this.lastAttempt.set(null);
     this.prompt.set(pickRandomPrompt(newMode));
   }
 
@@ -167,35 +266,16 @@ export class SuitOrderTrainer {
     const currentMode = this.mode();
     const currentPrompt = this.prompt();
     const expected = this.expectedSuit();
-    const selectedMeta = SUIT_BY_CODE[selectedSuit];
-    const expectedMeta = SUIT_BY_CODE[expected];
 
     if (selectedSuit === expected) {
       this.hits.update((count) => count + 1);
       this.failedSuits.set([]);
-
-      if (currentMode === 'points') {
-        this.feedback.set({
-          kind: 'hit',
-          heading: `¡Acierto! El palo nº ${currentPrompt.targetOrder} es ${expectedMeta.pluralName}.`,
-          detail: `Tiene ${POINT_COUNT_LABEL[currentPrompt.targetOrder]} en la secuencia PI-CO-TRI-DIA.`,
-        });
-      } else if (currentPrompt.step === 2) {
-        const fromMeta = SUIT_BY_CODE[currentPrompt.suit];
-        this.feedback.set({
-          kind: 'hit',
-          heading: `¡Acierto! Avanzando 2 palos desde ${fromMeta.pluralName} llegas a ${expectedMeta.pluralName}.`,
-          detail: 'Al avanzar 2 posiciones saltas al palo gemelo del mismo color.',
-        });
-      } else {
-        const fromMeta = SUIT_BY_CODE[currentPrompt.suit];
-        this.feedback.set({
-          kind: 'hit',
-          heading: `¡Acierto! Después de ${fromMeta.pluralName} sigue ${expectedMeta.pluralName}.`,
-          detail: `Ciclo: Picas (1) → Corazones (2) → Tréboles (3) → Diamantes (4) → Picas.`,
-        });
-      }
-
+      this.lastAttempt.set({
+        kind: 'hit',
+        mode: currentMode,
+        prompt: currentPrompt,
+        expected,
+      });
       this.prompt.set(pickRandomPrompt(currentMode, currentPrompt));
       return;
     }
@@ -204,23 +284,11 @@ export class SuitOrderTrainer {
     this.failedSuits.update((prev) =>
       prev.includes(selectedSuit) ? prev : [...prev, selectedSuit],
     );
-
-    let hint: string;
-    if (currentMode === 'points') {
-      hint = `Pista: busca la figura con ${POINT_COUNT_LABEL[currentPrompt.targetOrder]} (PI-CO-TRI-DIA).`;
-    } else if (currentPrompt.step === 2) {
-      const fromMeta = SUIT_BY_CODE[currentPrompt.suit];
-      hint = `Pista: al sumar +2 desde ${fromMeta.pluralName} debes ir al otro palo de su mismo color.`;
-    } else {
-      const fromMeta = SUIT_BY_CODE[currentPrompt.suit];
-      const nextOrder = (fromMeta.order % 4) + 1;
-      hint = `Pista: ${fromMeta.pluralName} es el palo ${fromMeta.order}; el siguiente es el palo ${nextOrder} en PI-CO-TRI-DIA.`;
-    }
-
-    this.feedback.set({
+    this.lastAttempt.set({
       kind: 'miss',
-      heading: `¡Fallo! ${selectedMeta.pluralName} no es la respuesta correcta. Prueba de nuevo.`,
-      detail: hint,
+      mode: currentMode,
+      prompt: currentPrompt,
+      selected: selectedSuit,
     });
   }
 
@@ -228,18 +296,24 @@ export class SuitOrderTrainer {
     this.hits.set(0);
     this.misses.set(0);
     this.failedSuits.set([]);
-    this.feedback.set(null);
+    this.lastAttempt.set(null);
   }
 
   setPromptForTesting(mode: SuitTrainerMode, prompt: SuitTrainerPrompt): void {
     this.mode.set(mode);
     this.prompt.set(prompt);
     this.failedSuits.set([]);
-    this.feedback.set(null);
+    this.lastAttempt.set(null);
   }
 
   protected isFailedOption(code: SuitCode): boolean {
     return this.failedSuits().includes(code);
+  }
+
+  protected chooseAriaLabel(opt: SuitChoiceOption): string {
+    return this.i18n.format(this.i18n.t().lesson3.trainer.chooseAria, {
+      name: opt.displayLabel,
+    });
   }
 }
 

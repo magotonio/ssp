@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { I18nService } from '../../i18n/i18n.service';
+import { LanguageSwitcher } from '../../i18n/language-switcher';
 import { Icon } from '../../icon';
 import { DECK_SIZE, SSP_STACK, SspCard, SuitCode } from '../../ssp/ssp-stack';
 import { SuitIcon } from '../../ssp/suit-icon';
@@ -25,12 +27,14 @@ export function isRedSuit(suit: SuitCode): boolean {
 
 @Component({
   selector: 'app-shuffled-deck',
-  imports: [RouterLink, Icon, SuitIcon],
+  imports: [RouterLink, Icon, SuitIcon, LanguageSwitcher],
   templateUrl: './shuffled-deck.html',
   styleUrl: './shuffled-deck.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShuffledDeck {
+  protected readonly i18n = inject(I18nService);
+
   protected readonly deckSize = DECK_SIZE;
   protected readonly deck = signal<readonly SspCard[]>(shuffleDeck(SSP_STACK));
   protected readonly currentIndex = signal(0);
@@ -52,16 +56,28 @@ export class ShuffledDeck {
     Math.round((this.currentIndex() / DECK_SIZE) * 100),
   );
 
+  protected readonly completedStatusText = computed(() =>
+    this.i18n.format(this.i18n.t().tools.shuffledDeck.completedStatus, { total: DECK_SIZE }),
+  );
+
+  protected readonly completionDescriptionText = computed(() =>
+    this.i18n.format(this.i18n.t().tools.shuffledDeck.completionText, { total: DECK_SIZE }),
+  );
+
   protected readonly cardAriaLabel = computed(() => {
     const card = this.currentCard();
     if (!card) {
       return '';
     }
     const position = this.currentIndex() + 1;
-    if (position === DECK_SIZE) {
-      return `${card.fullName}. Última carta (${position} de ${DECK_SIZE}). Pulsa para finalizar la baraja.`;
-    }
-    return `${card.fullName}. Carta ${position} de ${DECK_SIZE}. Pulsa para mostrar la siguiente carta.`;
+    const cardName = this.i18n.cardFullName(card);
+    const strings = this.i18n.t().tools.shuffledDeck;
+    const template = position === DECK_SIZE ? strings.lastCardAria : strings.nextCardAria;
+    return this.i18n.format(template, {
+      card: cardName,
+      position,
+      total: DECK_SIZE,
+    });
   });
 
   protected isRed(suit: SuitCode): boolean {

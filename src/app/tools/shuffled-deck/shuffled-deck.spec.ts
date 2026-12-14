@@ -8,6 +8,7 @@ import { isRedSuit, ShuffledDeck, shuffleDeck } from './shuffled-deck';
 
 describe('Herramienta Baraja mezclada', () => {
   beforeEach(() => {
+    document.cookie = 'ssp_lang=es; path=/';
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
   });
 

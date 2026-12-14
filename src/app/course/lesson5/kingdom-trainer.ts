@@ -6,6 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { I18nService } from '../../i18n/i18n.service';
 import { Icon } from '../../icon';
 import {
   CardValue,
@@ -61,6 +62,18 @@ export interface KingdomTrainerFeedback {
   readonly heading: string;
   readonly detail: string;
 }
+
+type KingdomFeedbackState =
+  | {
+      readonly kind: 'hit';
+      readonly cycleCompleted: boolean;
+      readonly promptCard: SspCard;
+    }
+  | {
+      readonly kind: 'miss';
+      readonly promptCard: SspCard;
+      readonly chosenSuit: SuitCode;
+    };
 
 export const KINGDOMS: readonly KingdomMeta[] = [
   {
@@ -225,7 +238,91 @@ export function describeKingdomClassification(card: SspCard): KingdomClassificat
   };
 }
 
-const averageSecondsFormatter = new Intl.NumberFormat('es-ES', {
+export interface LocalizedKingdomClassification {
+  readonly characterId: KingdomCharacterId;
+  readonly characterSingular: string;
+  readonly characterMotto: string;
+  readonly badgeBg: string;
+  readonly badgeText: string;
+  readonly kingdomSuit: SuitCode;
+  readonly kingdomName: string;
+  readonly kingdomRangeLower: string;
+  readonly explanation: string;
+  readonly hintOnMiss: string;
+}
+
+export function describeLocalizedKingdomClassification(
+  card: SspCard,
+  i18n: I18nService,
+): LocalizedKingdomClassification {
+  const character = getCardCharacter(card.value);
+  const kingdom = getCardKingdom(card);
+  const t5 = i18n.t().lesson5;
+  const localizedKingdom = t5.kingdoms[kingdom.suit];
+  const localizedCharacter = t5.characters[character.id];
+  const insp = t5.inspector;
+
+  let explanation: string;
+  let hintOnMiss: string;
+
+  if (character.id === 'noble') {
+    explanation = i18n.format(insp.explanationNoble, {
+      rank: card.rank,
+      kingdom: localizedKingdom.name,
+      start: kingdom.startPosition,
+      end: kingdom.endPosition,
+    });
+    hintOnMiss = i18n.format(insp.hintNoble, {
+      valueName: i18n.rankName(card.value),
+    });
+  } else if (character.id === 'politician') {
+    const colorWord = card.suit === 'P' || card.suit === 'T' ? insp.colorBlack : insp.colorRed;
+    explanation = i18n.format(insp.explanationPolitician, {
+      rank: card.rank,
+      color: colorWord,
+      kingdom: localizedKingdom.name,
+      start: kingdom.startPosition,
+      end: kingdom.endPosition,
+    });
+    hintOnMiss = i18n.format(insp.hintPolitician, {
+      valueName: i18n.rankName(card.value),
+      color: colorWord,
+    });
+  } else {
+    const cardSuitPlural = i18n.suitName(card.suit);
+    explanation = i18n.format(insp.explanationScientist, {
+      rank: card.rank,
+      suit: cardSuitPlural,
+      kingdom: localizedKingdom.name,
+      start: kingdom.startPosition,
+      end: kingdom.endPosition,
+    });
+    hintOnMiss = i18n.format(insp.hintScientist, {
+      rank: card.rank,
+      suit: cardSuitPlural,
+    });
+  }
+
+  return {
+    characterId: character.id,
+    characterSingular: localizedCharacter.singular,
+    characterMotto: localizedCharacter.motto,
+    badgeBg: character.badgeBg,
+    badgeText: character.badgeText,
+    kingdomSuit: kingdom.suit,
+    kingdomName: localizedKingdom.name,
+    kingdomRangeLower: localizedKingdom.rangeLower,
+    explanation,
+    hintOnMiss,
+  };
+}
+
+const averageSecondsFormatterEs = new Intl.NumberFormat('es-ES', {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+
+const averageSecondsFormatterEn = new Intl.NumberFormat('en-US', {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
@@ -239,6 +336,7 @@ const averageSecondsFormatter = new Intl.NumberFormat('es-ES', {
 })
 export class KingdomTrainer {
   private readonly destroyRef = inject(DestroyRef);
+  protected readonly i18n = inject(I18nService);
 
   protected readonly deckSize = DECK_SIZE;
   protected readonly kingdoms = KINGDOMS;
@@ -248,9 +346,45 @@ export class KingdomTrainer {
   readonly isCycleCompleted = signal<boolean>(false);
   readonly hits = signal<number>(0);
   readonly misses = signal<number>(0);
-  readonly feedback = signal<KingdomTrainerFeedback | null>(null);
   readonly elapsedMs = signal<number>(0);
   readonly isTimerRunning = signal<boolean>(false);
+
+  private readonly feedbackState = signal<KingdomFeedbackState | null>(null);
+
+  readonly feedback = computed<KingdomTrainerFeedback | null>(() => {
+    const state = this.feedbackState();
+    if (state === null) {
+      return null;
+    }
+
+    const t5 = this.i18n.t().lesson5;
+    const fb = t5.trainer.feedback;
+    const detail = describeLocalizedKingdomClassification(state.promptCard, this.i18n);
+    const cardName = this.i18n.cardFullName(state.promptCard);
+
+    if (state.kind === 'hit') {
+      const headingTemplate = state.cycleCompleted ? fb.hitCompletedHeading : fb.hitHeading;
+      return {
+        kind: 'hit',
+        heading: this.i18n.format(headingTemplate, {
+          card: cardName,
+          kingdom: detail.kingdomName,
+          range: detail.kingdomRangeLower,
+        }),
+        detail: detail.explanation,
+      };
+    }
+
+    const chosenKingdomName = t5.kingdoms[state.chosenSuit].name;
+    return {
+      kind: 'miss',
+      heading: this.i18n.format(fb.missHeading, {
+        card: cardName,
+        chosenKingdom: chosenKingdomName,
+      }),
+      detail: detail.hintOnMiss,
+    };
+  });
 
   private intervalId: ReturnType<typeof setInterval> | null = null;
   private runStartedAtMs = 0;
@@ -278,7 +412,9 @@ export class KingdomTrainer {
 
   protected readonly averageSecondsPerCard = computed<string>(() => {
     const seconds = this.elapsedMs() / 1000 / DECK_SIZE;
-    return averageSecondsFormatter.format(seconds);
+    const formatter =
+      this.i18n.language() === 'en' ? averageSecondsFormatterEn : averageSecondsFormatterEs;
+    return formatter.format(seconds);
   });
 
   protected readonly totalAttempts = computed<number>(() => this.hits() + this.misses());
@@ -337,36 +473,35 @@ export class KingdomTrainer {
     }
 
     const promptCard = this.currentCard();
-    const detail = describeKingdomClassification(promptCard);
-    const chosenKingdom = KINGDOM_BY_SUIT[chosenSuit];
+    const expectedSuit = getCardKingdomSuit(promptCard);
 
-    if (chosenSuit === detail.kingdom.suit) {
+    if (chosenSuit === expectedSuit) {
       this.hits.update((count) => count + 1);
 
       if (this.currentIndex() >= this.deck().length - 1) {
         this.pauseTimer();
         this.isCycleCompleted.set(true);
-        this.feedback.set({
+        this.feedbackState.set({
           kind: 'hit',
-          heading: `¡Ciclo completo superado! Último acierto: ${promptCard.fullName} → ${detail.kingdom.name} (${detail.kingdom.rangeLabel.toLowerCase()}).`,
-          detail: detail.explanation,
+          cycleCompleted: true,
+          promptCard,
         });
       } else {
         this.currentIndex.update((idx) => idx + 1);
-        this.feedback.set({
+        this.feedbackState.set({
           kind: 'hit',
-          heading: `¡Acierto! El ${promptCard.fullName} está en el ${detail.kingdom.name} (${detail.kingdom.rangeLabel.toLowerCase()}).`,
-          detail: detail.explanation,
+          cycleCompleted: false,
+          promptCard,
         });
       }
       return;
     }
 
     this.misses.update((count) => count + 1);
-    this.feedback.set({
+    this.feedbackState.set({
       kind: 'miss',
-      heading: `¡Fallo! El ${promptCard.fullName} no pertenece al ${chosenKingdom.name}. Inténtalo de nuevo.`,
-      detail: detail.hintOnMiss,
+      promptCard,
+      chosenSuit,
     });
   }
 
@@ -381,7 +516,7 @@ export class KingdomTrainer {
     this.isCycleCompleted.set(false);
     this.hits.set(0);
     this.misses.set(0);
-    this.feedback.set(null);
+    this.feedbackState.set(null);
   }
 
   setDeckForTesting(cards: readonly SspCard[], initialElapsedMs = 0): void {
@@ -395,7 +530,7 @@ export class KingdomTrainer {
     this.isCycleCompleted.set(false);
     this.hits.set(0);
     this.misses.set(0);
-    this.feedback.set(null);
+    this.feedbackState.set(null);
   }
 
   private clearTimerInterval(): void {
@@ -405,4 +540,3 @@ export class KingdomTrainer {
     }
   }
 }
-

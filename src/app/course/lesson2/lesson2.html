@@ -1,4 +1,4 @@
-<a href="#contenido-leccion-2" class="skip-link">Saltar al contenido</a>
+<a href="#contenido-leccion-2" class="skip-link">{{ i18n.t().common.nav.skipToContent }}</a>
 
 <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
   <div class="max-w-[1080px] mx-auto h-14 sm:h-16 px-4 sm:px-6 flex items-center justify-between gap-3">
@@ -6,33 +6,34 @@
       <a
         routerLink="/"
         class="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 shrink-0"
-        aria-label="Volver a la portada de StackSSP"
+        [attr.aria-label]="i18n.t().common.nav.backToHomeAria"
       >
         <span class="brand-mark brand-mark-sm" aria-hidden="true"><app-icon name="cards" /></span>
         <span>Stack<span class="brand-light">SSP</span></span>
       </a>
       <span class="text-slate-300 font-medium" aria-hidden="true">/</span>
-      <span class="text-[13px] font-semibold text-slate-600 truncate">Lección 2</span>
+      <span class="text-[13px] font-semibold text-slate-600 truncate">{{ i18n.lessonLabel('leccion-2') }}</span>
     </div>
 
     <div class="flex items-center gap-2 sm:gap-3 shrink-0">
       @if (isLessonCompleted()) {
         <span class="status-pill status-completed">
           <app-icon name="check" />
-          <span class="hidden sm:inline">Lección 2 completada</span>
+          <span class="hidden sm:inline">{{ i18n.t().lesson2.header.completed }}</span>
         </span>
       } @else {
         <span class="status-pill status-active hidden sm:inline-flex">
-          En progreso
+          {{ i18n.t().common.status.inProgress }}
         </span>
       }
       <a routerLink="/curso/leccion-1" class="back-link hidden md:inline-flex">
         <app-icon name="arrowLeft" />
-        <span>Lección 1</span>
+        <span>{{ i18n.lessonLabel('leccion-1') }}</span>
       </a>
       <a routerLink="/" class="back-link">
-        <span>Inicio</span>
+        <span>{{ i18n.t().common.nav.home }}</span>
       </a>
+      <app-language-switcher />
     </div>
   </div>
 </header>
@@ -49,7 +50,7 @@
     >
       <app-icon name="info" />
       <p class="text-[13px] text-orange-800">
-        Las cookies están desactivadas en tu navegador. Podrás estudiar y usar el entrenador con normalidad, aunque el progreso no se recordará al cerrar la pestaña.
+        {{ i18n.t().common.status.cookiesDisabled }}
       </p>
     </div>
   }
@@ -59,14 +60,14 @@
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
       <div class="flex flex-col gap-3 max-w-[780px]">
         <div class="flex flex-wrap items-center gap-2">
-          <p class="eyebrow">LECCIÓN 2 · CÁLCULO DE ÍNDICES</p>
+          <p class="eyebrow">{{ i18n.t().lesson2.intro.eyebrow }}</p>
           <span class="px-2 py-0.5 rounded bg-[#fdf0e5] text-[#9c4c1f] text-[11px] font-bold">
-            Cálculo mental rápido
+            {{ i18n.t().lesson2.intro.badge }}
           </span>
         </div>
-        <h1 id="lesson2-title" class="lesson-h1">Cómo calcular el siguiente índice</h1>
+        <h1 id="lesson2-title" class="lesson-h1">{{ i18n.t().lesson2.intro.title }}</h1>
         <p class="text-[15px] leading-relaxed">
-          Al cortar la baraja por cualquier punto y ver la carta inferior, necesitas saber al instante qué carta está arriba. En esta lección nos centramos exclusivamente en los <strong>13 índices o valores</strong> (<code class="code-pill">A, 2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K</code>), dejando los palos para la Lección 3.
+          {{ i18n.t().lesson2.intro.leadBefore }}<strong>{{ i18n.t().lesson2.intro.leadStrong }}</strong>{{ i18n.t().lesson2.intro.leadMiddle }}<code class="code-pill">A, 2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K</code>{{ i18n.t().lesson2.intro.leadAfter }}
         </p>
       </div>
 
@@ -75,15 +76,19 @@
         class="chip-action chip-action-accent self-start shrink-0"
         (click)="scrollToSection('entrenador-indices')"
       >
-        Ir al entrenador ↓
+        {{ i18n.t().lesson2.intro.goToTrainer }}
       </button>
     </div>
 
     <!-- Equivalencia numérica de los índices -->
     <div class="flex flex-col gap-2.5">
-      <h2 class="text-[14.5px] text-slate-900">Valor numérico de cada índice (del 1 al 13)</h2>
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5" role="list" aria-label="Equivalencias numéricas de los índices">
-        @for (eq of figureEquivalences; track eq.rank) {
+      <h2 class="text-[14.5px] text-slate-900">{{ i18n.t().lesson2.intro.equivalencesTitle }}</h2>
+      <div
+        class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"
+        role="list"
+        [attr.aria-label]="i18n.t().lesson2.intro.equivalencesAria"
+      >
+        @for (eq of figureEquivalences(); track eq.rank) {
           <div class="p-3 rounded-[10px] bg-slate-50 border border-slate-200 flex flex-col gap-0.5" role="listitem">
             <div class="flex items-baseline justify-between gap-2">
               <strong class="text-base font-extrabold text-slate-900">{{ eq.rank }}</strong>
@@ -100,20 +105,23 @@
   </section>
 
   <!-- 2. Las dos reglas: restar 4 y sumar 9 en valores bajos -->
-  <section class="grid grid-cols-1 lg:grid-cols-2 gap-4.5 sm:gap-6" aria-label="Regla de cálculo del siguiente índice">
+  <section
+    class="grid grid-cols-1 lg:grid-cols-2 gap-4.5 sm:gap-6"
+    [attr.aria-label]="i18n.t().lesson2.rules.sectionAria"
+  >
     <!-- Caso A: Restar 4 -->
     <article class="card p-5 sm:p-7 flex flex-col justify-between gap-4">
       <div class="flex flex-col gap-3">
         <div class="flex items-center justify-between gap-2">
           <span class="stat-icon sage"><app-icon name="stepForward" /></span>
           <span class="px-2.5 py-1 rounded-md bg-[#edf2eb] text-[#397153] text-xs font-bold">
-            Índices del 5 al K (valor ≥ 5)
+            {{ i18n.t().lesson2.rules.subtractFour.badge }}
           </span>
         </div>
 
-        <h2 class="text-[19px]">Regla general: resta 4</h2>
+        <h2 class="text-[19px]">{{ i18n.t().lesson2.rules.subtractFour.title }}</h2>
         <p class="text-sm leading-relaxed">
-          La regla base de la SSP consiste en <strong>restar 4 al valor actual</strong>. Siempre que estés en un <strong>5, 6, 7, 8, 9, 10, J, Q o K</strong>, la resta da un número positivo entre 1 y 9: ese es directamente el siguiente índice.
+          {{ i18n.t().lesson2.rules.subtractFour.descBefore }}<strong>{{ i18n.t().lesson2.rules.subtractFour.descStrong1 }}</strong>{{ i18n.t().lesson2.rules.subtractFour.descMiddle }}<strong>{{ i18n.t().lesson2.rules.subtractFour.descStrong2 }}</strong>{{ i18n.t().lesson2.rules.subtractFour.descAfter }}
         </p>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-1">
@@ -127,7 +135,7 @@
       </div>
 
       <p class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5">
-        Fíjate en las figuras: <strong>J (11) → 7</strong>, <strong>Q (12) → 8</strong> y <strong>K (13) → 9</strong>.
+        {{ i18n.t().lesson2.rules.subtractFour.tipBefore }}<strong>J (11) → 7</strong>, <strong>Q (12) → 8</strong>{{ i18n.t().lesson2.rules.subtractFour.tipAnd }}<strong>K (13) → 9</strong>{{ i18n.t().lesson2.rules.subtractFour.tipAfter }}
       </p>
     </article>
 
@@ -137,13 +145,13 @@
         <div class="flex items-center justify-between gap-2">
           <span class="stat-icon peach"><app-icon name="cycle" /></span>
           <span class="px-2.5 py-1 rounded-md bg-[#fdf0e5] text-[#9c4c1f] text-xs font-bold">
-            Índices bajos: A, 2, 3 y 4 (valor ≤ 4)
+            {{ i18n.t().lesson2.rules.addNine.badge }}
           </span>
         </div>
 
-        <h2 class="text-[19px]">Valores bajos: suma 9</h2>
+        <h2 class="text-[19px]">{{ i18n.t().lesson2.rules.addNine.title }}</h2>
         <p class="text-sm leading-relaxed">
-          Cuando estás en <strong>A (1), 2, 3 o 4</strong>, al restar 4 obtendrías 0 o un número negativo. En estos <strong>cuatro únicos casos</strong>, en lugar de restar 4 debes <strong>sumar 9</strong> (equivalente a retroceder cuatro posiciones dando la vuelta por las cartas altas K, Q, J, 10):
+          {{ i18n.t().lesson2.rules.addNine.descBefore }}<strong>{{ i18n.t().lesson2.rules.addNine.descStrong1 }}</strong>{{ i18n.t().lesson2.rules.addNine.descMid1 }}<strong>{{ i18n.t().lesson2.rules.addNine.descStrong2 }}</strong>{{ i18n.t().lesson2.rules.addNine.descMid2 }}<strong>{{ i18n.t().lesson2.rules.addNine.descStrong3 }}</strong>{{ i18n.t().lesson2.rules.addNine.descAfter }}
         </p>
 
         <div class="grid grid-cols-2 gap-2 mt-1">
@@ -157,7 +165,7 @@
       </div>
 
       <p class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5">
-        Atajo mental para el <strong>4</strong> y el <strong>Rey (K)</strong>: si piensas en <code class="font-mono text-[11.5px]">4 − 4 = 0</code>, el <strong>Rey actúa como 0</strong> (o 13), y desde él <code class="font-mono text-[11.5px]">0 + 9 = 9</code> reinicia el ciclo.
+        {{ i18n.t().lesson2.rules.addNine.tipBefore }}<strong>4</strong>{{ i18n.t().lesson2.rules.addNine.tipAnd }}<strong>{{ i18n.t().lesson2.rules.addNine.tipKing }}</strong>{{ i18n.t().lesson2.rules.addNine.tipMid1 }}<code class="font-mono text-[11.5px]">4 − 4 = 0</code>{{ i18n.t().lesson2.rules.addNine.tipMid2 }}<strong>{{ i18n.t().lesson2.rules.addNine.tipKingZero }}</strong>{{ i18n.t().lesson2.rules.addNine.tipMid3 }}<code class="font-mono text-[11.5px]">0 + 9 = 9</code>{{ i18n.t().lesson2.rules.addNine.tipAfter }}
       </p>
     </article>
   </section>
@@ -166,19 +174,23 @@
   <section class="card p-5 sm:px-8 sm:py-7 flex flex-col gap-5" aria-labelledby="cycle-title">
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
       <div class="flex flex-col gap-1.5 max-w-[740px]">
-        <p class="eyebrow">RUEDA COMPLETA DE 13 VALORES</p>
-        <h2 id="cycle-title" class="text-[20px]">La secuencia de índices y cómo comprobar cualquier paso</h2>
+        <p class="eyebrow">{{ i18n.t().lesson2.cycle.eyebrow }}</p>
+        <h2 id="cycle-title" class="text-[20px]">{{ i18n.t().lesson2.cycle.title }}</h2>
         <p class="text-sm leading-relaxed">
-          Partiendo del <strong>9</strong> y aplicando la regla una y otra vez se recorren los 13 índices sin repetir ninguno hasta cerrar en el <strong>Rey (K)</strong>. Pulsa cualquier índice para ver su transición:
+          {{ i18n.t().lesson2.cycle.descBefore }}<strong>9</strong>{{ i18n.t().lesson2.cycle.descMid }}<strong>{{ i18n.t().lesson2.cycle.descKing }}</strong>{{ i18n.t().lesson2.cycle.descAfter }}
         </p>
       </div>
       <span class="self-start shrink-0 px-2.5 py-1.5 rounded-md bg-[#f0eef9] text-[#5b4b8a] text-xs font-semibold">
-        Ciclo de 13 pasos
+        {{ i18n.t().lesson2.cycle.badge }}
       </span>
     </div>
 
     <!-- Tira interactiva en orden del ciclo SSP -->
-    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" role="group" aria-label="Secuencia de 13 índices SSP">
+    <div
+      class="flex flex-wrap items-center gap-1.5 sm:gap-2"
+      role="group"
+      [attr.aria-label]="i18n.t().lesson2.cycle.groupAria"
+    >
       @for (step of cycleSteps; track step.meta.value; let last = $last) {
         <button
           type="button"
@@ -186,7 +198,7 @@
           [class.cycle-node-btn-low]="step.isLowValue"
           [class.cycle-node-btn-active]="inspectedValue() === step.meta.value"
           [attr.aria-pressed]="inspectedValue() === step.meta.value"
-          [attr.aria-label]="'Inspeccionar ' + step.meta.valueName + ' (' + step.meta.rank + ')'"
+          [attr.aria-label]="inspectAriaLabel(step.meta)"
           (click)="inspectValue(step.meta.value)"
         >
           {{ step.meta.rank }}
@@ -195,18 +207,18 @@
           <span class="text-xs font-bold text-slate-400" aria-hidden="true">→</span>
         }
       }
-      <span class="text-xs font-semibold text-slate-500 ml-1">→ (vuelve al 9)</span>
+      <span class="text-xs font-semibold text-slate-500 ml-1">{{ i18n.t().lesson2.cycle.returnsToNine }}</span>
     </div>
 
     <!-- Detalle en vivo del índice seleccionado -->
     <div class="p-4 rounded-[10px] bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3" role="status" aria-live="polite">
       <div class="flex flex-col gap-1">
         <div class="flex flex-wrap items-center gap-2 text-sm text-slate-800">
-          <span>Si ves un</span>
+          <span>{{ i18n.t().lesson2.cycle.ifYouSee }}</span>
           <strong class="px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-900">
-            {{ inspectedFromMeta().valueName }} ({{ inspectedFromMeta().rank }})
+            {{ i18n.rankName(inspectedFromMeta().value) }} ({{ inspectedFromMeta().rank }})
           </strong>
-          <span>aplicas</span>
+          <span>{{ i18n.t().lesson2.cycle.youApply }}</span>
           <strong
             class="px-2 py-0.5 rounded text-xs font-bold"
             [class.bg-[#edf2eb]]="inspectedFromMeta().value >= 5"
@@ -216,9 +228,9 @@
           >
             {{ inspectedTransition().operatorLabel }}
           </strong>
-          <span>y obtienes</span>
+          <span>{{ i18n.t().lesson2.cycle.andYouGet }}</span>
           <strong class="px-2.5 py-0.5 rounded bg-slate-900 text-white">
-            {{ inspectedToMeta().rank }} ({{ inspectedToMeta().valueName }})
+            {{ inspectedToMeta().rank }} ({{ i18n.rankName(inspectedToMeta().value) }})
           </strong>
         </div>
         <p class="text-[13px] text-slate-600">
@@ -232,7 +244,7 @@
     </div>
 
     <p class="text-[13px] text-slate-600">
-      Con la repetición terminarás recordando las parejas de memoria (<code class="code-pill">6 → 2</code>, <code class="code-pill">2 → J</code>, <code class="code-pill">J → 7</code>…), pero siempre tendrás el cálculo mental como red de seguridad si en algún momento dudas.
+      {{ i18n.t().lesson2.cycle.memoryNoteBefore }}<code class="code-pill">6 → 2</code>, <code class="code-pill">2 → J</code>, <code class="code-pill">J → 7</code>{{ i18n.t().lesson2.cycle.memoryNoteAfter }}
     </p>
   </section>
 
@@ -245,14 +257,14 @@
   >
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
       <div class="flex flex-col gap-1.5 max-w-[760px]">
-        <p class="eyebrow">PRÁCTICA INTERACTIVA · VELOCIDAD Y PRECISIÓN</p>
-        <h2 id="trainer-title" class="text-[20px]">Entrenador del siguiente índice</h2>
+        <p class="eyebrow">{{ i18n.t().lesson2.trainerSection.eyebrow }}</p>
+        <h2 id="trainer-title" class="text-[20px]">{{ i18n.t().lesson2.trainerSection.title }}</h2>
         <p class="text-sm leading-relaxed">
-          Pon a prueba el cálculo: se mostrará un índice al azar y debes pulsar cuál le sigue. Practica hasta responder sin titubear y usa <strong>Resetear contador</strong> cuando quieras iniciar una nueva tanda limpia.
+          {{ i18n.t().lesson2.trainerSection.descBefore }}<strong>{{ i18n.t().lesson2.trainerSection.descStrong }}</strong>{{ i18n.t().lesson2.trainerSection.descAfter }}
         </p>
       </div>
       <span class="self-start shrink-0 px-2.5 py-1.5 rounded-md bg-[#fdf0e5] text-[#9c4c1f] text-xs font-semibold">
-        Entrenador aleatorio
+        {{ i18n.t().lesson2.trainerSection.badge }}
       </span>
     </div>
 
@@ -261,7 +273,7 @@
     <div class="px-4 py-3 rounded-[10px] bg-slate-50 border border-slate-200 flex items-start gap-2.5">
       <span class="text-slate-600 mt-0.5"><app-icon name="cards" /></span>
       <p class="text-[13px] text-slate-600">
-        <strong>Práctica complementaria con tus cartas:</strong> toma las 13 cartas de un solo palo de tu baraja física, mézclalas y ve sacándolas una a una diciendo en voz alta el índice que sigue antes de pasar a la siguiente.
+        <strong>{{ i18n.t().lesson2.trainerSection.physicalTipTitle }}</strong> {{ i18n.t().lesson2.trainerSection.physicalTipBody }}
       </p>
     </div>
   </section>
@@ -269,10 +281,10 @@
   <!-- 5. Cierre de la Lección 2 y adelanto de la Lección 3 -->
   <section class="card p-5 sm:p-8 flex flex-col gap-5" aria-labelledby="closing-lesson2-title">
     <div class="flex flex-col gap-2.5 max-w-[780px]">
-      <p class="eyebrow">CIERRE · ADELANTO DE LA LECCIÓN 3</p>
-      <h2 id="closing-lesson2-title" class="text-xl">Ya dominas el motor numérico; faltan los palos</h2>
+      <p class="eyebrow">{{ i18n.t().lesson2.closing.eyebrow }}</p>
+      <h2 id="closing-lesson2-title" class="text-xl">{{ i18n.t().lesson2.closing.title }}</h2>
       <p>
-        Saber pasar de cualquier índice al siguiente es la mitad del secreto de la SSP. En la <strong>Lección 3</strong> aprenderás el funcionamiento y la secuencia cíclica de los <strong>palos</strong> para deducir la carta completa en cuestión de segundos.
+        {{ i18n.t().lesson2.closing.descBefore }}<strong>{{ i18n.t().lesson2.closing.descStrong1 }}</strong>{{ i18n.t().lesson2.closing.descMid }}<strong>{{ i18n.t().lesson2.closing.descStrong2 }}</strong>{{ i18n.t().lesson2.closing.descAfter }}
       </p>
     </div>
 
@@ -285,7 +297,7 @@
         (click)="completeLesson()"
       >
         <app-icon name="check" />
-        <span>{{ isLessonCompleted() ? 'Lección 2 completada' : 'Completar Lección 2' }}</span>
+        <span>{{ isLessonCompleted() ? i18n.t().lesson2.closing.completedBtn : i18n.t().lesson2.closing.completeBtn }}</span>
       </button>
 
       <a
@@ -294,23 +306,23 @@
         [class.button-accent]="isLessonCompleted()"
         [class.button-secondary]="!isLessonCompleted()"
       >
-        <span>Ir a la Lección 3</span>
+        <span>{{ i18n.t().lesson2.closing.nextLesson }}</span>
         <app-icon name="arrow" />
       </a>
 
       <a routerLink="/curso/leccion-1" class="button button-secondary w-full sm:w-auto">
         <app-icon name="arrowLeft" />
-        <span>Repasar Lección 1</span>
+        <span>{{ i18n.t().lesson2.closing.reviewPrev }}</span>
       </a>
 
       <a routerLink="/" class="button button-secondary w-full sm:w-auto">
-        <span>Volver a la portada</span>
+        <span>{{ i18n.t().lesson2.closing.backHome }}</span>
       </a>
     </div>
 
     @if (isLessonCompleted()) {
       <p class="text-[13px] font-medium text-[#397153]" role="status">
-        ¡Excelente trabajo! Tu progreso en la Lección 2 ha quedado guardado en este navegador. Continúa con la Lección 3 para aprender el orden de los palos.
+        {{ i18n.t().lesson2.closing.completedStatus }}
       </p>
     }
   </section>

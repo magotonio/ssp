@@ -16,6 +16,7 @@ function clearCourseCookies(doc: Document): void {
 
 describe('Introducción del curso SSP', () => {
   beforeEach(() => {
+    document.cookie = 'ssp_lang=es; path=/';
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     clearCourseCookies(TestBed.inject(DOCUMENT));
   });

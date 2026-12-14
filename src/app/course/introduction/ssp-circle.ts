@@ -8,8 +8,10 @@ import {
   signal,
   viewChildren,
 } from '@angular/core';
+import { I18nService } from '../../i18n/i18n.service';
 import { Icon } from '../../icon';
 import {
+  CardValue,
   CIRCLE_CONSTRUCTION_STEPS,
   CircleConstructionStep,
   DECK_SIZE,
@@ -56,11 +58,11 @@ const HIT_INNER_RADIUS = 148;
 const HIT_OUTER_RADIUS = 186;
 const ARC_RADIUS = 152;
 
-const SPEED_OPTIONS: readonly SpeedOption[] = [
-  { id: 'slow', label: 'Pausada', intervalMs: 850 },
-  { id: 'normal', label: 'Normal', intervalMs: 420 },
-  { id: 'fast', label: 'Rápida', intervalMs: 150 },
-] as const;
+const SPEED_INTERVALS: Readonly<Record<AnimationSpeed, number>> = {
+  slow: 850,
+  normal: 420,
+  fast: 150,
+};
 
 function polarPoint(slotIndex: number, radius: number): { readonly x: number; readonly y: number } {
   const angle = -Math.PI / 2 + (slotIndex * 2 * Math.PI) / DECK_SIZE;
@@ -79,13 +81,13 @@ function polarPoint(slotIndex: number, radius: number): { readonly x: number; re
 })
 export class SspCircle {
   private readonly destroyRef = inject(DestroyRef);
+  protected readonly i18n = inject(I18nService);
   private readonly slotElements = viewChildren<ElementRef<SVGGElement>>('slotNode');
 
   private timerId: ReturnType<typeof setInterval> | null = null;
 
   protected readonly suits = SUITS;
   protected readonly suitByCode = SUIT_BY_CODE;
-  protected readonly speedOptions = SPEED_OPTIONS;
   protected readonly deckSize = DECK_SIZE;
   protected readonly startCardSlot = START_CARD_SLOT_INDEX;
   protected readonly endCardSlot = END_CARD_SLOT_INDEX;
@@ -95,6 +97,15 @@ export class SspCircle {
   readonly speed = signal<AnimationSpeed>('normal');
   readonly selectedSlot = signal<number | null>(null);
   readonly focusedSlot = signal<number>(0);
+
+  protected readonly speedOptions = computed<readonly SpeedOption[]>(() => {
+    const speeds = this.i18n.t().introduction.circle.controls.speeds;
+    return [
+      { id: 'slow', label: speeds.slow, intervalMs: SPEED_INTERVALS.slow },
+      { id: 'normal', label: speeds.normal, intervalMs: SPEED_INTERVALS.normal },
+      { id: 'fast', label: speeds.fast, intervalMs: SPEED_INTERVALS.fast },
+    ];
+  });
 
   protected readonly placedBySlot = computed<ReadonlyMap<number, CircleConstructionStep>>(() => {
     const count = this.currentStep();
@@ -168,19 +179,31 @@ export class SspCircle {
   });
 
   protected readonly stageMessage = computed<{ readonly title: string; readonly detail: string }>(() => {
+    const circleT = this.i18n.t().introduction.circle;
+    const stageT = circleT.stage;
     const manualSlot = this.selectedSlot();
     if (manualSlot !== null) {
       const inspected = this.placedBySlot().get(manualSlot);
       if (inspected) {
-        const suit = SUIT_BY_CODE[inspected.card.suit];
         return {
-          title: `${inspected.card.fullName} (${inspected.card.code}) · Posición ${inspected.card.position} en SSP`,
-          detail: `${inspected.ruleDescription}. Punto de color ${suit.colorName.toLowerCase()} en el hueco ${manualSlot + 1} del reloj.`,
+          title: this.i18n.format(stageT.manualPlacedTitle, {
+            card: this.i18n.cardFullName(inspected.card),
+            code: this.i18n.cardCode(inspected.card),
+            position: inspected.card.position,
+          }),
+          detail: this.i18n.format(stageT.manualPlacedDetail, {
+            rule: this.ruleDescriptionFor(inspected),
+            color: this.i18n.suitColorName(inspected.card.suit).toLowerCase(),
+            slot: manualSlot + 1,
+          }),
         };
       }
       return {
-        title: `Hueco ${manualSlot + 1} del reloj · Sin carta todavía`,
-        detail: `En este momento se han repartido ${this.currentStep()} de ${DECK_SIZE} cartas. Avanza la animación para completar el círculo.`,
+        title: this.i18n.format(stageT.manualEmptyTitle, { slot: manualSlot + 1 }),
+        detail: this.i18n.format(stageT.manualEmptyDetail, {
+          current: this.currentStep(),
+          total: DECK_SIZE,
+        }),
       };
     }
 
@@ -189,43 +212,69 @@ export class SspCircle {
     switch (stage) {
       case 'idle':
         return {
-          title: '52 huecos dispuestos como un reloj',
-          detail:
-            'Pulsa «Reproducir» o «+1 carta» para colocar el As de Picas arriba (a las 12) y ver cómo se distribuyen los 4 palos contando de 3 en 3.',
+          title: stageT.idleTitle,
+          detail: stageT.idleDetail,
         };
       case 'P':
         return {
-          title: `Fase 1 · Repartiendo Picas (${this.suitPlacedCount('P')}/13)`,
+          title: this.i18n.format(stageT.phaseTitle, {
+            phase: 1,
+            suit: this.i18n.suitName('P'),
+            placed: this.suitPlacedCount('P'),
+          }),
           detail: latest
-            ? `${latest.card.fullName}: ${latest.ruleDescription}.`
-            : 'Se empieza en las 12 en punto y se avanza de 3 en 3 huecos.',
+            ? this.i18n.format(stageT.phaseCardDetail, {
+                card: this.i18n.cardFullName(latest.card),
+                rule: this.ruleDescriptionFor(latest),
+              })
+            : stageT.phaseFallbackP,
         };
       case 'C':
         return {
-          title: `Fase 2 · Repartiendo Corazones (${this.suitPlacedCount('C')}/13)`,
+          title: this.i18n.format(stageT.phaseTitle, {
+            phase: 2,
+            suit: this.i18n.suitName('C'),
+            placed: this.suitPlacedCount('C'),
+          }),
           detail: latest
-            ? `${latest.card.fullName}: ${latest.ruleDescription}.`
-            : 'El As de Corazones se sitúa justo después del 5 de Picas.',
+            ? this.i18n.format(stageT.phaseCardDetail, {
+                card: this.i18n.cardFullName(latest.card),
+                rule: this.ruleDescriptionFor(latest),
+              })
+            : stageT.phaseFallbackC,
         };
       case 'T':
         return {
-          title: `Fase 3 · Repartiendo Tréboles (${this.suitPlacedCount('T')}/13)`,
+          title: this.i18n.format(stageT.phaseTitle, {
+            phase: 3,
+            suit: this.i18n.suitName('T'),
+            placed: this.suitPlacedCount('T'),
+          }),
           detail: latest
-            ? `${latest.card.fullName}: ${latest.ruleDescription}.`
-            : 'El As de Tréboles se sitúa justo después del 5 de Corazones.',
+            ? this.i18n.format(stageT.phaseCardDetail, {
+                card: this.i18n.cardFullName(latest.card),
+                rule: this.ruleDescriptionFor(latest),
+              })
+            : stageT.phaseFallbackT,
         };
       case 'D':
         return {
-          title: `Fase 4 · Repartiendo Diamantes (${this.suitPlacedCount('D')}/13)`,
+          title: this.i18n.format(stageT.phaseTitle, {
+            phase: 4,
+            suit: this.i18n.suitName('D'),
+            placed: this.suitPlacedCount('D'),
+          }),
           detail: latest
-            ? `${latest.card.fullName}: ${latest.ruleDescription}.`
-            : 'El As de Diamantes se sitúa justo después del 5 de Tréboles.',
+            ? this.i18n.format(stageT.phaseCardDetail, {
+                card: this.i18n.cardFullName(latest.card),
+                rule: this.ruleDescriptionFor(latest),
+              })
+            : stageT.phaseFallbackD,
         };
       case 'complete':
         return {
-          title: '¡Círculo completo! Las 52 cartas encajan sin solaparse',
-          detail:
-            'Fijando el 9 de Picas como posición 1 y leyendo en sentido horario, se recorre toda la ordenación SSP hasta el Rey de Diamantes (posición 52). Toca cualquier punto para ver su carta.',
+          title: stageT.completeTitle,
+          detail: stageT.completeDetail,
         };
     }
   });
@@ -248,6 +297,7 @@ export class SspCircle {
   });
 
   protected readonly slots = computed<readonly CircleSlotView[]>(() => {
+    const circleT = this.i18n.t().introduction.circle;
     const placedMap = this.placedBySlot();
     const activeSlot = this.activeSlotIndex();
     const latest = this.latestStep();
@@ -268,8 +318,14 @@ export class SspCircle {
       const isEndSspCard = placedStep?.card.code === 'KD';
 
       const ariaLabel = placedStep
-        ? `Hueco ${slotIndex + 1} del reloj: ${placedStep.card.fullName} (${placedStep.card.code}), color ${suitMeta?.colorName.toLowerCase()}, posición ${placedStep.card.position} en la ordenación SSP`
-        : `Hueco ${slotIndex + 1} del reloj: vacío`;
+        ? this.i18n.format(circleT.slotAriaPlaced, {
+            slot: slotIndex + 1,
+            card: this.i18n.cardFullName(placedStep.card),
+            code: this.i18n.cardCode(placedStep.card),
+            color: this.i18n.suitColorName(placedStep.card.suit).toLowerCase(),
+            position: placedStep.card.position,
+          })
+        : this.i18n.format(circleT.slotAriaEmpty, { slot: slotIndex + 1 });
 
       views.push({
         slotIndex,
@@ -297,6 +353,24 @@ export class SspCircle {
 
   constructor() {
     this.destroyRef.onDestroy(() => this.stopPlayback());
+  }
+
+  protected ruleDescriptionFor(step: CircleConstructionStep): string {
+    const rules = this.i18n.t().introduction.circle.rules;
+    if (step.card.value === 1 && !step.isSuitTransition) {
+      return rules.initialSlot;
+    }
+    if (step.isSuitTransition) {
+      const prevSuit: SuitCode =
+        step.card.suit === 'C' ? 'P' : step.card.suit === 'T' ? 'C' : 'T';
+      return this.i18n.format(rules.afterFive, {
+        suit: this.i18n.suitName(prevSuit),
+      });
+    }
+    const prevValue = (step.card.value - 1) as CardValue;
+    return this.i18n.format(rules.stepThree, {
+      card: this.i18n.cardFullNameFrom(prevValue, step.card.suit),
+    });
   }
 
   suitPlacedCount(suit: SuitCode): number {
@@ -439,13 +513,13 @@ export class SspCircle {
       return null;
     }
     const nextIndex = step.card.position % DECK_SIZE;
-    return SSP_STACK[nextIndex]?.code ?? null;
+    const nextCard = SSP_STACK[nextIndex];
+    return nextCard ? this.i18n.cardCode(nextCard) : null;
   }
 
   private startPlayback(): void {
     this.isPlaying.set(true);
-    const intervalMs =
-      SPEED_OPTIONS.find((opt) => opt.id === this.speed())?.intervalMs ?? 420;
+    const intervalMs = SPEED_INTERVALS[this.speed()] ?? 420;
 
     // Si estaba en 0, coloca inmediatamente la primera carta para dar respuesta visual al instante
     if (this.currentStep() === 0) {

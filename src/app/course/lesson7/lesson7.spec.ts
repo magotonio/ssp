@@ -87,6 +87,7 @@ describe('Lección 7 · Integración, corte al tacto, barra de rifleado y cálcu
 
   describe('Pantalla interactiva Lesson7 (/curso/leccion-7)', () => {
     beforeEach(() => {
+      document.cookie = 'ssp_lang=es; path=/';
       TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
       clearCourseCookies(TestBed.inject(DOCUMENT));
     });

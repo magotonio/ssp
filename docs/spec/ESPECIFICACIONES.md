@@ -15,7 +15,7 @@ Las reglas de la ordenación no se duplican aquí. Cualquier funcionalidad que l
 
 ## 3. Requisitos generales de interfaz
 
-- Textos en español y formato regional español.
+- Interfaz multiidioma en **español (`es`)** e **inglés (`en`)** con adaptación regional de nombres/códigos de cartas, ordinales y cifras.
 - Diseño responsive.
 - Accesibilidad: etiquetas, navegación por teclado, gestión del foco y atributos ARIA cuando correspondan.
 - Estados de carga, error y ausencia de datos cuando correspondan.
@@ -59,6 +59,15 @@ Validaciones: `npm run build` y `npm test -- --watch=false`. La compilación se 
 - **Pie de página común:** presente en todas las vistas de la aplicación, con la marca **StackSSP**, la versión actual de la aplicación leída desde `package.json`, el año actual junto con la mención de autoría y derechos de **Tonio Velayos**, y enlaces rápidos de navegación a **Inicio** (`/`), **Curso** (apuntando a la pantalla guardada en progreso o a `/curso/introduccion`) y **Herramientas** (`/herramientas`).
 - Diseño plano basado en [design.md](design.md): fondo claro, tarjetas blancas con bordes sutiles, azul pizarra, naranja de acción con texto oscuro de alto contraste y tonos secundarios suaves. Adaptable a móvil y escritorio, con foco visible y etiquetado accesible.
 - Componentes standalone y rutas con carga diferida. Sin backend, imágenes ni fuentes externas.
+
+### Internacionalización (español e inglés)
+
+- La aplicación soporta **español (`es`)** e **inglés (`en`)** sin dependencias externas mediante `I18nService` (basado en Angular Signals) en `src/app/i18n/`.
+- Las traducciones residen en archivos JSON separados por idioma y sección en `src/app/i18n/locales/es/*.json` y `src/app/i18n/locales/en/*.json`, combinados con verificación estricta de claves en tiempo de compilación (`es.ts` y `en.ts`).
+- Al iniciar, se respeta la cookie `ssp_lang` si existe; en su defecto se detecta el idioma del navegador (inglés si empieza por `en`, español en caso contrario). Al cambiar de idioma se actualiza `<html lang>`, el título de la página (`I18nTitleStrategy`) y se guarda la preferencia en la cookie `ssp_lang`.
+- El selector de idioma (`ES` / `EN`, componente `<app-language-switcher />`) se muestra en la cabecera superior de todas las vistas (portada, módulos del curso y herramientas).
+- Las rutas (`/`, `/curso/...`, `/herramientas/...`) se mantienen idénticas en ambos idiomas para preservar enlaces y progreso.
+- En inglés se utilizan nombres y códigos estándar de baraja inglesa (`Spades`, `Hearts`, `Clubs`, `Diamonds`, `Ace`, `Jack`, `Queen`, `King`, códigos `9S`, `KH`, etc.) y adaptaciones naturales de las reglas mnemotécnicas de las Lecciones 3 y 6, manteniendo intacta la lógica normativa de la ordenación SSP.
 
 ### Progreso del curso mediante cookies
 

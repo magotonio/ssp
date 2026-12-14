@@ -9,6 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Icon } from '../../icon';
+import { I18nService } from '../../i18n/i18n.service';
 import { DECK_SIZE, SSP_STACK, SspCard, SuitCode } from '../../ssp/ssp-stack';
 import { SuitIcon } from '../../ssp/suit-icon';
 import {
@@ -184,14 +185,44 @@ export function evaluateCutAttempt(
   };
 }
 
-function buildCardClueWithoutAnswer(breakdown: AbsolutePositionBreakdown): string {
-  return `${breakdown.card.fullName}: ${breakdown.kingdomDetail.character.singularName} → ${breakdown.kingdom.name} (${breakdown.offsetLabel}) e índice ${breakdown.card.rank} (${breakdown.internalRule.mnemonicTag})`;
-}
+const decimalFormatters: Readonly<Record<'es' | 'en', Intl.NumberFormat>> = {
+  es: new Intl.NumberFormat('es-ES', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }),
+  en: new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }),
+};
 
-const decimalFormatter = new Intl.NumberFormat('es-ES', {
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-});
+type RiffleFeedbackEvent =
+  | { readonly kind: 'out-of-tolerance'; readonly evaluation: CutEvaluationResult }
+  | {
+      readonly kind: 'deviation-miss';
+      readonly evaluation: CutEvaluationResult;
+      readonly chosenDirection: CutDeviationDirection;
+      readonly chosenDistance: number;
+      readonly isCycle52: boolean;
+    }
+  | {
+      readonly kind: 'cal-exact';
+      readonly evaluation: CutEvaluationResult;
+    }
+  | {
+      readonly kind: 'cal-dev';
+      readonly evaluation: CutEvaluationResult;
+    }
+  | {
+      readonly kind: 'cycle-exact';
+      readonly evaluation: CutEvaluationResult;
+      readonly isLastCard: boolean;
+    }
+  | {
+      readonly kind: 'cycle-dev';
+      readonly evaluation: CutEvaluationResult;
+      readonly isLastCard: boolean;
+    };
 
 @Component({
   selector: 'app-riffle-cut-trainer',
@@ -202,6 +233,7 @@ const decimalFormatter = new Intl.NumberFormat('es-ES', {
 })
 export class RiffleCutTrainer {
   private readonly destroyRef = inject(DestroyRef);
+  protected readonly i18n = inject(I18nService);
   private readonly barTrackRef = viewChild<ElementRef<HTMLElement>>('barTrack');
 
   protected readonly deckSize = DECK_SIZE;
@@ -217,7 +249,7 @@ export class RiffleCutTrainer {
   readonly isDragging = signal<boolean>(false);
   readonly riffleSlot = signal<number>(0);
   readonly lastEvaluation = signal<CutEvaluationResult | null>(null);
-  readonly feedback = signal<RiffleCutTrainerFeedback | null>(null);
+  private readonly feedbackEvent = signal<RiffleFeedbackEvent | null>(null);
 
   // Estado específico de fases 1..3 y del ciclo de 52 cartas (Fase 4)
   readonly phaseResolvedCount = signal<number>(0);
@@ -262,6 +294,166 @@ export class RiffleCutTrainer {
   protected readonly activePhase = computed<CutPhaseMeta>(
     () => CUT_PHASE_BY_ID[this.activePhaseId()],
   );
+
+  protected readonly activePhaseCopy = computed(() => this.phaseCopy(this.activePhaseId()));
+
+  readonly feedback = computed<RiffleCutTrainerFeedback | null>(() => {
+    const ev = this.feedbackEvent();
+    if (!ev) {
+      return null;
+    }
+    const tr = this.i18n.t().lesson7.trainer;
+    const evaluation = ev.evaluation;
+
+    if (ev.kind === 'out-of-tolerance') {
+      const dirWord = this.directionLabel(evaluation.direction);
+      return {
+        kind: 'miss',
+        heading: this.i18n.format(tr.fbOutOfToleranceHeading, {
+          distance: evaluation.distance,
+          cardWord: this.cardWord(evaluation.distance),
+          direction: dirWord,
+        }),
+        detail: this.i18n.format(tr.fbOutOfToleranceDetail, {
+          card: this.i18n.cardFullName(evaluation.cutCard),
+          position: evaluation.cutPosition,
+          tolerance: PHYSICAL_TOLERANCE_CARDS,
+        }),
+      };
+    }
+
+    if (ev.kind === 'deviation-miss') {
+      const directionMatches = ev.chosenDirection === evaluation.direction;
+      const distanceMatches = ev.chosenDistance === evaluation.distance;
+      const chosenDirText = this.directionLabel(ev.chosenDirection);
+      const cardWord = this.cardWord(ev.chosenDistance);
+      const cutClue = this.localizedClue(evaluation.cutBreakdown);
+      const targetClue = this.localizedClue(evaluation.targetBreakdown);
+
+      let detailHint: string;
+      if (distanceMatches && !directionMatches) {
+        detailHint = this.i18n.format(tr.fbDevMissWrongDir, {
+          distance: ev.chosenDistance,
+          cardWord,
+        });
+      } else if (directionMatches && !distanceMatches) {
+        detailHint = ev.isCycle52
+          ? this.i18n.format(tr.fbDevMissWrongDistCycle, {
+              direction: chosenDirText,
+              cutClue,
+              targetClue,
+            })
+          : this.i18n.format(tr.fbDevMissWrongDistPhase, {
+              direction: chosenDirText,
+              cutClue,
+              targetPos: evaluation.targetCard.position,
+            });
+      } else if (ev.isCycle52) {
+        detailHint = this.i18n.format(tr.fbDevMissBothCycle, {
+          cutClue,
+          targetClue,
+        });
+      } else {
+        detailHint = this.i18n.format(tr.fbDevMissBothPhase, {
+          cutClue,
+          targetPos: evaluation.targetCard.position,
+          targetCard: this.i18n.cardFullName(evaluation.targetCard),
+        });
+      }
+
+      return {
+        kind: 'miss',
+        heading: this.i18n.format(tr.fbDevMissHeading, {
+          distance: ev.chosenDistance,
+          cardWord,
+          direction: chosenDirText,
+        }),
+        detail: detailHint,
+      };
+    }
+
+    const targetCardName = this.i18n.cardFullName(evaluation.targetCard);
+    const cutCardName = this.i18n.cardFullName(evaluation.cutCard);
+    const targetBreakdownText = this.localizedTargetBreakdown(evaluation.targetBreakdown);
+    const cutFormula = this.localizedSumFormula(evaluation.cutBreakdown);
+    const targetFormula = this.localizedSumFormula(evaluation.targetBreakdown);
+    const dirWord = this.directionLabel(evaluation.direction);
+    const cardWord = this.cardWord(evaluation.distance);
+
+    if (ev.kind === 'cal-exact') {
+      return {
+        kind: 'hit',
+        heading: this.i18n.format(tr.fbCalExactHeading, {
+          position: evaluation.targetCard.position,
+          card: targetCardName,
+        }),
+        detail: this.i18n.format(tr.fbCalExactDetail, {
+          breakdown: targetBreakdownText,
+        }),
+      };
+    }
+
+    if (ev.kind === 'cal-dev') {
+      const toleranceNote = evaluation.withinPhysicalTolerance
+        ? this.i18n.format(tr.fbCalToleranceNote, { tolerance: PHYSICAL_TOLERANCE_CARDS })
+        : '';
+      return {
+        kind: 'hit',
+        heading: this.i18n.format(tr.fbCalDevHeading, {
+          distance: evaluation.distance,
+          cardWord,
+          direction: dirWord,
+          cutPos: evaluation.cutPosition,
+          cutCard: cutCardName,
+        }),
+        detail: this.i18n.format(tr.fbCalDevDetail, {
+          cutPos: evaluation.cutPosition,
+          cutFormula,
+          targetPos: evaluation.targetCard.position,
+          targetCard: targetCardName,
+          toleranceNote,
+        }),
+      };
+    }
+
+    if (ev.kind === 'cycle-exact') {
+      return {
+        kind: 'hit',
+        heading: this.i18n.format(
+          ev.isLastCard ? tr.fbCycleLastExactHeading : tr.fbCycleExactHeading,
+          {
+            card: targetCardName,
+            position: evaluation.targetCard.position,
+          },
+        ),
+        detail: targetBreakdownText,
+      };
+    }
+
+    const cycleToleranceNote = evaluation.withinPhysicalTolerance
+      ? this.i18n.format(tr.fbCycleToleranceNote, { tolerance: PHYSICAL_TOLERANCE_CARDS })
+      : '.';
+    return {
+      kind: 'hit',
+      heading: this.i18n.format(
+        ev.isLastCard ? tr.fbCycleLastDevHeading : tr.fbCycleDevHeading,
+        {
+          distance: evaluation.distance,
+          cardWord,
+          direction: dirWord,
+          cutPos: evaluation.cutPosition,
+          cutCard: cutCardName,
+          targetPos: evaluation.targetCard.position,
+          targetCard: targetCardName,
+        },
+      ),
+      detail: this.i18n.format(tr.fbCycleDevDetail, {
+        cutFormula,
+        targetFormula,
+        toleranceNote: cycleToleranceNote,
+      }),
+    };
+  });
 
   protected readonly isCycle52Phase = computed<boolean>(
     () => this.activePhaseId() === 'cycle-52',
@@ -315,12 +507,12 @@ export class RiffleCutTrainer {
     if (cuts === 0) {
       return null;
     }
-    return decimalFormatter.format(this.cumulativeDistance() / cuts);
+    return decimalFormatters[this.i18n.language()].format(this.cumulativeDistance() / cuts);
   });
 
   protected readonly averageSecondsPerCard = computed<string>(() => {
     const seconds = this.elapsedMs() / 1000 / DECK_SIZE;
-    return decimalFormatter.format(seconds);
+    return decimalFormatters[this.i18n.language()].format(seconds);
   });
 
   protected readonly activeDisplaySlot = computed<number>(() => {
@@ -659,11 +851,9 @@ export class RiffleCutTrainer {
       this.selectedDirection.set(null);
       this.selectedDistance.set(null);
       this.stage.set('out-of-tolerance');
-      const dirWord = evaluation.direction === 'above' ? 'por arriba' : 'por abajo';
-      this.feedback.set({
-        kind: 'miss',
-        heading: `Corte fuera de margen: te has desviado ${evaluation.distance} cartas ${dirWord}.`,
-        detail: `Has cortado en ${evaluation.cutCard.fullName} (posición #${evaluation.cutPosition}). El margen máximo es de ±${PHYSICAL_TOLERANCE_CARDS} cartas. Vuelve a riflear para acercarte a la carta buscada.`,
+      this.feedbackEvent.set({
+        kind: 'out-of-tolerance',
+        evaluation,
       });
       return;
     }
@@ -671,7 +861,7 @@ export class RiffleCutTrainer {
     this.selectedDirection.set(null);
     this.selectedDistance.set(null);
     this.stage.set('awaiting-deviation');
-    this.feedback.set(null);
+    this.feedbackEvent.set(null);
   }
 
   retryRiffle(): void {
@@ -724,30 +914,12 @@ export class RiffleCutTrainer {
     }
 
     this.deviationMisses.update((n) => n + 1);
-
-    const directionMatches = chosenDirection === evaluation.direction;
-    const distanceMatches = chosenDistance === evaluation.distance;
-    const chosenDirText = chosenDirection === 'above' ? 'por arriba' : 'por abajo';
-
-    let detailHint: string;
-    if (distanceMatches && !directionMatches) {
-      detailHint = `¡La diferencia de ${chosenDistance} ${chosenDistance === 1 ? 'carta' : 'cartas'} es exacta, pero el sentido es el contrario! Recuerda: hacia el #1 (menos cartas cortadas) es «por arriba» y hacia el #52 (más cartas cortadas) es «por abajo».`;
-    } else if (directionMatches && !distanceMatches) {
-      if (this.isCycle52Phase()) {
-        detailHint = `Acertaste el sentido (${chosenDirText}), pero revisa la resta de posiciones. Pista → Cortada (${buildCardClueWithoutAnswer(evaluation.cutBreakdown)}) · Buscada (${buildCardClueWithoutAnswer(evaluation.targetBreakdown)}).`;
-      } else {
-        detailHint = `Acertaste el sentido (${chosenDirText}), pero revisa en qué posición está la carta cortada (${buildCardClueWithoutAnswer(evaluation.cutBreakdown)}) frente al objetivo #${evaluation.targetCard.position}.`;
-      }
-    } else if (this.isCycle52Phase()) {
-      detailHint = `Calcula ambas posiciones y compáralas → Cortada (${buildCardClueWithoutAnswer(evaluation.cutBreakdown)}) · Buscada (${buildCardClueWithoutAnswer(evaluation.targetBreakdown)}).`;
-    } else {
-      detailHint = `Deduce dónde está la carta cortada (${buildCardClueWithoutAnswer(evaluation.cutBreakdown)}) y compárala con la posición #${evaluation.targetCard.position} (${evaluation.targetCard.fullName}).`;
-    }
-
-    this.feedback.set({
-      kind: 'miss',
-      heading: `No son ${chosenDistance} ${chosenDistance === 1 ? 'carta' : 'cartas'} ${chosenDirText}. Revisa el cálculo e inténtalo de nuevo.`,
-      detail: detailHint,
+    this.feedbackEvent.set({
+      kind: 'deviation-miss',
+      evaluation,
+      chosenDirection,
+      chosenDistance,
+      isCycle52: this.isCycle52Phase(),
     });
   }
 
@@ -796,8 +968,6 @@ export class RiffleCutTrainer {
     const nextResolvedCount = this.phaseResolvedCount() + 1;
     this.phaseResolvedCount.set(nextResolvedCount);
 
-    const targetBreakdownText = `${evaluation.targetCard.fullName}: ${evaluation.targetBreakdown.internalRule.ordinalLabel} de ${evaluation.targetBreakdown.kingdom.displaySuitLabel} (${evaluation.targetBreakdown.sumFormulaText})`;
-
     if (!this.isCycle52Phase()) {
       const phaseId = this.activePhaseId();
       const goal = this.activePhase().goalCount;
@@ -805,23 +975,10 @@ export class RiffleCutTrainer {
         this.markPhaseCompleted(phaseId);
       }
 
-      if (wasDirectExact) {
-        this.feedback.set({
-          kind: 'hit',
-          heading: `¡Correcto! Clavaste exactamente la carta #${evaluation.targetCard.position} (${evaluation.targetCard.fullName}).`,
-          detail: `Corte directo sin desvío · ${targetBreakdownText}.`,
-        });
-      } else {
-        const dirWord = evaluation.direction === 'above' ? 'por arriba' : 'por abajo';
-        const toleranceNote = evaluation.withinPhysicalTolerance
-          ? ` · ¡Dentro del margen óptimo de ±${PHYSICAL_TOLERANCE_CARDS} cartas!`
-          : '';
-        this.feedback.set({
-          kind: 'hit',
-          heading: `¡Desvío exacto! Te habías ido ${evaluation.distance} ${evaluation.distance === 1 ? 'carta' : 'cartas'} ${dirWord} (cortaste en #${evaluation.cutPosition} · ${evaluation.cutCard.fullName}).`,
-          detail: `Tu corte: #${evaluation.cutPosition} (${evaluation.cutBreakdown.sumFormulaText}) frente al objetivo #${evaluation.targetCard.position} (${evaluation.targetCard.fullName})${toleranceNote}.`,
-        });
-      }
+      this.feedbackEvent.set({
+        kind: wasDirectExact ? 'cal-exact' : 'cal-dev',
+        evaluation,
+      });
 
       this.stage.set('resolved');
       return;
@@ -831,27 +988,11 @@ export class RiffleCutTrainer {
     this.pauseTimer();
     const isLastCard = this.currentIndex() >= this.deck().length - 1;
 
-    if (wasDirectExact) {
-      this.feedback.set({
-        kind: 'hit',
-        heading: isLastCard
-          ? `¡Ciclo de 52 cartas completado con corte exacto en ${evaluation.targetCard.fullName} (#${evaluation.targetCard.position})!`
-          : `¡Correcto! Corte exacto en ${evaluation.targetCard.fullName} (posición #${evaluation.targetCard.position}).`,
-        detail: targetBreakdownText,
-      });
-    } else {
-      const dirWord = evaluation.direction === 'above' ? 'por arriba' : 'por abajo';
-      const toleranceNote = evaluation.withinPhysicalTolerance
-        ? ` · Dentro del margen de ±${PHYSICAL_TOLERANCE_CARDS} cartas.`
-        : '.';
-      this.feedback.set({
-        kind: 'hit',
-        heading: isLastCard
-          ? `¡Ciclo de 52 cartas completado! Último desvío resuelto: ${evaluation.distance} ${evaluation.distance === 1 ? 'carta' : 'cartas'} ${dirWord}.`
-          : `¡Cálculo correcto! Cortaste en #${evaluation.cutPosition} (${evaluation.cutCard.fullName}), ${evaluation.distance} ${evaluation.distance === 1 ? 'carta' : 'cartas'} ${dirWord} de #${evaluation.targetCard.position} (${evaluation.targetCard.fullName}).`,
-        detail: `Cortada: ${evaluation.cutBreakdown.sumFormulaText} · Buscada: ${evaluation.targetBreakdown.sumFormulaText}${toleranceNote}`,
-      });
-    }
+    this.feedbackEvent.set({
+      kind: wasDirectExact ? 'cycle-exact' : 'cycle-dev',
+      evaluation,
+      isLastCard,
+    });
 
     if (isLastCard) {
       this.markPhaseCompleted('cycle-52');
@@ -859,6 +1000,58 @@ export class RiffleCutTrainer {
     }
 
     this.stage.set('resolved');
+  }
+
+  protected phaseCopy(phaseId: CutTrainingPhaseId) {
+    return this.i18n.t().lesson7.trainer.phases[phaseId];
+  }
+
+  protected cardWord(count: number): string {
+    const tr = this.i18n.t().lesson7.trainer;
+    return count === 1 ? tr.cardSingular : tr.cardPlural;
+  }
+
+  protected directionLabel(direction: CutDeviationDirection | null): string {
+    const tr = this.i18n.t().lesson7.trainer;
+    return direction === 'above' ? tr.dirAbove : tr.dirBelow;
+  }
+
+  private localizedClue(breakdown: AbsolutePositionBreakdown): string {
+    const tr = this.i18n.t().lesson7.trainer;
+    const character = this.i18n.t().lesson7.characters[breakdown.kingdomDetail.character.id];
+    const kingdom = this.i18n.t().lesson6.kingdoms[breakdown.kingdom.suit].name;
+    const tag = this.i18n.t().lesson6.rules[`${breakdown.card.value}`].mnemonicTag;
+    return this.i18n.format(tr.clueTemplate, {
+      card: this.i18n.cardFullName(breakdown.card),
+      character,
+      kingdom,
+      offset: breakdown.offsetLabel,
+      rank: breakdown.card.rank,
+      tag,
+    });
+  }
+
+  private localizedSumFormula(breakdown: AbsolutePositionBreakdown): string {
+    const tr = this.i18n.t().lesson7.trainer;
+    const suitLabel = this.i18n.t().lesson6.kingdoms[breakdown.kingdom.suit].displaySuitLabel;
+    return this.i18n.format(tr.sumFormulaTemplate, {
+      internalPos: breakdown.internalPosition,
+      rank: breakdown.card.rank,
+      offset: breakdown.offset,
+      suitLabel,
+      absPos: breakdown.absolutePosition,
+    });
+  }
+
+  private localizedTargetBreakdown(breakdown: AbsolutePositionBreakdown): string {
+    const tr = this.i18n.t().lesson7.trainer;
+    const suitLabel = this.i18n.t().lesson6.kingdoms[breakdown.kingdom.suit].displaySuitLabel;
+    return this.i18n.format(tr.targetBreakdownTemplate, {
+      card: this.i18n.cardFullName(breakdown.card),
+      ordinal: this.i18n.ordinal(breakdown.internalPosition),
+      suitLabel,
+      formula: this.localizedSumFormula(breakdown),
+    });
   }
 
   private markPhaseCompleted(phaseId: CutTrainingPhaseId): void {
@@ -871,7 +1064,7 @@ export class RiffleCutTrainer {
     this.activePointerId = null;
     this.riffleSlot.set(0);
     this.lastEvaluation.set(null);
-    this.feedback.set(null);
+    this.feedbackEvent.set(null);
     this.selectedDirection.set(null);
     this.selectedDistance.set(null);
   }

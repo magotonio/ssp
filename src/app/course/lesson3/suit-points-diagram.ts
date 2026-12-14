@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { getNextSuit, SUIT_BY_CODE, SuitCode } from '../../ssp/ssp-stack';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { I18nService } from '../../i18n/i18n.service';
+import { getNextSuit, SuitCode } from '../../ssp/ssp-stack';
 import { SuitIcon } from '../../ssp/suit-icon';
 
 export interface SuitPointMarker {
   readonly number: 1 | 2 | 3 | 4;
-  readonly label: string;
   readonly tipX: number;
   readonly tipY: number;
   readonly badgeX: number;
@@ -16,43 +16,41 @@ export interface SuitPointMarker {
   readonly highlightArc?: string;
 }
 
-export interface SuitAnatomyItem {
+interface SuitAnatomyGeometry {
   readonly code: SuitCode;
   readonly order: 1 | 2 | 3 | 4;
-  readonly displayName: string;
-  readonly shortHint: string;
-  readonly countBadge: string;
-  readonly deckColorLabel: 'Negro' | 'Rojo';
-  readonly parityLabel: 'Impar' | 'Par';
+  readonly isBlack: boolean;
+  readonly isOdd: boolean;
   readonly inkHex: string;
   readonly cardTintBg: string;
   readonly cardTintBorder: string;
-  readonly featureKindLabel: string;
-  readonly explanation: string;
   readonly stemNote: boolean;
   readonly markers: readonly SuitPointMarker[];
 }
 
-export const SUIT_ANATOMY_ITEMS: readonly SuitAnatomyItem[] = [
+export interface SuitAnatomyItem extends SuitAnatomyGeometry {
+  readonly displayName: string;
+  readonly shortHint: string;
+  readonly countBadge: string;
+  readonly deckColorLabel: string;
+  readonly parityLabel: string;
+  readonly featureKindLabel: string;
+  readonly explanation: string;
+}
+
+const SUIT_ANATOMY_GEOMETRY: readonly SuitAnatomyGeometry[] = [
   {
     code: 'P',
     order: 1,
-    displayName: 'Picas',
-    shortHint: '1 punta aguda arriba',
-    countBadge: '1 punta',
-    deckColorLabel: 'Negro',
-    parityLabel: 'Impar',
+    isBlack: true,
+    isOdd: true,
     inkHex: '#18181b',
     cardTintBg: '#f8fafc',
     cardTintBorder: '#cbd5e1',
-    featureKindLabel: '1 pico superior',
-    explanation:
-      'La pica culmina arriba en una única punta afilada. Su pequeño pie inferior actúa solo como base o tallo de apoyo, por lo que representa el número 1.',
     stemNote: true,
     markers: [
       {
         number: 1,
-        label: 'Punta superior única',
         tipX: 110,
         tipY: 44,
         badgeX: 110,
@@ -67,22 +65,15 @@ export const SUIT_ANATOMY_ITEMS: readonly SuitAnatomyItem[] = [
   {
     code: 'C',
     order: 2,
-    displayName: 'Corazones',
-    shortHint: '2 curvas superiores',
-    countBadge: '2 sobresalientes',
-    deckColorLabel: 'Rojo',
-    parityLabel: 'Par',
+    isBlack: false,
+    isOdd: false,
     inkHex: '#e11d48',
     cardTintBg: '#fff1f2',
     cardTintBorder: '#fecdd3',
-    featureKindLabel: '2 curvas / lóbulos superiores',
-    explanation:
-      'Al mirar la parte superior del corazón destacan claramente dos lóbulos o curvas redondeadas que sobresalen en paralelo, dándole el valor 2.',
     stemNote: false,
     markers: [
       {
         number: 1,
-        label: 'Sobresaliente izquierdo',
         tipX: 80,
         tipY: 39,
         badgeX: 68,
@@ -95,7 +86,6 @@ export const SUIT_ANATOMY_ITEMS: readonly SuitAnatomyItem[] = [
       },
       {
         number: 2,
-        label: 'Sobresaliente derecho',
         tipX: 140,
         tipY: 39,
         badgeX: 152,
@@ -111,22 +101,15 @@ export const SUIT_ANATOMY_ITEMS: readonly SuitAnatomyItem[] = [
   {
     code: 'T',
     order: 3,
-    displayName: 'Tréboles',
-    shortHint: '3 hojas redondeadas',
-    countBadge: '3 sobresalientes',
-    deckColorLabel: 'Negro',
-    parityLabel: 'Impar',
+    isBlack: true,
+    isOdd: true,
     inkHex: '#18181b',
     cardTintBg: '#f8fafc',
     cardTintBorder: '#cbd5e1',
-    featureKindLabel: '3 hojas sobresalientes',
-    explanation:
-      'El trébol despliega tres hojas bien diferenciadas (una arriba y dos a los lados). Igual que en la pica, el tallo inferior es solo el pie y no se cuenta: valor 3.',
     stemNote: true,
     markers: [
       {
         number: 1,
-        label: 'Hoja superior',
         tipX: 110,
         tipY: 44.5,
         badgeX: 110,
@@ -139,7 +122,6 @@ export const SUIT_ANATOMY_ITEMS: readonly SuitAnatomyItem[] = [
       },
       {
         number: 2,
-        label: 'Hoja izquierda',
         tipX: 57.5,
         tipY: 107,
         badgeX: 25,
@@ -152,7 +134,6 @@ export const SUIT_ANATOMY_ITEMS: readonly SuitAnatomyItem[] = [
       },
       {
         number: 3,
-        label: 'Hoja derecha',
         tipX: 162.5,
         tipY: 107,
         badgeX: 195,
@@ -168,22 +149,15 @@ export const SUIT_ANATOMY_ITEMS: readonly SuitAnatomyItem[] = [
   {
     code: 'D',
     order: 4,
-    displayName: 'Diamantes (Rombos)',
-    shortHint: '4 esquinas o vértices',
-    countBadge: '4 puntas',
-    deckColorLabel: 'Rojo',
-    parityLabel: 'Par',
+    isBlack: false,
+    isOdd: false,
     inkHex: '#e11d48',
     cardTintBg: '#fff1f2',
     cardTintBorder: '#fecdd3',
-    featureKindLabel: '4 puntas o esquinas',
-    explanation:
-      'El diamante o rombo es una figura geométrica de cuatro vértices afilados (arriba, derecha, abajo e izquierda), lo que lo asocia de inmediato con el número 4.',
     stemNote: false,
     markers: [
       {
         number: 1,
-        label: 'Punta superior',
         tipX: 110,
         tipY: 44,
         badgeX: 110,
@@ -195,7 +169,6 @@ export const SUIT_ANATOMY_ITEMS: readonly SuitAnatomyItem[] = [
       },
       {
         number: 2,
-        label: 'Punta derecha',
         tipX: 156,
         tipY: 100,
         badgeX: 192,
@@ -207,7 +180,6 @@ export const SUIT_ANATOMY_ITEMS: readonly SuitAnatomyItem[] = [
       },
       {
         number: 3,
-        label: 'Punta inferior',
         tipX: 110,
         tipY: 156,
         badgeX: 110,
@@ -219,7 +191,6 @@ export const SUIT_ANATOMY_ITEMS: readonly SuitAnatomyItem[] = [
       },
       {
         number: 4,
-        label: 'Punta izquierda',
         tipX: 64,
         tipY: 100,
         badgeX: 28,
@@ -241,23 +212,41 @@ export const SUIT_ANATOMY_ITEMS: readonly SuitAnatomyItem[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SuitPointsDiagram {
-  protected readonly items = SUIT_ANATOMY_ITEMS;
+  protected readonly i18n = inject(I18nService);
+
   readonly selectedSuit = signal<SuitCode>('P');
   readonly showMarkers = signal<boolean>(true);
 
-  protected readonly selectedItem = computed<SuitAnatomyItem>(
-    () => SUIT_ANATOMY_ITEMS.find((item) => item.code === this.selectedSuit()) ?? SUIT_ANATOMY_ITEMS[0],
+  protected readonly items = computed<readonly SuitAnatomyItem[]>(() => {
+    const diagramT = this.i18n.t().lesson3.diagram;
+    const sspT = this.i18n.t().common.ssp;
+    return SUIT_ANATOMY_GEOMETRY.map((geom) => {
+      const suitT = diagramT.suits[geom.code];
+      return {
+        ...geom,
+        displayName: suitT.displayName,
+        shortHint: suitT.shortHint,
+        countBadge: suitT.countBadge,
+        deckColorLabel: geom.isBlack ? sspT.deckColorBlack : sspT.deckColorRed,
+        parityLabel: geom.isOdd ? diagramT.parityOdd : diagramT.parityEven,
+        featureKindLabel: suitT.featureKindLabel,
+        explanation: suitT.explanation,
+      };
+    });
+  });
+
+  protected readonly selectedItem = computed<SuitAnatomyItem>(() => {
+    const list = this.items();
+    return list.find((item) => item.code === this.selectedSuit()) ?? list[0];
+  });
+
+  protected readonly nextSuitCode = computed<SuitCode>(() =>
+    getNextSuit(this.selectedSuit(), 1),
   );
 
-  protected readonly nextSuitMeta = computed(() => {
-    const nextCode = getNextSuit(this.selectedSuit(), 1);
-    return SUIT_BY_CODE[nextCode];
-  });
-
-  protected readonly twinSuitMeta = computed(() => {
-    const twinCode = getNextSuit(this.selectedSuit(), 2);
-    return SUIT_BY_CODE[twinCode];
-  });
+  protected readonly twinSuitCode = computed<SuitCode>(() =>
+    getNextSuit(this.selectedSuit(), 2),
+  );
 
   selectSuit(code: SuitCode): void {
     this.selectedSuit.set(code);
@@ -265,6 +254,32 @@ export class SuitPointsDiagram {
 
   toggleMarkers(): void {
     this.showMarkers.update((visible) => !visible);
+  }
+
+  protected cardAriaLabel(item: SuitAnatomyItem): string {
+    return this.i18n.format(this.i18n.t().lesson3.diagram.cardAria, {
+      order: item.order,
+      name: item.displayName,
+      count: item.countBadge,
+    });
+  }
+
+  protected suitOrderBadge(order: number): string {
+    return this.i18n.format(this.i18n.t().lesson3.diagram.suitOrderBadge, { order });
+  }
+
+  protected svgAriaLabel(item: SuitAnatomyItem): string {
+    return this.i18n.format(this.i18n.t().lesson3.diagram.svgAria, {
+      name: item.displayName,
+      count: item.countBadge,
+    });
+  }
+
+  protected deckColorInfo(item: SuitAnatomyItem): string {
+    return this.i18n.format(this.i18n.t().lesson3.diagram.deckColorInfo, {
+      color: item.deckColorLabel,
+      parity: item.parityLabel,
+    });
   }
 }
 

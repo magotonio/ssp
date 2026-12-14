@@ -38,6 +38,7 @@ describe('Lección 3 · El orden de los palos, diagrama de puntas y entrenador',
 
   describe('Pantalla interactiva Lesson3 (/curso/leccion-3)', () => {
     beforeEach(() => {
+      document.cookie = 'ssp_lang=es; path=/';
       TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
       clearCourseCookies(TestBed.inject(DOCUMENT));
     });

@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CourseProgressService } from '../course/course-progress.service';
+import { I18nService } from '../i18n/i18n.service';
+import { LanguageSwitcher } from '../i18n/language-switcher';
 import { Icon, IconName } from '../icon';
 
 export interface ToolCatalogItem {
@@ -28,14 +30,29 @@ export const TOOLS_CATALOG: readonly ToolCatalogItem[] = [
 
 @Component({
   selector: 'app-tools',
-  imports: [RouterLink, Icon],
+  imports: [RouterLink, Icon, LanguageSwitcher],
   templateUrl: './tools.html',
   styleUrl: './tools.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Tools {
   private readonly progress = inject(CourseProgressService);
+  protected readonly i18n = inject(I18nService);
 
   protected readonly courseRoute = this.progress.targetCourseRoute;
-  protected readonly tools = TOOLS_CATALOG;
+
+  protected readonly tools = computed<readonly ToolCatalogItem[]>(() => {
+    const shuffled = this.i18n.t().tools.catalog.shuffledDeck;
+    return [
+      {
+        id: 'baraja-mezclada',
+        title: shuffled.title,
+        description: shuffled.description,
+        route: '/herramientas/baraja',
+        badge: shuffled.badge,
+        icon: 'cards',
+        tone: 'peach',
+      },
+    ];
+  });
 }

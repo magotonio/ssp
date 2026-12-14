@@ -1,0 +1,29 @@
+{
+  "eyebrow": "HERRAMIENTAS DE PRÁCTICA",
+  "title": "Herramientas",
+  "description": "Utilidades rápidas para practicar la ordenación SSP a tu ritmo, sin distracciones y listas para usar en cualquier momento.",
+  "listAria": "Listado de herramientas",
+  "openTool": "Abrir herramienta",
+  "catalog": {
+    "shuffledDeck": {
+      "title": "Baraja mezclada",
+      "description": "Baraja las 52 cartas al azar y muéstralas en grande de una en una. Haz clic sobre cada carta para avanzar a la siguiente hasta completar el mazo.",
+      "badge": "52 cartas"
+    }
+  },
+  "shuffledDeck": {
+    "title": "Baraja mezclada",
+    "completedStatus": "{total} / {total} · Baraja completada",
+    "cardCounterPrefix": "Carta",
+    "previous": "Anterior",
+    "previousAria": "Volver a la carta anterior",
+    "shuffle": "Mezclar",
+    "progressAria": "Progreso de la baraja",
+    "viewerAria": "Visor de carta",
+    "stageHint": "Haz clic sobre la carta para pasar a la siguiente",
+    "completionText": "Has recorrido las {total} cartas de la baraja. Mezcla de nuevo cuando quieras empezar otra ronda.",
+    "shuffleAgain": "Volver a mezclar",
+    "lastCardAria": "{card}. Última carta ({position} de {total}). Pulsa para finalizar la baraja.",
+    "nextCardAria": "{card}. Carta {position} de {total}. Pulsa para mostrar la siguiente carta."
+  }
+}

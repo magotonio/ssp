@@ -1,0 +1,384 @@
+{
+  "header": {
+    "completed": "Lesson 6 completed"
+  },
+  "hero": {
+    "eyebrow": "LESSON 6 · INTERNAL POSITION IN EACH KINGDOM (1 TO 13)",
+    "badge": "Exact location",
+    "title": "Exact internal position: 1 to 13 within each kingdom",
+    "introPrefix": "In the previous lesson you learned how to identify which ",
+    "introKingdom": "kingdom",
+    "introMiddle1": " any card belongs to. Now you will master the ",
+    "introInternalPos": "exact internal position (1 to 13)",
+    "introMiddle2": " occupied by each of the 13 values (from ",
+    "introAceToKing": "Ace to King",
+    "introMiddle3": ") inside its block. By adding the ",
+    "introOffset": "kingdom offset",
+    "introMiddle4": ", you instantly get its exact position from ",
+    "introDeckRange": "1 to 52",
+    "introSuffix": ".",
+    "jumpToFlashcards": "Study flashcards ↓",
+    "jumpToTrainer": "Go to trainer ↓",
+    "offsetsAria": "Position offset for each kingdom"
+  },
+  "kingdoms": {
+    "P": {
+      "name": "Kingdom of Spades",
+      "displaySuitLabel": "Spades",
+      "rangeLabel": "Cards 1 to 13"
+    },
+    "C": {
+      "name": "Kingdom of Hearts",
+      "displaySuitLabel": "Hearts",
+      "rangeLabel": "Cards 14 to 26"
+    },
+    "T": {
+      "name": "Kingdom of Clubs",
+      "displaySuitLabel": "Clubs",
+      "rangeLabel": "Cards 27 to 39"
+    },
+    "D": {
+      "name": "Kingdom of Diamonds",
+      "displaySuitLabel": "Diamonds",
+      "rangeLabel": "Cards 40 to 52"
+    }
+  },
+  "math": {
+    "eyebrow": "APPROACH A · THE MATHEMATICAL METHOD",
+    "title": "The × 3 formula adjusted to the 1 to 13 range",
+    "descPrefix": "Multiply the card's numeric value by ",
+    "descMiddle1": ". If the result exceeds ",
+    "descMiddle2": ", subtract ",
+    "descMiddle3": " (or subtract ",
+    "descMiddle4": " if it exceeds ",
+    "descSuffix": ") to bring it back into the 1 to 13 range. Click any tile to send it to the checker:",
+    "pill": "Value × 3 (mod 13)",
+    "group1Title": "Ace to 4 · Direct (≤ 13)",
+    "group1Badge": "No subtraction",
+    "group2Title": "5 to 8 · Over 13",
+    "group2Badge": "− 13",
+    "group3Title": "9 to King · Over 26",
+    "group3Badge": "− 26",
+    "posShort": "pos."
+  },
+  "mnemonic": {
+    "eyebrow": "APPROACH B · THE AUTHOR'S MNEMONIC METHOD",
+    "title": "Direct associations so you never calculate mid-performance",
+    "descPrefix": "To avoid doing subtraction in the middle of a routine, the author splits the 13 values into two instant blocks and ",
+    "descHighlight": "seven unforgettable visual or verbal associations",
+    "descSuffix": ":",
+    "pill": "Zero math on stage",
+    "pillar1Label": "1. Low cards (Ace to 4)",
+    "pillar1Pill": "3 · 6 · 9 · 12",
+    "pillar1Title": "Instant multiplication by 3",
+    "pillar1DescPrefix": "From ",
+    "pillar1DescRange": "Ace to 4",
+    "pillar1DescMiddle": ", the 3 times table is effortless in your head with no subtraction: ",
+    "pillar1Pair1": "Ace → 3rd",
+    "pillar1Pair2": "2 → 6th",
+    "pillar1Pair3": "3 → 9th",
+    "pillar1And": " and ",
+    "pillar1Pair4": "4 → 12th",
+    "pillar2Label": "2. Known bookends (9 and King)",
+    "pillar2Pill": "9 → 1st · K → 13th",
+    "pillar2Title": "Opening and closing of each kingdom",
+    "pillar2DescPrefix": "The ",
+    "pillar2DescMiddle1": " always holds the ",
+    "pillar2DescFirstPos": "1st position",
+    "pillar2DescMiddle2": " (opening every kingdom and the deck itself with 9♠) and the ",
+    "pillar2DescKing": "King (K)",
+    "pillar2DescMiddle3": " always closes at the ",
+    "pillar2DescLastPos": "13th position",
+    "associationsHeading": "3. Visual and verbal hooks for the remaining 7 cards",
+    "associationsAria": "Mnemonic associations for the remaining 7 cards",
+    "rankBadgePrefix": "Value",
+    "cards": {
+      "5": {
+        "badgeRank": "5",
+        "positionLabel": "2nd position",
+        "title": "Mirror of 2",
+        "description": "The digit 5 looks like a mirror image of the number 2 → 2nd position."
+      },
+      "6_7": {
+        "badgeRank": "6 & 7",
+        "positionLabel": "5th & 8th pos.",
+        "title": "One short, one past",
+        "description": "6 falls \"one short\" (5th position instead of 6th) and 7 goes \"one past\" (8th position instead of 7th)."
+      },
+      "8": {
+        "badgeRank": "8",
+        "positionLabel": "11th position",
+        "title": "\"Snowman\"",
+        "description": "An 8 is made of two stacked circles like a snowman (a pair of snowballs). Since 11 is made of two 1s (a pair of sticks), link one pair to the other → 11th position."
+      },
+      "10": {
+        "badgeRank": "10",
+        "positionLabel": "4th position",
+        "title": "\"10-4\" (Copy that!)",
+        "description": "Just like the classic radio callout \"10-4\" (\"message received\"), 10 pairs straight with 4 → 4th position."
+      },
+      "11": {
+        "badgeRank": "J",
+        "positionLabel": "7th position",
+        "title": "Flipped 7 & Jackpot",
+        "description": "Turn a capital J upside down and it shapes a 7 — plus \"Jack\" calls to mind a lucky 7 Jackpot → 7th position."
+      },
+      "12": {
+        "badgeRank": "Q",
+        "positionLabel": "10th position",
+        "title": "A \"Perfect 10\"",
+        "description": "The Queen (Q) is remembered as a \"perfect 10\" → 10th position."
+      }
+    }
+  },
+  "inspector": {
+    "eyebrow": "COMBINING WITH THE KINGDOMS · 1 TO 52",
+    "title": "How internal position and kingdom offset add up",
+    "descPrefix": "Try any example or pick a value and suit to see how the ",
+    "descInternal": "internal position (1–13)",
+    "descMiddle": " plus the ",
+    "descOffset": "kingdom offset (+0, +13, +26 or +39)",
+    "descSuffix": " reveals the exact spot in the deck:",
+    "pill": "Internal pos. + Kingdom = #1–52",
+    "examplesAria": "Examples of adding the kingdom offset",
+    "examples": {
+      "9P": "9 = 1st pos. + Spades (+0) → #1",
+      "10C": "\"10-4\" = 4th pos. + Hearts (+13) → #17",
+      "7D": "7 goes past = 8th pos. + Clubs (+26) → #34",
+      "AC": "Ace (1×3) = 3rd pos. + Diamonds (+39) → #42"
+    },
+    "heading": "Inspect any card in the deck",
+    "rankGroupAria": "Value to inspect",
+    "suitGroupAria": "Suit to inspect",
+    "internalPosArrow": "→ Internal position",
+    "positionResult": "Position #{position}",
+    "rankRuleLabel": "Value ({rank}):"
+  },
+  "flashcardsSection": {
+    "eyebrow": "APPROACH C · STUDY FLASHCARDS & MARKED DECK",
+    "title": "Deck of 13 double-sided study flashcards",
+    "descPrefix": "Drill just like with ",
+    "descCards": "13 physical double-sided flashcards",
+    "descMiddle": " (the card value on one side and its 1 to 13 position on the other). Shuffle them at random, flip each card to check your answer, or reverse the direction (",
+    "descReverse": "Position → Value",
+    "descSuffix": "):",
+    "pill": "13 flippable cards",
+    "markedDeckTitle": "Recommended physical drill: marking a deck from 1 to 52",
+    "markedDeckPrefix": "Set up a full practice deck in ",
+    "markedDeckStack": "SSP stack order",
+    "markedDeckMiddle1": " (from the ",
+    "markedDeckMiddle2": " at position 1 to the ",
+    "markedDeckMiddle3": " at 52) and write the numbers ",
+    "markedDeckRange": "1 to 52",
+    "markedDeckSuffix": " on the backs with a permanent marker. You can drill instantly from either faces or backs and even use that deck in prediction routines."
+  },
+  "flashcards": {
+    "modeGroupAria": "Study flashcard direction",
+    "modeRankToPos": "Value → Position",
+    "modePosToRank": "Position → Value",
+    "shuffleBtn": "Shuffle 13 cards",
+    "orderBtn": "Order A → K",
+    "cardAriaFlipped": "Back of flashcard {step}. Click to return to the front",
+    "cardAriaFront": "Front of flashcard {step}. Click to flip and reveal the back",
+    "cardStep": "Card {step}",
+    "badgeBack": "Back · Answer",
+    "badgeFront": "Front · Prompt",
+    "rankSideLabel": "Card value",
+    "rankValueDetail": "{displayName} · Numeric value {value}",
+    "posSideLabel": "Internal position in kingdom",
+    "posDetail": "Position {position} of 13 · {tag}",
+    "tapToHide": "Click the card to hide the back again",
+    "tapToFlip": "Click the card to flip and check the other side",
+    "studyNoteHeading": "Study note",
+    "answerSummary": "{displayName} ↔ {ordinal} position",
+    "mnemonicLabel": "Mnemonic:",
+    "promptRankPrefix": "Mentally recall which position from ",
+    "promptRankRange": "1 to 13",
+    "promptRankMiddle": " belongs to value ",
+    "promptRankSuffix": ", then click the card to check.",
+    "promptPosPrefix": "Mentally recall which value holds the ",
+    "promptPosOrdinal": "{ordinal} position",
+    "promptPosSuffix": " in each kingdom, then flip the card.",
+    "hideBackBtn": "Hide back",
+    "flipBtn": "Flip card",
+    "prevAria": "Previous flashcard",
+    "prevBtn": "Previous",
+    "nextAria": "Next flashcard",
+    "nextBtn": "Next",
+    "quickSelectAria": "Select study flashcard",
+    "quickSelectRankAria": "Go to flashcard for value {rank}",
+    "quickSelectPosAria": "Go to flashcard for the {ordinal} position"
+  },
+  "trainerSection": {
+    "eyebrow": "TIMED PRACTICE · ALL 13 VALUES WITHOUT REPETITION",
+    "title": "Internal position trainer (13-value cycle)",
+    "descPrefix": "All ",
+    "descRanks": "13 values (Ace to King)",
+    "descMiddle": " are shuffled and shown one by one so you can tap which ",
+    "descPos": "position from 1 to 13",
+    "descSuffix": " they occupy within their kingdom, with a stopwatch, hit/miss counter, mnemonic hints on misses, and cycle reset.",
+    "pill": "13 values · Position 1–13",
+    "goalLabel": "Recommended target:",
+    "goalPrefix": " lean on the author's associations at first (",
+    "goalSuffix": ") until you complete all 13 values with zero errors in under 20 seconds."
+  },
+  "trainer": {
+    "scoreboardAria": "Scoreboard and stopwatch for the internal position trainer",
+    "cycleLabel": "Cycle",
+    "timeLabel": "Time",
+    "pauseTimerAria": "Pause stopwatch and hide value",
+    "startTimerAria": "Start stopwatch and reveal value",
+    "hitsLabel": "Hits",
+    "missesLabel": "Misses",
+    "accuracyLabel": "Accuracy",
+    "resetBtn": "Reset cycle",
+    "progressAria": "Values solved in the 13 internal positions cycle",
+    "progressSubtitle": "13 values (Ace to King) shuffled without repetition",
+    "completedCount": "{hits} of {total} completed",
+    "summaryEyebrow": "13-value cycle finished",
+    "summaryTitle": "You solved the internal position of all 13 values!",
+    "newCycleBtn": "New 13-value cycle",
+    "totalTimeLabel": "Total time",
+    "avgPaceLabel": "Average pace",
+    "paceUnit": "{seconds} s / value",
+    "stepLabel": "Value {step} of {total}",
+    "currentRankAria": "Current value: {name}",
+    "valueBadge": "Value {value}",
+    "hiddenResumeAria": "Resume stopwatch and reveal value {step} of {total}",
+    "hiddenStartAria": "Start stopwatch and reveal the first value",
+    "pausedTitle": "Stopwatch paused",
+    "hiddenTitle": "Hidden value",
+    "tapHintPrefix": "Click ",
+    "tapHintOr": " or ",
+    "tapHintPlay": "Play",
+    "tapHintSuffix": " to reveal",
+    "questionActivePrefix": "Which internal position (1 to 13) does ",
+    "questionActiveSuffix": " occupy?",
+    "questionIdle": "Which internal position does the value occupy in its kingdom?",
+    "instructionActivePrefix": "Use the ",
+    "instructionActiveMnemonic": "mnemonic association",
+    "instructionActiveOr": " or the ",
+    "instructionActiveFormula": "× 3 formula",
+    "instructionActiveSuffix": " and click its exact position:",
+    "instructionIdlePrefix": "Start the stopwatch by clicking the question mark (",
+    "instructionIdleMiddle": ") or the ",
+    "instructionIdlePlay": "Play",
+    "instructionIdleSuffix": " button to reveal the value and enable the 13 positions:",
+    "selectPosLabel": "Select the internal position in the block (1st to 13th)",
+    "posGroupAria": "Internal position from 1 to 13",
+    "posBtnAria": "{ordinal} position",
+    "posWordShort": "pos",
+    "disabledNoticePrefix": "Positions 1 to 13 are disabled while the value is hidden. Click ",
+    "disabledNoticeOr": " or ",
+    "disabledNoticePlay": "Play",
+    "disabledNoticeSuffix": " when you are ready.",
+    "shortcutsLabel": "Key shortcuts:",
+    "shortcutsPrefix": " A–4 multiply ",
+    "shortcutsFormula": "× 3",
+    "shortcutsNineEq": " = 1st · ",
+    "shortcutsKingEq": " = 13th · ",
+    "feedbackCycleDoneHeading": "13-value cycle cleared! Final hit: {name} → {ordinal} position.",
+    "feedbackHitHeading": "Hit! Value {name} occupies the {ordinal} position of its kingdom.",
+    "feedbackHitDetail": "{rule} (Formula: {formula}).",
+    "feedbackMissHeading": "Miss! Value {name} is not at the {ordinal} position. Try again."
+  },
+  "rules": {
+    "1": {
+      "displayName": "Ace (A)",
+      "mnemonicTag": "Direct × 3",
+      "mnemonicRule": "From Ace to 4, multiply directly by 3: 1 × 3 = 3rd position.",
+      "hintOnMiss": "Hint: Ace is worth 1. For low cards (A–4), simply multiply by 3 directly (1 × 3)."
+    },
+    "2": {
+      "displayName": "2",
+      "mnemonicTag": "Direct × 3",
+      "mnemonicRule": "From Ace to 4, multiply directly by 3: 2 × 3 = 6th position.",
+      "hintOnMiss": "Hint: For cards from Ace to 4, multiply their value directly by 3 (2 × 3)."
+    },
+    "3": {
+      "displayName": "3",
+      "mnemonicTag": "Direct × 3",
+      "mnemonicRule": "From Ace to 4, multiply directly by 3: 3 × 3 = 9th position.",
+      "hintOnMiss": "Hint: For cards from Ace to 4, multiply their value directly by 3 (3 × 3)."
+    },
+    "4": {
+      "displayName": "4",
+      "mnemonicTag": "Direct × 3",
+      "mnemonicRule": "From Ace to 4, multiply directly by 3: 4 × 3 = 12th position.",
+      "hintOnMiss": "Hint: For cards from Ace to 4, multiply their value directly by 3 (4 × 3)."
+    },
+    "5": {
+      "displayName": "5",
+      "mnemonicTag": "Mirror of 2",
+      "mnemonicRule": "The digit 5 looks visually like a mirror image of 2 → 2nd position.",
+      "hintOnMiss": "Mnemonic hint: picture the silhouette of 5 as a mirror reflection of another digit (or calculate 15 − 13)."
+    },
+    "6": {
+      "displayName": "6",
+      "mnemonicTag": "One short",
+      "mnemonicRule": "In the 6 & 7 pair, 6 falls \"one short\": 5th position instead of 6th.",
+      "hintOnMiss": "Mnemonic hint: remember the 6 & 7 pair; 6 falls \"one short\" of its own number (or calculate 18 − 13)."
+    },
+    "7": {
+      "displayName": "7",
+      "mnemonicTag": "One past",
+      "mnemonicRule": "In the 6 & 7 pair, 7 goes \"one past\": 8th position instead of 7th.",
+      "hintOnMiss": "Mnemonic hint: remember the 6 & 7 pair; 7 goes \"one past\" its own number (or calculate 21 − 13)."
+    },
+    "8": {
+      "displayName": "8",
+      "mnemonicTag": "\"Snowman\" (11)",
+      "mnemonicRule": "An 8 is made of two stacked circles like a snowman (a pair of snowballs). Since 11 is made of two 1s (a pair of sticks), link one pair to the other → 11th position.",
+      "hintOnMiss": "Mnemonic hint: 8 is a pair of snowballs (\"Snowman\") linked to the other pair (the two 1s of 11), or calculate 24 − 13."
+    },
+    "9": {
+      "displayName": "9",
+      "mnemonicTag": "Kingdom opener",
+      "mnemonicRule": "Known bookend: 9 always opens each kingdom (just as 9♠ starts the deck) → 1st position.",
+      "hintOnMiss": "Hint: 9 is one of the two fixed bookends of every block; recall which value starts the deck (27 − 26)."
+    },
+    "10": {
+      "displayName": "10",
+      "mnemonicTag": "\"10-4\" (Copy that!)",
+      "mnemonicRule": "Like the classic radio callout \"10-4\" (\"message received\"), 10 locks onto 4 → 4th position.",
+      "hintOnMiss": "Mnemonic hint: think of the classic radio confirmation code \"10-…\" (or calculate 30 − 26)."
+    },
+    "11": {
+      "displayName": "Jack (J / 11)",
+      "mnemonicTag": "Flipped 7 · Jackpot",
+      "mnemonicRule": "Flip a capital J upside down and it shapes a 7 — plus \"Jack\" calls to mind a lucky 7 Jackpot → 7th position.",
+      "hintOnMiss": "Mnemonic hint: picture a capital J flipped upside down, or think of a lucky \"Jackpot\" digit (or calculate 33 − 26)."
+    },
+    "12": {
+      "displayName": "Queen (Q / 12)",
+      "mnemonicTag": "A \"Perfect 10\"",
+      "mnemonicRule": "The Queen (Q) is a \"perfect 10\" → 10th position.",
+      "hintOnMiss": "Mnemonic hint: the Queen (Q) is remembered as a \"perfect …\" (or calculate 36 − 26)."
+    },
+    "13": {
+      "displayName": "King (K / 13)",
+      "mnemonicTag": "Kingdom closer",
+      "mnemonicRule": "Known bookend: the King (K) always closes each 13-card block → 13th position.",
+      "hintOnMiss": "Hint: the King (K, value 13) is the closing bookend of every kingdom (39 − 26)."
+    }
+  },
+  "closing": {
+    "eyebrow": "WRAP-UP · INTERNAL POSITION MASTERED",
+    "title": "All 13 positions in every kingdom are now under your control",
+    "descPrefix": "With the kingdom located (",
+    "descSpades": " Spades, ",
+    "descHearts": " Hearts, ",
+    "descClubs": " Clubs, and ",
+    "descDiamonds": " Diamonds) and the ",
+    "descInternal": "internal position from 1 to 13",
+    "descMiddle": " automatic for every value, you now have every piece needed to pinpoint any card in the deck. In ",
+    "descNextLesson": "Lesson 7",
+    "descSuffix": " you will put this mastery into practice by training tactile cutting, riffling, and deviation estimation across all 52 cards.",
+    "completeBtn": "Complete Lesson 6",
+    "completedBtn": "Lesson 6 completed",
+    "nextLessonBtn": "Go to Lesson 7",
+    "prevLessonBtn": "Review Lesson 5",
+    "homeBtn": "Back to home",
+    "savedMessage": "Great work! Your progress in Lesson 6 has been saved in this browser."
+  }
+}

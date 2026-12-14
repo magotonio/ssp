@@ -1,0 +1,121 @@
+{
+  "nav": {
+    "skipToContent": "Saltar al contenido",
+    "backToHomeAria": "Volver a la portada de StackSSP",
+    "home": "Inicio",
+    "course": "Curso",
+    "tools": "Herramientas",
+    "footerAria": "Navegación del pie de página",
+    "rightsReserved": "Todos los derechos reservados."
+  },
+  "language": {
+    "switcherAria": "Selector de idioma",
+    "esLabel": "Español",
+    "enLabel": "English",
+    "esShort": "ES",
+    "enShort": "EN"
+  },
+  "status": {
+    "inProgress": "En progreso",
+    "completedSuffix": "Completada",
+    "cookiesDisabled": "Las cookies están desactivadas en tu navegador. Podrás usar este módulo con normalidad, aunque el progreso no se recordará al cerrar la pestaña."
+  },
+  "titles": {
+    "home": "StackSSP",
+    "introduction": "Introducción · Ordenación SSP | StackSSP",
+    "lesson1": "Lección 1 · Montaje de la baraja | StackSSP",
+    "lesson2": "Lección 2 · Cálculo del siguiente índice | StackSSP",
+    "lesson3": "Lección 3 · El orden de los palos | StackSSP",
+    "lesson4": "Lección 4 · Integración de índice y palo | StackSSP",
+    "lesson5": "Lección 5 · Los cuatro reinos de la baraja | StackSSP",
+    "lesson6": "Lección 6 · Posición interna en cada reino | StackSSP",
+    "lesson7": "Lección 7 · Integración y localización al tacto | StackSSP",
+    "lesson8": "Lección 8 · Los 13 principios de la SSP | StackSSP",
+    "tools": "Herramientas | StackSSP",
+    "shuffledDeck": "Baraja mezclada · Herramientas | StackSSP"
+  },
+  "lessons": {
+    "introduccion": {
+      "label": "Introducción",
+      "title": "Construcción visual de la SSP"
+    },
+    "leccion-1": {
+      "label": "Lección 1",
+      "title": "Montaje de la baraja en las manos"
+    },
+    "leccion-2": {
+      "label": "Lección 2",
+      "title": "Cálculo del siguiente índice"
+    },
+    "leccion-3": {
+      "label": "Lección 3",
+      "title": "El orden de los palos"
+    },
+    "leccion-4": {
+      "label": "Lección 4",
+      "title": "Integración de índice y palo"
+    },
+    "leccion-5": {
+      "label": "Lección 5",
+      "title": "Los cuatro reinos de la baraja"
+    },
+    "leccion-6": {
+      "label": "Lección 6",
+      "title": "Posición interna en cada reino"
+    },
+    "leccion-7": {
+      "label": "Lección 7",
+      "title": "Integración y localización al tacto"
+    },
+    "leccion-8": {
+      "label": "Lección 8",
+      "title": "Los 13 principios de la SSP"
+    }
+  },
+  "ssp": {
+    "cardFullNameTemplate": "{value} de {suit}",
+    "suits": {
+      "P": {
+        "code": "P",
+        "plural": "Picas",
+        "singular": "Pica",
+        "color": "Negro"
+      },
+      "C": {
+        "code": "C",
+        "plural": "Corazones",
+        "singular": "Corazón",
+        "color": "Rojo"
+      },
+      "T": {
+        "code": "T",
+        "plural": "Tréboles",
+        "singular": "Trébol",
+        "color": "Verde"
+      },
+      "D": {
+        "code": "D",
+        "plural": "Diamantes",
+        "singular": "Diamante",
+        "color": "Azul"
+      }
+    },
+    "ranks": {
+      "1": "As",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "10",
+      "11": "Jota",
+      "12": "Reina",
+      "13": "Rey"
+    },
+    "deckColorBlack": "Negro",
+    "deckColorRed": "Rojo"
+  }
+}

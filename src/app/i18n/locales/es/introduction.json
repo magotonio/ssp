@@ -1,0 +1,147 @@
+{
+  "header": {
+    "completedPill": "Introducción completada"
+  },
+  "hero": {
+    "eyebrow": "INTRODUCCIÓN · FUNDAMENTOS",
+    "title": "Introducción a la ordenación SSP",
+    "paragraph1Before": "La ordenación ",
+    "paragraph1Strong": "SSP (Si Stebbins Poderosa)",
+    "paragraph1After": " es una baraja ordenada matemática y cíclica pensada para la cartomagia. A partir de un principio aritmético oculto, organiza las 52 cartas sin repeticiones formando un ciclo continuo: al terminar la última carta se enlaza de nuevo con la primera.",
+    "paragraph2Before": "Frente a ordenaciones clásicas donde el patrón salta a la vista, la SSP ",
+    "paragraph2Strong1": "rompe la alternancia de colores y de valores pares e impares",
+    "paragraph2Middle": ", ofreciendo el aspecto natural de una baraja mezclada y permitiéndote localizar cualquier carta al instante a partir del ",
+    "paragraph2After": "."
+  },
+  "circleSection": {
+    "title": "Método de construcción gráfico: los 52 huecos",
+    "descriptionBefore": "Cada punto del reloj representa una carta con un color distinto por palo. Reproduce el reparto y ",
+    "descriptionStrong": "toca o haz clic en cualquier punto",
+    "descriptionAfter": " para descubrir qué carta ocupa ese lugar.",
+    "badge": "Interactivo · 4 colores",
+    "rulesHeading": "Cómo se distribuye la baraja",
+    "rules": {
+      "P": {
+        "heading": "1. Picas · Punto de partida",
+        "description": "Se coloca el As de Picas arriba (las 12 del reloj) y se avanza contando de 3 en 3 huecos en sentido horario para situar 2, 3, 4… hasta el Rey de Picas."
+      },
+      "C": {
+        "heading": "2. Corazones · Tras el 5 de Picas",
+        "description": "El As de Corazones se sitúa justo en el hueco siguiente al 5 de Picas, y continúa el conteo de 3 en 3 para el resto de corazones."
+      },
+      "T": {
+        "heading": "3. Tréboles · Tras el 5 de Corazones",
+        "description": "El As de Tréboles se coloca inmediatamente después del 5 de Corazones, avanzando de nuevo de 3 en 3 hasta completar el palo."
+      },
+      "D": {
+        "heading": "4. Diamantes (rombos) · Tras el 5 de Tréboles",
+        "description": "El As de Diamantes se posiciona tras el 5 de Tréboles y mantiene el salto de 3 en 3 hasta ocupar los últimos huecos libres."
+      }
+    },
+    "result": {
+      "title": "Lectura final de la ordenación SSP",
+      "textBefore": "Las 52 cartas encajan exactamente sin solaparse. Si tomamos el ",
+      "textMiddle1": " como primera carta y leemos el círculo en el sentido de las agujas del reloj (",
+      "sequenceSample": "9P → 5C → AT → 10P…",
+      "textMiddle2": "), el ",
+      "textAfter": " cierra la secuencia en la posición 52.",
+      "highlightStart": "Señalar 1ª · 9 de Picas",
+      "highlightEnd": "Señalar 52ª · Rey de Diamantes"
+    }
+  },
+  "properties": {
+    "sectionAria": "Propiedades de la ordenación SSP",
+    "cyclic": {
+      "title": "Naturaleza matemática y cíclica",
+      "description": "Es una estructura cíclica de tipo rosario: después de la última carta vuelve a empezar la primera, por lo que admite cortes completos sin alterar el ciclo interno."
+    },
+    "mnemonicLook": {
+      "title": "Aspecto de baraja mnemónica",
+      "description": "A diferencia de la Si Stebbins tradicional, no muestra una alternancia evidente de colores (rojo/negro) ni de cartas pares e impares, resultando indetectable para los espectadores."
+    },
+    "directLookup": {
+      "title": "Localización directa (9P a KD)",
+      "description": "Al fijar el 9 de Picas en la posición 1 y el Rey de Diamantes en la 52, es posible deducir la posición de cualquier carta con reglas muy simples y mínima memorización."
+    }
+  },
+  "closing": {
+    "eyebrow": "SIGUIENTE PASO · PREPARACIÓN PARA LA LECCIÓN 1",
+    "title": "De la teoría sobre el reloj a las manos",
+    "textBefore": "Este esquema circular de 52 huecos es una explicación visual para entender de dónde nace la estructura de la SSP; llevarlo a la práctica sobre un tapete requeriría una mesa enorme. En la ",
+    "textStrong1": "Lección 1",
+    "textMiddle": " aprenderás una técnica sencilla y directa para ",
+    "textStrong2": "ordenar la baraja directamente en las manos",
+    "textAfter": ".",
+    "completeButton": "Completar Introducción",
+    "completedButton": "Introducción completada",
+    "goToLesson1": "Ir a la Lección 1",
+    "backToHome": "Volver a la portada",
+    "completedNote": "Tu avance se ha guardado en este navegador. Continúa con la Lección 1 para montar tu baraja física."
+  },
+  "circle": {
+    "legendAria": "Leyenda de colores por palo y avance rápido",
+    "legendPillAria": "Mostrar reparto hasta {suit} ({color})",
+    "svgAria": "Círculo interactivo de 52 huecos de la baraja SSP. Pulsa o usa las flechas del teclado sobre un punto para ver qué carta contiene.",
+    "landmarkStartSlot": "12 h · Hueco inicial (AP)",
+    "landmarkFirstSsp": "← 1ª SSP · 9 de Picas",
+    "landmarkLastSsp": "52ª · KD (final)",
+    "slotAriaPlaced": "Hueco {slot} del reloj: {card} ({code}), color {color}, posición {position} en la ordenación SSP",
+    "slotAriaEmpty": "Hueco {slot} del reloj: vacío",
+    "prevSlotAria": "Inspeccionar hueco anterior (sentido antihorario)",
+    "prevSlotTitle": "Hueco anterior",
+    "nextSlotAria": "Inspeccionar hueco siguiente (sentido horario)",
+    "nextSlotTitle": "Siguiente en sentido horario",
+    "prevSlotShortAria": "Inspeccionar hueco anterior",
+    "nextSlotShortAria": "Inspeccionar hueco siguiente",
+    "positionLabel": "Posición {position} en SSP",
+    "startTag": " · Inicio",
+    "endTag": " · Final",
+    "emptyBadge": "Vacío",
+    "emptySlotTitle": "Hueco {slot} libre",
+    "emptySlotDetail": "Aún no se ha repartido carta en este punto ({current}/{total}).",
+    "idleBadge": "0 / {total} cartas",
+    "idleTitle": "Reloj de 52 puntos",
+    "idleDetail": "Inicia la animación o toca un punto para explorarlo.",
+    "cardsProgress": "{current} / {total} cartas",
+    "rules": {
+      "initialSlot": "Hueco inicial arriba (las 12 en punto)",
+      "afterFive": "Justo en el hueco siguiente al 5 de {suit}",
+      "stepThree": "Contando 3 huecos desde el {card}"
+    },
+    "stage": {
+      "manualPlacedTitle": "{card} ({code}) · Posición {position} en SSP",
+      "manualPlacedDetail": "{rule}. Punto de color {color} en el hueco {slot} del reloj.",
+      "manualEmptyTitle": "Hueco {slot} del reloj · Sin carta todavía",
+      "manualEmptyDetail": "En este momento se han repartido {current} de {total} cartas. Avanza la animación para completar el círculo.",
+      "idleTitle": "52 huecos dispuestos como un reloj",
+      "idleDetail": "Pulsa «Reproducir» o «+1 carta» para colocar el As de Picas arriba (a las 12) y ver cómo se distribuyen los 4 palos contando de 3 en 3.",
+      "phaseTitle": "Fase {phase} · Repartiendo {suit} ({placed}/13)",
+      "phaseCardDetail": "{card}: {rule}.",
+      "phaseFallbackP": "Se empieza en las 12 en punto y se avanza de 3 en 3 huecos.",
+      "phaseFallbackC": "El As de Corazones se sitúa justo después del 5 de Picas.",
+      "phaseFallbackT": "El As de Tréboles se sitúa justo después del 5 de Corazones.",
+      "phaseFallbackD": "El As de Diamantes se sitúa justo después del 5 de Tréboles.",
+      "completeTitle": "¡Círculo completo! Las 52 cartas encajan sin solaparse",
+      "completeDetail": "Fijando el 9 de Picas como posición 1 y leyendo en sentido horario, se recorre toda la ordenación SSP hasta el Rey de Diamantes (posición 52). Toca cualquier punto para ver su carta."
+    },
+    "controls": {
+      "stepBackAria": "Retroceder una carta",
+      "stepBack": "-1 carta",
+      "pause": "Pausar",
+      "replay": "Repetir",
+      "resume": "Continuar",
+      "play": "Reproducir",
+      "stepForwardAria": "Avanzar una carta",
+      "stepForward": "+1 carta",
+      "clear": "Vaciar",
+      "showAll": "Ver las 52 cartas",
+      "speedAria": "Velocidad de la animación",
+      "speedLabel": "Velocidad:",
+      "speeds": {
+        "slow": "Pausada",
+        "normal": "Normal",
+        "fast": "Rápida"
+      }
+    }
+  }
+}

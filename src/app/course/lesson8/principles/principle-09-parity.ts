@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { I18nService } from '../../../i18n/i18n.service';
 import { SspCard } from '../../../ssp/ssp-stack';
 import { CardChip } from './card-chip';
 import { PositionSlider } from './position-slider';
@@ -15,12 +16,10 @@ interface ParityRow {
   imports: [CardChip, PositionSlider],
   template: `
     <p class="text-sm leading-relaxed text-slate-700">
-      Si das valor a los palos (Picas 1, Corazones 2, Tréboles 3, Diamantes 4) y sumas
-      <strong>índice + palo</strong>, el resultado alterna entre <strong>par</strong> e
-      <strong>impar</strong> en cada carta sucesiva.
+      {{ i18n.t().lesson8.demos.p09.introPart1 }}<strong>{{ i18n.t().lesson8.demos.p09.introStrong1 }}</strong>{{ i18n.t().lesson8.demos.p09.introPart2 }}<strong>{{ i18n.t().lesson8.demos.p09.introStrong2 }}</strong>{{ i18n.t().lesson8.demos.p09.introPart3 }}<strong>{{ i18n.t().lesson8.demos.p09.introStrong3 }}</strong>{{ i18n.t().lesson8.demos.p09.introPart4 }}
     </p>
 
-    <app-position-slider label="Empezar en la posición" [(position)]="position" />
+    <app-position-slider [label]="i18n.t().lesson8.demos.p09.sliderLabel" [(position)]="position" />
 
     <ol class="flex flex-col gap-1.5" aria-live="polite">
       @for (row of rows(); track row.card.position) {
@@ -35,7 +34,9 @@ interface ParityRow {
           <code class="font-mono text-[13px] tabular-nums">
             {{ row.card.value }} + {{ suitValue(row.card) }} = {{ row.sum }}
           </code>
-          <strong class="ml-auto text-[12px] uppercase tracking-wide">{{ row.parity }}</strong>
+          <strong class="ml-auto text-[12px] uppercase tracking-wide">
+            {{ row.parity === 'par' ? i18n.t().lesson8.demos.p09.even : i18n.t().lesson8.demos.p09.odd }}
+          </strong>
         </li>
       }
     </ol>
@@ -44,6 +45,7 @@ interface ParityRow {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Principle09Parity {
+  protected readonly i18n = inject(I18nService);
   protected readonly position = signal<number>(1);
 
   protected readonly rows = computed<readonly ParityRow[]>(() =>

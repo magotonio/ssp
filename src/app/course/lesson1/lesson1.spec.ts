@@ -62,6 +62,7 @@ describe('Lección 1 · Montaje físico de la baraja SSP', () => {
 
   describe('Pantalla interactiva Lesson1 (/curso/leccion-1)', () => {
     beforeEach(() => {
+      document.cookie = 'ssp_lang=es; path=/';
       TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
       clearCourseCookies(TestBed.inject(DOCUMENT));
     });
