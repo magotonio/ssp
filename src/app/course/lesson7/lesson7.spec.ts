@@ -105,6 +105,9 @@ describe('Lección 7 · Integración, corte al tacto, barra de rifleado y cálcu
 
       expect(doc.cookie).toContain(`${CURRENT_LESSON_COOKIE}=leccion-7`);
       expect(page?.querySelector('header')?.textContent).toContain('Lección 7');
+      const nextHeaderLink = page?.querySelector<HTMLAnchorElement>('header a[href="/curso/leccion-8"]');
+      expect(nextHeaderLink).toBeTruthy();
+      expect(nextHeaderLink?.getAttribute('aria-label')).toBe('Lección 8');
       expect(page?.querySelector('h1')?.textContent).toContain(
         'Integración y localización al tacto',
       );

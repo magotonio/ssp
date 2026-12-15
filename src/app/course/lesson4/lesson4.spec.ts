@@ -88,6 +88,9 @@ describe('Lección 4 · Integración de índice y palo y entrenador de ciclo com
 
       expect(doc.cookie).toContain(`${CURRENT_LESSON_COOKIE}=leccion-4`);
       expect(page?.querySelector('header')?.textContent).toContain('Lección 4');
+      const nextHeaderLink = page?.querySelector<HTMLAnchorElement>('header a[href="/curso/leccion-5"]');
+      expect(nextHeaderLink).toBeTruthy();
+      expect(nextHeaderLink?.getAttribute('aria-label')).toBe('Lección 5');
       expect(page?.querySelector('h1')?.textContent).toContain('siguiente carta exacta');
       expect(page?.textContent).toContain('salto de palo');
 

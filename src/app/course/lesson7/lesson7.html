@@ -33,6 +33,14 @@
         <app-icon name="arrowLeft" />
         <span>{{ i18n.lessonLabel('leccion-6') }}</span>
       </a>
+      <a
+        routerLink="/curso/leccion-8"
+        class="back-link"
+        [attr.aria-label]="i18n.lessonLabel('leccion-8')"
+      >
+        <span class="hidden sm:inline">{{ i18n.lessonLabel('leccion-8') }}</span>
+        <app-icon name="arrow" />
+      </a>
       <a routerLink="/" class="back-link">
         <span>{{ common.nav.home }}</span>
       </a>

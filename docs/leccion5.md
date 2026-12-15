@@ -1,4 +1,4 @@
-La **Lección 5** marca el inicio de la segunda parte del curso, enfocada en la **localización aproximada de cualquier carta** dentro de la baraja. Para lograrlo, el sistema divide las 52 cartas de la ordenación estándar de referencia (que comienza con el 9 de picas) en **cuatro bloques de 13 cartas**, denominados **"reinos"**.
+La **Lección 5** marca el inicio de la segunda parte del curso, enfocada en **clasificar cualquier carta en cuatro reinos** dentro de la baraja. Para lograrlo, el sistema divide las 52 cartas de la ordenación estándar de referencia (que comienza con el 9 de picas) en **cuatro bloques de 13 cartas**, denominados **"reinos"**.
 
 ---
 

@@ -55,6 +55,9 @@ describe('Lección 3 · El orden de los palos, diagrama de puntas y entrenador',
 
       expect(doc.cookie).toContain(`${CURRENT_LESSON_COOKIE}=leccion-3`);
       expect(page?.querySelector('header')?.textContent).toContain('Lección 3');
+      const nextHeaderLink = page?.querySelector<HTMLAnchorElement>('header a[href="/curso/leccion-4"]');
+      expect(nextHeaderLink).toBeTruthy();
+      expect(nextHeaderLink?.getAttribute('aria-label')).toBe('Lección 4');
       expect(page?.querySelector('h1')?.textContent).toContain('La secuencia canónica de los palos');
       expect(page?.textContent).toContain('PICOTRIDIA');
       expect(page?.textContent).toContain('PI-CO-TU-DO');

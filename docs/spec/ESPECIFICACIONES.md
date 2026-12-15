@@ -78,7 +78,7 @@ Validaciones: `npm run build` y `npm test -- --watch=false`. La compilación se 
 
 ### Introducción (`/curso/introduccion`)
 
-- Cabecera limpia de curso con enlace a la portada (`/`), referencia a **Introducción** e indicador de estado («En progreso» / «Introducción completada»).
+- Cabecera limpia de curso con enlace a la portada (`/`), acceso rápido a **Lección 1** (`/curso/leccion-1`), referencia a **Introducción** e indicador de estado («En progreso» / «Introducción completada»).
 - Introducción en texto al concepto y las propiedades de la ordenación SSP conforme a [leccion0.md](../leccion0.md) y [ordenacion-ssp.md](../ordenacion-ssp.md).
 - Simulador interactivo de construcción visual mediante **52 puntos dispuestos en círculo**:
   - Cada carta se representa como un punto coloreado según su palo mediante una paleta diferenciada de **4 colores** (negro para Picas, rojo para Corazones, verde para Tréboles y azul para Diamantes) acompañada de iconografía vectorial plana.
@@ -89,7 +89,7 @@ Validaciones: `npm run build` y `npm test -- --watch=false`. La compilación se 
 
 ### Lección 1 (`/curso/leccion-1`)
 
-- Cabecera de curso con enlace a la portada (`/`), acceso rápido a **Introducción** (`/curso/introduccion`), referencia a **Lección 1** e indicador de progreso por pasos / lección completada.
+- Cabecera de curso con enlace a la portada (`/`), acceso rápido a **Introducción** (`/curso/introduccion`) y a **Lección 2** (`/curso/leccion-2`), referencia a **Lección 1** e indicador de progreso por pasos / lección completada.
 - Guía práctica e interactiva en 4 pasos pensada para seguirse con una **baraja física de 52 cartas en las manos**, conforme a [leccion1.md](../leccion1.md) y [ordenacion-ssp.md](../ordenacion-ssp.md):
   1. **Preparación previa por palos:** instrucciones y esquema visual de los 4 paquetes cara arriba (de Rey en el fondo a As visible arriba) apilados de abajo arriba según [leccion1.md](../leccion1.md), con comprobación física rápida.
   2. **División en 3 montones:** guía por referencias visuales (sin necesidad de contar cartas) para formar sobre la mesa los tres montones cara arriba y verificar sus tres cartas superiores visibles conforme a [leccion1.md](../leccion1.md).
@@ -99,7 +99,7 @@ Validaciones: `npm run build` y `npm test -- --watch=false`. La compilación se 
 
 ### Lección 2 (`/curso/leccion-2`)
 
-- Cabecera de curso con enlace a la portada (`/`), acceso rápido a **Lección 1** (`/curso/leccion-1`), referencia a **Lección 2** e indicador de estado («En progreso» / «Lección 2 completada»).
+- Cabecera de curso con enlace a la portada (`/`), acceso rápido a **Lección 1** (`/curso/leccion-1`) y a **Lección 3** (`/curso/leccion-3`), referencia a **Lección 2** e indicador de estado («En progreso» / «Lección 2 completada»).
 - Explicación pedagógica del cálculo del **siguiente índice** conforme a [leccion2.md](../leccion2.md) y [ordenacion-ssp.md](../ordenacion-ssp.md):
   - Equivalencia numérica de los 13 índices (`A` a `K`).
   - Desglose comparativo del caso general y de la gestión de valores bajos sin duplicar ni contradecir la definición normativa de [ordenacion-ssp.md](../ordenacion-ssp.md).
@@ -112,7 +112,7 @@ Validaciones: `npm run build` y `npm test -- --watch=false`. La compilación se 
 
 ### Lección 3 (`/curso/leccion-3`)
 
-- Cabecera de curso con enlace a la portada (`/`), acceso rápido a **Lección 2** (`/curso/leccion-2`), referencia a **Lección 3** e indicador de estado («En progreso» / «Lección 3 completada»).
+- Cabecera de curso con enlace a la portada (`/`), acceso rápido a **Lección 2** (`/curso/leccion-2`) y a **Lección 4** (`/curso/leccion-4`), referencia a **Lección 3** e indicador de estado («En progreso» / «Lección 3 completada»).
 - Explicación pedagógica de la secuencia canónica de los palos conforme a [leccion3.md](../leccion3.md) y [ordenacion-ssp.md](../ordenacion-ssp.md), sin duplicar ni contradecir la definición normativa:
   - Presentación del ciclo continuo de los cuatro palos con su numeración y color en baraja.
   - **Representación gráfica interactiva de puntas y sobresalientes por palo:** ilustraciones vectoriales SVG locales para cada uno de los 4 palos con marcadores numerados, líneas guía y opción para ocultar/mostrar marcadores, señalando visualmente dónde están la punta o partes sobresalientes de cada figura (1 en Picas, 2 en Corazones, 3 en Tréboles y 4 en Diamantes/Rombos), junto con ficha activa del palo seleccionado, su siguiente palo y su palo gemelo.
@@ -124,7 +124,7 @@ Validaciones: `npm run build` y `npm test -- --watch=false`. La compilación se 
 
 ### Lección 4 (`/curso/leccion-4`)
 
-- Cabecera de curso con enlace a la portada (`/`), acceso rápido a **Lección 3** (`/curso/leccion-3`), referencia a **Lección 4** e indicador de estado («En progreso» / «Lección 4 completada»).
+- Cabecera de curso con enlace a la portada (`/`), acceso rápido a **Lección 3** (`/curso/leccion-3`) y a **Lección 5** (`/curso/leccion-5`), referencia a **Lección 4** e indicador de estado («En progreso» / «Lección 4 completada»).
 - Explicación pedagógica de la integración de índice y palo para deducir la **carta siguiente exacta** conforme a [leccion4.md](../leccion4.md) y [ordenacion-ssp.md](../ordenacion-ssp.md), sin duplicar ni contradecir la definición normativa:
   - Comparativa visual entre la progresión general y la excepción del **«salto de palo»** en los valores bajos (destacando el cambio de color frente al salto al palo gemelo del mismo color).
   - Recorrido de ejemplo desde la carta inicial de referencia y comprobador interactivo donde al seleccionar cualquier carta se desglosan simultáneamente el cálculo del índice y la transición del palo.
@@ -139,8 +139,8 @@ Validaciones: `npm run build` y `npm test -- --watch=false`. La compilación se 
 
 ### Lección 5 (`/curso/leccion-5`)
 
-- Cabecera de curso con enlace a la portada (`/`), acceso rápido a **Lección 4** (`/curso/leccion-4`), referencia a **Lección 5** e indicador de estado («En progreso» / «Lección 5 completada»).
-- Explicación pedagógica del inicio de la segunda parte del curso enfocada en la **localización aproximada por bloques** conforme a [leccion5.md](../leccion5.md) y [ordenacion-ssp.md](../ordenacion-ssp.md), sin duplicar ni contradecir la definición normativa:
+- Cabecera de curso con enlace a la portada (`/`), acceso rápido a **Lección 4** (`/curso/leccion-4`) y a **Lección 6** (`/curso/leccion-6`), referencia a **Lección 5** e indicador de estado («En progreso» / «Lección 5 completada»).
+- Explicación pedagógica del inicio de la segunda parte del curso enfocada en la **clasificación en cuatro reinos (bloques de 13 cartas)** conforme a [leccion5.md](../leccion5.md) y [ordenacion-ssp.md](../ordenacion-ssp.md), sin duplicar ni contradecir la definición normativa:
   - Estructura de la ordenación estándar de referencia dividida en **4 reinos de 13 cartas** (`1–13` Picas, `14–26` Corazones, `27–39` Tréboles y `40–52` Diamantes / Rombos), con explorador interactivo de las 13 cartas de cada bloque.
   - Clasificación mnemotécnica de las cartas en tres personajes según su valor (**Nobles**, **Políticos** y **Científicos**), ejemplos guiados y comprobador interactivo de cualquier carta.
 - **Entrenador de los cuatro reinos (ciclo completo de 52 cartas):**
@@ -154,7 +154,7 @@ Validaciones: `npm run build` y `npm test -- --watch=false`. La compilación se 
 
 ### Lección 6 (`/curso/leccion-6`)
 
-- Cabecera de curso con enlace a la portada (`/`), acceso rápido a **Lección 5** (`/curso/leccion-5`), referencia a **Lección 6** e indicador de estado («En progreso» / «Lección 6 completada»).
+- Cabecera de curso con enlace a la portada (`/`), acceso rápido a **Lección 5** (`/curso/leccion-5`) y a **Lección 7** (`/curso/leccion-7`), referencia a **Lección 6** e indicador de estado («En progreso» / «Lección 6 completada»).
 - Explicación pedagógica del cálculo de la **posición interna exacta (`1` al `13`)** que ocupa cada índice dentro de su reino y de cómo se combina con el desfase de cada bloque (**Picas `+0`**, **Corazones `+13`**, **Tréboles `+26`**, **Diamantes `+39`**) para obtener la posición del `1` al `52` conforme a [leccion6.md](../leccion6.md) y [ordenacion-ssp.md](../ordenacion-ssp.md), sin duplicar ni contradecir la definición normativa:
   - **Enfoque A · Método matemático (fórmula del `× 3`):** desglose interactivo en tres tramos (`As–4` directo `≤ 13`, `5–8` restando `13` y `9–K` restando `26`).
   - **Enfoque B · Método mnemotécnico del autor:** multiplicación inmediata `× 3` para `A–4`, extremos conocidos (`9` en 1.ª posición y `K` en 13.ª posición) y asociaciones visuales/verbales para las 7 cartas restantes (`5`, `6 y 7`, `8`, `10`, `J` y `Q`).
@@ -170,7 +170,7 @@ Validaciones: `npm run build` y `npm test -- --watch=false`. La compilación se 
 
 ### Lección 7 (`/curso/leccion-7`)
 
-- Cabecera de curso con enlace a la portada (`/`), acceso rápido a **Lección 6** (`/curso/leccion-6`), referencia a **Lección 7** e indicador de estado («En progreso» / «Lección 7 completada»).
+- Cabecera de curso con enlace a la portada (`/`), acceso rápido a **Lección 6** (`/curso/leccion-6`) y a **Lección 8** (`/curso/leccion-8`), referencia a **Lección 7** e indicador de estado («En progreso» / «Lección 7 completada»).
 - Explicación pedagógica de la **integración final y localización al tacto** conforme a [leccion7.md](../leccion7.md) y [ordenacion-ssp.md](../ordenacion-ssp.md), sin duplicar ni contradecir la definición normativa:
   - Cartas de referencia al cierre de los cuatro bloques de 13 cartas (`#13`, `#26` con margen físico aceptable de `±5` cartas, `#39` y `#52`).
   - Estimación relativa dentro de cada reino en tres zonas (**Principio** `1.ª–4.ª`, **Centro** `5.ª–9.ª` y **Final** `10.ª–13.ª`), comprobador interactivo de sensación táctil y guía de ejercicios con baraja física destacando su beneficio general para la cartomagia.
