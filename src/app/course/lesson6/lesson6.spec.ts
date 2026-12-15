@@ -94,6 +94,9 @@ describe('Lección 6 · Posición interna (1 al 13), fichas de estudio y entrena
 
       expect(doc.cookie).toContain(`${CURRENT_LESSON_COOKIE}=leccion-6`);
       expect(page?.querySelector('header')?.textContent).toContain('Lección 6');
+      const nextHeaderLink = page?.querySelector<HTMLAnchorElement>('header a[href="/curso/leccion-7"]');
+      expect(nextHeaderLink).toBeTruthy();
+      expect(nextHeaderLink?.getAttribute('aria-label')).toBe('Lección 7');
       expect(page?.querySelector('h1')?.textContent).toContain('Posición interna exacta');
       expect(page?.textContent).toContain('+0');
       expect(page?.textContent).toContain('+13');

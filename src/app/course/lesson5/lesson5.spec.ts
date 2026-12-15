@@ -103,6 +103,9 @@ describe('Lección 5 · Los cuatro reinos y entrenador de clasificación de 52 c
 
       expect(doc.cookie).toContain(`${CURRENT_LESSON_COOKIE}=leccion-5`);
       expect(page?.querySelector('header')?.textContent).toContain('Lección 5');
+      const nextHeaderLink = page?.querySelector<HTMLAnchorElement>('header a[href="/curso/leccion-6"]');
+      expect(nextHeaderLink).toBeTruthy();
+      expect(nextHeaderLink?.getAttribute('aria-label')).toBe('Lección 6');
       expect(page?.querySelector('h1')?.textContent).toContain('cuatro reinos');
       expect(page?.textContent).toContain('Los Nobles');
       expect(page?.textContent).toContain('Los Políticos');

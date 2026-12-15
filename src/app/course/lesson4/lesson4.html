@@ -26,14 +26,22 @@
           {{ i18n.t().common.status.inProgress }}
         </span>
       }
-      <app-language-switcher />
       <a routerLink="/curso/leccion-3" class="back-link hidden md:inline-flex">
         <app-icon name="arrowLeft" />
         <span>{{ i18n.lessonLabel('leccion-3') }}</span>
       </a>
+      <a
+        routerLink="/curso/leccion-5"
+        class="back-link"
+        [attr.aria-label]="i18n.lessonLabel('leccion-5')"
+      >
+        <span class="hidden sm:inline">{{ i18n.lessonLabel('leccion-5') }}</span>
+        <app-icon name="arrow" />
+      </a>
       <a routerLink="/" class="back-link">
         <span>{{ i18n.t().common.nav.home }}</span>
       </a>
+      <app-language-switcher />
     </div>
   </div>
 </header>

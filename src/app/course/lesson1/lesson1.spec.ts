@@ -79,6 +79,9 @@ describe('Lección 1 · Montaje físico de la baraja SSP', () => {
 
       expect(doc.cookie).toContain(`${CURRENT_LESSON_COOKIE}=leccion-1`);
       expect(page?.querySelector('header')?.textContent).toContain('Lección 1');
+      const nextHeaderLink = page?.querySelector<HTMLAnchorElement>('header a[href="/curso/leccion-2"]');
+      expect(nextHeaderLink).toBeTruthy();
+      expect(nextHeaderLink?.getAttribute('aria-label')).toBe('Lección 2');
       expect(page?.querySelector('h1')?.textContent).toContain(
         'Monta la ordenación SSP paso a paso en tus manos',
       );

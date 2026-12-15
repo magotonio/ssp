@@ -23,7 +23,6 @@
     </div>
 
     <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-      <app-language-switcher />
       <a routerLink="/herramientas" class="back-link">
         <app-icon name="arrowLeft" />
         <span class="hidden sm:inline">{{ i18n.t().tools.title }}</span>
@@ -31,6 +30,7 @@
       <a routerLink="/" class="back-link">
         <span>{{ i18n.t().common.nav.home }}</span>
       </a>
+      <app-language-switcher />
     </div>
   </div>
 </header>

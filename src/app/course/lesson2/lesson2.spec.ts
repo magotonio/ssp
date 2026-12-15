@@ -54,6 +54,9 @@ describe('Lección 2 · Cálculo del siguiente índice y entrenador', () => {
 
       expect(doc.cookie).toContain(`${CURRENT_LESSON_COOKIE}=leccion-2`);
       expect(page?.querySelector('header')?.textContent).toContain('Lección 2');
+      const nextHeaderLink = page?.querySelector<HTMLAnchorElement>('header a[href="/curso/leccion-3"]');
+      expect(nextHeaderLink).toBeTruthy();
+      expect(nextHeaderLink?.getAttribute('aria-label')).toBe('Lección 3');
       expect(page?.querySelector('h1')?.textContent).toContain(
         'Cómo calcular el siguiente índice',
       );

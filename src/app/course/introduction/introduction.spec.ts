@@ -33,6 +33,9 @@ describe('Introducción del curso SSP', () => {
 
     expect(doc.cookie).toContain(`${CURRENT_LESSON_COOKIE}=introduccion`);
     expect(page?.querySelector('header')?.textContent).toContain('Introducción');
+    const nextHeaderLink = page?.querySelector<HTMLAnchorElement>('header a[href="/curso/leccion-1"]');
+    expect(nextHeaderLink).toBeTruthy();
+    expect(nextHeaderLink?.getAttribute('aria-label')).toBe('Lección 1');
     expect(page?.querySelector('h1')?.textContent).toContain('Introducción a la ordenación SSP');
     expect(page?.querySelectorAll('.slot-group')).toHaveLength(52);
     expect(page?.querySelectorAll('.suit-pill')).toHaveLength(4);

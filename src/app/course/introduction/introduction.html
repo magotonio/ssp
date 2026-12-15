@@ -1,21 +1,21 @@
 <a href="#contenido-introduccion" class="skip-link">{{ i18n.t().common.nav.skipToContent }}</a>
 
 <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
-  <div class="max-w-[1080px] mx-auto h-14 sm:h-16 px-4 sm:px-6 flex items-center justify-between gap-4">
-    <div class="flex items-center gap-3">
+  <div class="max-w-[1080px] mx-auto h-14 sm:h-16 px-4 sm:px-6 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 min-w-0">
       <a
         routerLink="/"
-        class="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900"
+        class="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 shrink-0"
         [attr.aria-label]="i18n.t().common.nav.backToHomeAria"
       >
         <span class="brand-mark brand-mark-sm" aria-hidden="true"><app-icon name="cards" /></span>
         <span>Stack<span class="brand-light">SSP</span></span>
       </a>
       <span class="text-slate-300 font-medium" aria-hidden="true">/</span>
-      <span class="text-[13px] font-semibold text-slate-600">{{ i18n.lessonLabel('introduccion') }}</span>
+      <span class="text-[13px] font-semibold text-slate-600 truncate">{{ i18n.lessonLabel('introduccion') }}</span>
     </div>
 
-    <div class="flex items-center gap-2 sm:gap-3">
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
       @if (isCompleted()) {
         <span class="status-pill status-completed">
           <app-icon name="check" />
@@ -24,11 +24,19 @@
       } @else {
         <span class="status-pill status-active hidden sm:inline-flex">{{ i18n.t().common.status.inProgress }}</span>
       }
-      <app-language-switcher />
+      <a
+        routerLink="/curso/leccion-1"
+        class="back-link"
+        [attr.aria-label]="i18n.lessonLabel('leccion-1')"
+      >
+        <span class="hidden sm:inline">{{ i18n.lessonLabel('leccion-1') }}</span>
+        <app-icon name="arrow" />
+      </a>
       <a routerLink="/" class="back-link">
         <app-icon name="arrowLeft" />
         <span>{{ i18n.t().common.nav.home }}</span>
       </a>
+      <app-language-switcher />
     </div>
   </div>
 </header>
